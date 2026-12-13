@@ -7,6 +7,8 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Input.Raw;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
+using IconPacks.Avalonia.Lucide;
 using SkyCD.UI.Controls.Inputs;
 using SkyCD.UI.Controls.SearchTextBox;
 using Xunit;
@@ -48,6 +50,10 @@ public sealed class LabeledSelectTests
 
             var clear = field.FindControl<Button>("ClearButton")!;
             Assert.True(clear.IsVisible);
+            var icon = Assert.IsType<PackIconLucide>(Assert.IsType<Border>(clear.Content).Child);
+            icon.ApplyTemplate();
+            Assert.Equal(PackIconLucideKind.X, icon.Kind);
+            Assert.NotNull(Assert.Single(icon.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>()).Data);
             clear.RaiseEvent(new(Button.ClickEvent));
             Assert.Null(field.SelectedValue);
             Assert.False(clear.IsVisible);

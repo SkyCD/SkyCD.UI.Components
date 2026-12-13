@@ -4,7 +4,6 @@
              xmlns:search="using:SkyCD.UI.Controls.SearchTextBox"
              xmlns:inputs="using:SkyCD.UI.Controls.Inputs"
              xmlns:i18n="using:SkyCD.UI.Localization"
-             xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:lucide="using:IconPacks.Avalonia.Lucide"
              x:Class="SkyCD.UI.Controls.Inputs.LabeledSelect"
              x:Name="Field">
@@ -17,7 +16,7 @@
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
-        <Style Selector="Button.inline-clear:pointerover iconPacks|PackIconControl">
+        <Style Selector="Button.inline-clear:pointerover lucide|PackIconLucide">
             <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}" />
         </Style>
         <Style Selector="TextBox.select-search">
@@ -139,7 +138,7 @@
                         Height="{DynamicResource SkyComboBoxInlineClearBadgeSize}"
                         CornerRadius="{DynamicResource SkyCornerRadiusLarge}"
                         Background="{DynamicResource ThemeControlMidBrush}">
-                    <iconPacks:PackIconControl Kind="{x:Static lucide:PackIconLucideKind.X}"
+                    <lucide:PackIconLucide Kind="{x:Static lucide:PackIconLucideKind.X}"
                                                Width="{DynamicResource SkyComboBoxInlineClearIconSize}"
                                                Height="{DynamicResource SkyComboBoxInlineClearIconSize}"
                                                Foreground="{DynamicResource ThemeBackgroundBrush}"

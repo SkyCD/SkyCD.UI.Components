@@ -2,7 +2,8 @@
 
 Reusable Avalonia controls, dialogs and theme for .NET 10 applications.
 
-Install `SkyCD.UI.Components` from the SkyCD GitHub Packages NuGet feed. The package includes the `SkyCD.UI` assembly used for localization and design tokens.
+Install `SkyCD.UI.Components` from the SkyCD GitHub Packages NuGet feed. The library includes the shared translation catalogs and design tokens.
+The package ships one assembly named `SkyCD.UI.dll` for compatibility with existing SkyCD extensions.
 
 Add the theme to your application's styles:
 

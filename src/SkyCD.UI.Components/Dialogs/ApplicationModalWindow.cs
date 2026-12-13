@@ -30,7 +30,7 @@ internal static class ApplicationModalWindow
     // Register the window events before the application shows its first window.
     internal static void Initialize() { }
 
-    internal static async Task<TResult> ShowAsync<TResult>(Window dialog, Func<TResult> getResult)
+    internal static Window? FindOwner()
     {
         if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
@@ -40,8 +40,13 @@ internal static class ApplicationModalWindow
             }
         }
 
-        var owner = Dialogs.LastOrDefault() ?? Windows.LastOrDefault(window => window.IsVisible && window.IsActive)
+        return Dialogs.LastOrDefault() ?? Windows.LastOrDefault(window => window.IsVisible && window.IsActive)
             ?? Windows.LastOrDefault(window => window.IsVisible);
+    }
+
+    internal static async Task<TResult> ShowAsync<TResult>(Window dialog, Func<TResult> getResult)
+    {
+        var owner = FindOwner();
         Dialogs.Add(dialog);
 
         try

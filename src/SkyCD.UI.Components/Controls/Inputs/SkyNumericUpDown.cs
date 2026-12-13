@@ -6,6 +6,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using SkyCD.UI.Sounds;
 
 namespace SkyCD.UI.Controls.Inputs;
 
@@ -45,7 +46,7 @@ public sealed class SkyNumericUpDown : NumericUpDown
         if (e.Text is { } text && text.AsSpan().ContainsAnyExceptInRange('0', '9'))
         {
             e.Handled = true;
-            SystemNotificationSound.PlayError();
+            SystemSound.Play(SystemSoundKind.Error);
         }
     }
 

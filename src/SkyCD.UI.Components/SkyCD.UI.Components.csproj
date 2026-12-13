@@ -4,7 +4,7 @@
         <RootNamespace>SkyCD.UI</RootNamespace>
         <PackageId>SkyCD.UI.Components</PackageId>
         <Nullable>enable</Nullable>
-        <Version>0.1.0-alpha.9</Version>
+        <Version>0.1.0-alpha.10</Version>
         <Description>Reusable Avalonia controls, dialogs and theme for SkyCD.</Description>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -16,6 +16,7 @@
         <PackageReference Include="Avalonia" Version="12.1.6"/>
         <PackageReference Include="SkyCD.UI.Imaging" Version="0.1.2"/>
         <PackageReference Include="SkyCD.UI.Localization" Version="[0.1.0-alpha.4]"/>
+        <PackageReference Include="SkyCD.UI.Sounds" Version="[0.1.0]"/>
         <PackageReference Include="SkyCD.Lookup.Twemoji" Version="0.1.0"/>
         <PackageReference Include="IconPacks.Avalonia" Version="2.0.0"/>
         <PackageReference Include="IconPacks.Avalonia.Lucide" Version="2.0.0"/>

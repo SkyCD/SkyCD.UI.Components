@@ -753,6 +753,11 @@
           "YamlDotNet": "18.1.0"
         }
       },
+      "SkyCD.UI.Sounds": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "xfDN6iWkJXzWXtGhaRFMDnh3gH/E2EzsLAEFnQdnAXmGLX+rYLr19sw4y5rmA1LLlLWzYaNUX5NAOKPgs/4UOg=="
+      },
       "SmartFormat": {
         "type": "Transitive",
         "resolved": "3.6.2",
@@ -911,7 +916,8 @@
           "SkyCD.Lookup.Twemoji": "[0.1.0, )",
           "SkyCD.SDK": "[3.0.0-alpha.70, 3.0.0-alpha.70]",
           "SkyCD.UI.Imaging": "[0.1.2, )",
-          "SkyCD.UI.Localization": "[0.1.0-alpha.4, 0.1.0-alpha.4]"
+          "SkyCD.UI.Localization": "[0.1.0-alpha.4, 0.1.0-alpha.4]",
+          "SkyCD.UI.Sounds": "[0.1.0, 0.1.0]"
         }
       }
     }

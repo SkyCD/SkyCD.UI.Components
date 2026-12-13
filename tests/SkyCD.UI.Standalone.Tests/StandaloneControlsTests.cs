@@ -13,6 +13,7 @@ using Avalonia.Platform;
 using SkyCD.UI.Controls.Wizards;
 using SkyCD.UI.Dialogs;
 using Avalonia.Threading;
+using Avalonia.Themes.Simple;
 using Avalonia.VisualTree;
 using SkyCD.UI.Controls.Disclosure;
 using SkyCD.UI.Controls.Inputs;
@@ -36,7 +37,7 @@ public sealed class StandaloneControlsTests
     public void LibraryThemeSupportsControlsWithoutDesktopAssets()
     {
         Assert.Equal("SkyCD.UI.Components", typeof(RichTextEditor).Assembly.GetName().Name);
-        Assert.Equal("SkyCD.UI.Components", typeof(SkyCdTheme).Assembly.GetName().Name);
+        Assert.Equal("SkyCD.UI.Components", typeof(SkyCdComponentStyles).Assembly.GetName().Name);
         Assert.Same(typeof(RichTextEditor).Assembly, typeof(LocalizationService).Assembly);
         Assert.False(File.Exists(Path.Combine(AppContext.BaseDirectory, "SkyCD.App.dll")));
         Assert.False(File.Exists(Path.Combine(AppContext.BaseDirectory, "SkyCD.Presentation.dll")));
@@ -98,6 +99,10 @@ public sealed class StandaloneControlsTests
 
     private sealed class StandaloneApplication : Application
     {
-        public override void Initialize() => Styles.Add(new SkyCdTheme());
+        public override void Initialize()
+        {
+            Styles.Add(new SimpleTheme());
+            Styles.Add(new SkyCdComponentStyles());
+        }
     }
 }

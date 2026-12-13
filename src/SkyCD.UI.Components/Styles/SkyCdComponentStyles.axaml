@@ -1,7 +1,7 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
-        x:Class="SkyCD.UI.Styles.SkyCdTheme">
+        x:Class="SkyCD.UI.Styles.SkyCdComponentStyles">
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -20,9 +20,6 @@
             </ControlTheme>
         </ResourceDictionary>
     </Styles.Resources>
-    <SimpleTheme />
-    <StyleInclude Source="avares://SkyCD.UI.Components/Styles/GlobalStyles.axaml" />
-    <StyleInclude Source="avares://SkyCD.UI.Components/Styles/TabControlStyles.axaml" />
-    <StyleInclude Source="avares://SkyCD.UI.Components/Styles/IconStyles.axaml" />
+    <StyleInclude Source="avares://SkyCD.UI.Components/Styles/ComponentControlStyles.axaml" />
     <StyleInclude Source="avares://SkyCD.UI.Components/Styles/ButtonStyles.axaml" />
 </Styles>

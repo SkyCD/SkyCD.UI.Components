@@ -3,10 +3,10 @@ using SkyCD.UI.Dialogs;
 
 namespace SkyCD.UI.Styles;
 
-/// <summary>Theme and design resources for SkyCD controls in an Avalonia application.</summary>
-public partial class SkyCdTheme : Avalonia.Styling.Styles
+/// <summary>Default styles and resources for the reusable controls.</summary>
+public partial class SkyCdComponentStyles : Avalonia.Styling.Styles
 {
-    public SkyCdTheme()
+    public SkyCdComponentStyles()
     {
         ApplicationModalWindow.Initialize();
         AvaloniaXamlLoader.Load(this);

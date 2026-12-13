@@ -22,8 +22,6 @@ public static class UiKeys
     public const string Save = "core.common.save";
     public const string Back = "core.dialog.wizard.back";
     public const string Next = "core.dialog.wizard.next";
-    public const string NameLabel = "core.window.general.name_label";
-    public const string CommentsLabel = "core.window.general.comments_label";
     public const string RatingName = "core.window.general.rating_name";
     public const string RatingValue = "core.window.general.rating_value";
     public const string RatingNotSet = "core.window.general.rating_not_set";

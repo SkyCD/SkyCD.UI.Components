@@ -27,8 +27,6 @@ window:
     file_picker:
       required: "Pasirinkite esamą failą."
     color: "Spalva"
-    name_label: "Pavadinimas:"
-    comments_label: "Komentarai:"
     rating_name: "Vertinimas:"
     rating_value: "{0} iš {1} žvaigždučių"
     rating_not_set: "Neįvertinta"

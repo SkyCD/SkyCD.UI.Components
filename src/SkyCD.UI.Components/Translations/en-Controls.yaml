@@ -27,8 +27,6 @@ window:
     file_picker:
       required: "Select an existing file."
     color: "Color"
-    name_label: "Name:"
-    comments_label: "Comments:"
     rating_name: "Rating:"
     rating_value: "{0} of {1} stars"
     rating_not_set: "Not rated"

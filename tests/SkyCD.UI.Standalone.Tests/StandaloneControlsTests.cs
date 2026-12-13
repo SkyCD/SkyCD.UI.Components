@@ -92,6 +92,7 @@ public sealed class StandaloneControlsTests
         Assert.Equal(catalogKey, localizer.Get(catalogKey, culture));
         Assert.Equal("Atšaukti", localizer.Get(UiKeys.Cancel, CultureInfo.GetCultureInfo("lt")));
         Assert.Equal("Thumbnail of {0}", localizer.Get(PreviewKeys.ThumbnailAutomation, culture));
+        Assert.Equal("core.window.general.comments_label", localizer.Get("core.window.general.comments_label", culture));
         Assert.Null(typeof(RichTextEditor).Assembly.GetType("SkyCD.UI.Icons.ProviderBrandIcon"));
     }
 

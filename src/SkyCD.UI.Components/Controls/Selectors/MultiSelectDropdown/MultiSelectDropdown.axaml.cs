@@ -14,6 +14,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using SkyCD.UI.Components.Localization;
 using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Selectors.MultiSelectDropdown;

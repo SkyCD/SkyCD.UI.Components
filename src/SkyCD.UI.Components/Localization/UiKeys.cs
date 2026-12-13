@@ -1,4 +1,4 @@
-namespace SkyCD.UI.Localization;
+namespace SkyCD.UI.Components.Localization;
 
 /// <summary>Translation keys used by shared controls.</summary>
 public static class UiKeys

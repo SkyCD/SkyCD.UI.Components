@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Platform.Storage;
 using SkyCD.UI.Dialogs;
+using SkyCD.UI.Components.Localization;
 using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Inputs;

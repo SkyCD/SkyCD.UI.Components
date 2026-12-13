@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:componentText="using:SkyCD.UI.Components.Localization"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:search="using:SkyCD.UI.Controls.SearchTextBox"
              xmlns:inputs="using:SkyCD.UI.Controls.Inputs"
@@ -131,8 +132,8 @@
                     VerticalAlignment="Center" HorizontalContentAlignment="Center" Padding="0"
                     IsVisible="False"
                     Margin="{DynamicResource SkyComboBoxInlineClearMargin}"
-                    AutomationProperties.Name="{i18n:Translate {x:Static i18n:UiKeys.Clear}}"
-                    ToolTip.Tip="{i18n:Translate {x:Static i18n:UiKeys.Clear}}"
+                    AutomationProperties.Name="{i18n:Translate {x:Static componentText:UiKeys.Clear}}"
+                    ToolTip.Tip="{i18n:Translate {x:Static componentText:UiKeys.Clear}}"
                     Click="OnClearClick">
                 <Border Width="{DynamicResource SkyComboBoxInlineClearBadgeSize}"
                         Height="{DynamicResource SkyComboBoxInlineClearBadgeSize}"

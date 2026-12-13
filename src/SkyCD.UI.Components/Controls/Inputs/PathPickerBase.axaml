@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:componentText="using:SkyCD.UI.Components.Localization"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:converters="using:Avalonia.Data.Converters"
              xmlns:input="using:SkyCD.UI.Controls.Inputs"
@@ -37,7 +38,7 @@
                          AutomationProperties.HelpText="{Binding #Picker.ValidationFeedback}"
                          KeyDown="OnPathKeyDown" />
                 <Button x:Name="BrowseButton" Classes="icon-action" Content="..."
-                        ToolTip.Tip="{i18n:Translate {x:Static i18n:UiKeys.Browse}}"
+                        ToolTip.Tip="{i18n:Translate {x:Static componentText:UiKeys.Browse}}"
                         Height="{DynamicResource SkySourceFieldHeight}"
                         AutomationProperties.HelpText="{Binding #Picker.ValidationFeedback}"
                         Click="OnBrowseClicked" />

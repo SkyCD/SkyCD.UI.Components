@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:componentText="using:SkyCD.UI.Components.Localization"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:i18n="clr-namespace:SkyCD.UI.Localization;assembly=SkyCD.UI.Components"
+             xmlns:i18n="clr-namespace:SkyCD.UI.Localization;assembly=SkyCD.UI.Localization"
              xmlns:pv="clr-namespace:SkyCD.UI.Controls.Preview;assembly=SkyCD.UI.Components"
              x:Class="SkyCD.UI.Controls.Preview.MediaPreviewPane"
              x:Name="Root"
@@ -19,14 +20,14 @@
                                TextTrimming="CharacterEllipsis"
                                VerticalAlignment="Center"
                                Text="{Binding EntryName, ElementName=Root}"
-                               AutomationProperties.Name="{i18n:Translate {x:Static i18n:PreviewKeys.EntryNameAutomation}}" />
+                               AutomationProperties.Name="{i18n:Translate {x:Static componentText:PreviewKeys.EntryNameAutomation}}" />
                     <TextBlock x:Name="StateText"
                                Grid.Column="1"
                                FontSize="{DynamicResource SkyFontCaption}"
                                Opacity="0.8"
                                VerticalAlignment="Center"
                                Text="{Binding StatusText, ElementName=Root}"
-                               AutomationProperties.Name="{i18n:Translate {x:Static i18n:PreviewKeys.StateAutomation}}" />
+                               AutomationProperties.Name="{i18n:Translate {x:Static componentText:PreviewKeys.StateAutomation}}" />
                 </Grid>
             </Border>
 
@@ -48,14 +49,14 @@
                          AcceptsReturn="True"
                          Text="{Binding PreviewText, ElementName=Root, Mode=OneWay}"
                          ScrollViewer.VerticalScrollBarVisibility="Auto"
-                         AutomationProperties.Name="{i18n:Translate {x:Static i18n:PreviewKeys.PreviewTextAutomation}}" />
+                         AutomationProperties.Name="{i18n:Translate {x:Static componentText:PreviewKeys.PreviewTextAutomation}}" />
 
                 <ProgressBar x:Name="LoadingIndicator"
                              Height="3"
                              Margin="0"
                              VerticalAlignment="Top"
                              IsIndeterminate="True"
-                             AutomationProperties.Name="{i18n:Translate {x:Static i18n:PreviewKeys.StateLoading}}" />
+                             AutomationProperties.Name="{i18n:Translate {x:Static componentText:PreviewKeys.StateLoading}}" />
 
                 <TextBlock x:Name="StateMessageText"
                            Margin="{DynamicResource SkyInsetLg}"
@@ -65,7 +66,7 @@
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
                            Text="{Binding StateMessage, ElementName=Root}"
-                           AutomationProperties.Name="{i18n:Translate {x:Static i18n:PreviewKeys.StateAutomation}}" />
+                           AutomationProperties.Name="{i18n:Translate {x:Static componentText:PreviewKeys.StateAutomation}}" />
             </Grid>
 
             <Grid Grid.Row="2" x:Name="FieldsSection" RowDefinitions="Auto,*">
@@ -75,7 +76,7 @@
                         Padding="{DynamicResource SkyControlPadding}">
                     <TextBlock FontSize="{DynamicResource SkyFontCaption}"
                                FontWeight="SemiBold"
-                               Text="{i18n:Translate {x:Static i18n:PreviewKeys.FieldsHeader}}" />
+                               Text="{i18n:Translate {x:Static componentText:PreviewKeys.FieldsHeader}}" />
                 </Border>
 
                 <ListBox Grid.Row="1"
@@ -86,7 +87,7 @@
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                          ScrollViewer.VerticalScrollBarVisibility="Auto"
                          ItemsSource="{Binding Fields, ElementName=Root}"
-                         AutomationProperties.Name="{i18n:Translate {x:Static i18n:PreviewKeys.FieldsAutomation}}">
+                         AutomationProperties.Name="{i18n:Translate {x:Static componentText:PreviewKeys.FieldsAutomation}}">
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
                             <VirtualizingStackPanel />
@@ -132,8 +133,8 @@
                                                     IsVisible="{Binding IsCopyable}"
                                                     Tag="{Binding Value}"
                                                     Click="OnCopyFieldClick"
-                                                    Content="{i18n:Translate {x:Static i18n:PreviewKeys.CopyValue}}"
-                                                    AutomationProperties.Name="{i18n:Translate {x:Static i18n:PreviewKeys.CopyValue}}" />
+                                                    Content="{i18n:Translate {x:Static componentText:PreviewKeys.CopyValue}}"
+                                                    AutomationProperties.Name="{i18n:Translate {x:Static componentText:PreviewKeys.CopyValue}}" />
                                         </Grid>
                                         <TextBlock FontSize="{DynamicResource SkyFontCaption}"
                                                    Opacity="0.7"

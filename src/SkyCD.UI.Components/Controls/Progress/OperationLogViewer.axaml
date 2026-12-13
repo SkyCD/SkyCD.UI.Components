@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:componentText="using:SkyCD.UI.Components.Localization"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:i18n="clr-namespace:SkyCD.UI.Localization;assembly=SkyCD.UI.Components"
+             xmlns:i18n="clr-namespace:SkyCD.UI.Localization;assembly=SkyCD.UI.Localization"
              xmlns:converters="using:Avalonia.Data.Converters"
              x:Class="SkyCD.UI.Controls.Progress.OperationLogViewer"
              x:Name="Viewer">
@@ -10,12 +11,12 @@
                        FontWeight="SemiBold"
                        VerticalAlignment="Center" />
             <Button Grid.Column="1"
-                    Content="{i18n:Translate {x:Static i18n:UiKeys.CopyLog}}"
+                    Content="{i18n:Translate {x:Static componentText:UiKeys.CopyLog}}"
                     Click="OnCopyLogClicked"
                     IsVisible="{Binding #Viewer.CopyTextProvider, Converter={x:Static converters:ObjectConverters.IsNotNull}}"
                     Padding="{DynamicResource SkyControlPadding}" />
             <Button Grid.Column="2"
-                    Content="{i18n:Translate {x:Static i18n:UiKeys.ClearLog}}"
+                    Content="{i18n:Translate {x:Static componentText:UiKeys.ClearLog}}"
                     Command="{Binding #Viewer.ClearCommand}"
                     IsVisible="{Binding #Viewer.ClearCommand, Converter={x:Static converters:ObjectConverters.IsNotNull}}"
                     Padding="{DynamicResource SkyControlPadding}" />

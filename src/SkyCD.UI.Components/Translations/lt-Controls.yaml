@@ -9,15 +9,15 @@ common:
   save: "Įrašyti"
 window:
   preview:
-    fields_header: "Užfiksuoti duomenys"
+    fields_header: "Išsami informacija"
     state_loading: "Įkeliama..."
     copy_value: "Kopijuoti"
     entry_name_automation: "Pasirinktas elementas"
     state_automation: "Peržiūros prieinamumas"
-    image_automation: "Pogyje esantis „{0}“ peržiūros paveikslas"
-    text_automation: "Pogyje esantis „{0}“ peržiūros tekstas"
-    fields_automation: "Surinkti metaduomenų laukai"
-    thumbnail_automation: "Pogyje esanti „{0}“ miniatiūra"
+    image_automation: "„{0}“ peržiūros paveikslas"
+    text_automation: "„{0}“ peržiūros tekstas"
+    fields_automation: "Peržiūros laukai"
+    thumbnail_automation: "„{0}“ miniatiūra"
   general:
     multi_select_selected: "Pasirinkti"
     multi_select_available: "Galimi"

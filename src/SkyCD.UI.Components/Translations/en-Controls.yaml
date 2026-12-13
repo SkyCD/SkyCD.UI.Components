@@ -9,15 +9,15 @@ common:
   save: "Save"
 window:
   preview:
-    fields_header: "Captured details"
+    fields_header: "Details"
     state_loading: "Loading..."
     copy_value: "Copy"
     entry_name_automation: "Selected item"
     state_automation: "Preview availability"
-    image_automation: "Cached preview image of {0}"
-    text_automation: "Cached preview text of {0}"
-    fields_automation: "Captured metadata fields"
-    thumbnail_automation: "Cached thumbnail of {0}"
+    image_automation: "Preview image of {0}"
+    text_automation: "Preview text of {0}"
+    fields_automation: "Preview fields"
+    thumbnail_automation: "Thumbnail of {0}"
   general:
     multi_select_selected: "Selected"
     multi_select_available: "Available"

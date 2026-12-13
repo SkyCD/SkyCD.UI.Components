@@ -1,12 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
-        <AssemblyName>SkyCD.UI</AssemblyName>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
         <RootNamespace>SkyCD.UI</RootNamespace>
         <PackageId>SkyCD.UI.Components</PackageId>
         <Nullable>enable</Nullable>
-        <Version>0.1.0-alpha.2</Version>
+        <Version>0.1.0-alpha.3</Version>
         <Description>Reusable Avalonia controls, dialogs and theme for SkyCD.</Description>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -27,7 +25,6 @@
         <PackageReference Include="SmartFormat" Version="3.6.2"/>
         <PackageReference Include="I18Next.Net" Version="2.0.0"/>
         <PackageReference Include="I18Next.Net.Yaml" Version="2.0.0"/>
-        <PackageReference Include="SkyCD.Resource.Icons.Lobe" Version="6.21.0"/>
         <EmbeddedResource Include="Translations/*.yaml"/>
     </ItemGroup>
     <ItemGroup>

@@ -8,7 +8,7 @@ using SkyCD.UI.Localization;
 namespace SkyCD.UI.Controls.Preview;
 
 /// <summary>
-/// Builds screen-reader names for cached previews and thumbnails. The name is a localized template that
+/// Builds screen-reader names for previews and thumbnails. The name is a localized template that
 /// includes the entry name, and it re-evaluates when the culture changes.
 /// </summary>
 public static class PreviewAutomationBinding

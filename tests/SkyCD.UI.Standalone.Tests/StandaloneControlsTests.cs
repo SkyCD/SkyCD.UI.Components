@@ -35,12 +35,12 @@ public sealed class StandaloneControlsTests
     [AvaloniaFact]
     public void LibraryThemeSupportsControlsWithoutDesktopAssets()
     {
-        Assert.Equal("SkyCD.UI", typeof(RichTextEditor).Assembly.GetName().Name);
-        Assert.Equal("SkyCD.UI", typeof(SkyCdTheme).Assembly.GetName().Name);
+        Assert.Equal("SkyCD.UI.Components", typeof(RichTextEditor).Assembly.GetName().Name);
+        Assert.Equal("SkyCD.UI.Components", typeof(SkyCdTheme).Assembly.GetName().Name);
         Assert.Same(typeof(RichTextEditor).Assembly, typeof(LocalizationService).Assembly);
         Assert.False(File.Exists(Path.Combine(AppContext.BaseDirectory, "SkyCD.App.dll")));
         Assert.False(File.Exists(Path.Combine(AppContext.BaseDirectory, "SkyCD.Presentation.dll")));
-        Assert.False(AssetLoader.Exists(new Uri("avares://SkyCD.UI/Assets/skycd.ico")));
+        Assert.False(AssetLoader.Exists(new Uri("avares://SkyCD.UI.Components/Assets/skycd.ico")));
 
         var question = new QuestionDialog("Example", "Continue?");
         var wizard = new WizardWindow();
@@ -91,6 +91,8 @@ public sealed class StandaloneControlsTests
         const string catalogKey = "core.dialog.catalog_password.title";
         Assert.Equal(catalogKey, localizer.Get(catalogKey, culture));
         Assert.Equal("Atšaukti", localizer.Get(UiKeys.Cancel, CultureInfo.GetCultureInfo("lt")));
+        Assert.Equal("Thumbnail of {0}", localizer.Get(PreviewKeys.ThumbnailAutomation, culture));
+        Assert.Null(typeof(RichTextEditor).Assembly.GetType("SkyCD.UI.Icons.ProviderBrandIcon"));
     }
 
     private sealed class StandaloneApplication : Application

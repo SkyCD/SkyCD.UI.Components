@@ -3,7 +3,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
-using IconPacks.Avalonia;
 using IconPacks.Avalonia.Lucide;
 
 namespace SkyCD.UI.Controls.SearchTextBox;
@@ -32,7 +31,7 @@ public sealed class SearchTextBox : TextBox
         Classes.Add("search");
         VerticalContentAlignment = VerticalAlignment.Center;
         this.Bind(PlaceholderForegroundProperty, new DynamicResourceExtension("ThemeForegroundBrush"));
-        var icon = new PackIconControl
+        var icon = new PackIconLucide
         {
             Kind = PackIconLucideKind.Search,
             VerticalAlignment = VerticalAlignment.Center,
@@ -41,7 +40,7 @@ public sealed class SearchTextBox : TextBox
         icon.Bind(Layoutable.WidthProperty, new DynamicResourceExtension("SkySearchIconSize"));
         icon.Bind(Layoutable.HeightProperty, new DynamicResourceExtension("SkySearchIconSize"));
         icon.Bind(Layoutable.MarginProperty, new DynamicResourceExtension("SkySearchIconMargin"));
-        icon.Bind(PackIconControl.ForegroundProperty, new DynamicResourceExtension("ThemeForegroundBrush"));
+        icon.Bind(PackIconLucide.ForegroundProperty, new DynamicResourceExtension("ThemeForegroundBrush"));
         icon.Bind(IsVisibleProperty, this.GetObservable(ShowSearchIconProperty));
         InnerLeftContent = icon;
     }

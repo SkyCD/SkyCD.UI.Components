@@ -1,6 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:lucide="clr-namespace:IconPacks.Avalonia.Lucide;assembly=IconPacks.Avalonia.Lucide"
              xmlns:converters="using:Avalonia.Data.Converters"
              x:Class="SkyCD.UI.Controls.StatusBar.StatusBar"
@@ -70,12 +69,12 @@
                    Margin="{DynamicResource SkyGapXXs}"
                    VerticalAlignment="Center"
                    ToolTip.Tip="{Binding NetworkStatusDescription, ElementName=Root}">
-                <iconPacks:PackIconControl Kind="{x:Static lucide:PackIconLucideKind.Globe}"
+                <lucide:PackIconLucide Kind="{x:Static lucide:PackIconLucideKind.Globe}"
                                            Width="{DynamicResource SkyFontCaption}"
                                            Height="{DynamicResource SkyFontCaption}"
                                            AutomationProperties.Name="{Binding NetworkStatusDescription, ElementName=Root}"
                                            IsVisible="{Binding IsNetworkOnline, ElementName=Root}" />
-                <iconPacks:PackIconControl Kind="{x:Static lucide:PackIconLucideKind.GlobeLock}"
+                <lucide:PackIconLucide Kind="{x:Static lucide:PackIconLucideKind.GlobeLock}"
                                            Width="{DynamicResource SkyFontCaption}"
                                            Height="{DynamicResource SkyFontCaption}"
                                            AutomationProperties.Name="{Binding NetworkStatusDescription, ElementName=Root}"

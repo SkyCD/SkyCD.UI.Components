@@ -1,6 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
+        xmlns:lucide="using:IconPacks.Avalonia.Lucide"
         x:Class="SkyCD.UI.Styles.SkyCdComponentStyles">
     <Styles.Resources>
         <ResourceDictionary>
@@ -8,15 +8,14 @@
                 <ResourceInclude Source="avares://SkyCD.UI.Components/Styles/DesignTokens.axaml" />
             </ResourceDictionary.MergedDictionaries>
             <!-- The packaged IconPacks theme was compiled against an older Avalonia binding API. -->
-            <ControlTheme x:Key="{x:Type iconPacks:PackIconControl}" TargetType="iconPacks:PackIconControl">
-                <Setter Property="Template">
-                    <ControlTemplate>
-                        <Path Data="{TemplateBinding Data}"
-                              Fill="{TemplateBinding Foreground}"
-                              Stretch="Uniform"
-                              UseLayoutRounding="False" />
-                    </ControlTemplate>
-                </Setter>
+            <ControlTemplate x:Key="SkyPackIconTemplate">
+                <Path Data="{ReflectionBinding Data, RelativeSource={RelativeSource TemplatedParent}}"
+                      Fill="{ReflectionBinding Foreground, RelativeSource={RelativeSource TemplatedParent}}"
+                      Stretch="Uniform"
+                      UseLayoutRounding="False" />
+            </ControlTemplate>
+            <ControlTheme x:Key="{x:Type lucide:PackIconLucide}" TargetType="lucide:PackIconLucide">
+                <Setter Property="Template" Value="{StaticResource SkyPackIconTemplate}" />
             </ControlTheme>
         </ResourceDictionary>
     </Styles.Resources>

@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -78,6 +79,40 @@ public sealed class StandaloneControlsTests
         finally
         {
             window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public async Task ContentDialogSkipsTheContentFactoryWithoutAnOwner()
+    {
+        await ContentDialog.ShowAsync("Example", 480, 360,
+            _ => throw new InvalidOperationException("The dialog has no owner."));
+    }
+
+    [AvaloniaFact]
+    public async Task ContentDialogDisablesOwnerUntilTheContentClosesIt()
+    {
+        var owner = new Window();
+        owner.Show();
+        try
+        {
+            Action? close = null;
+            var shown = ContentDialog.ShowAsync("Example", 480, 360, dismiss =>
+            {
+                close = dismiss;
+                return new TextBlock { Text = "Example" };
+            });
+
+            Dispatcher.UIThread.RunJobs();
+            Assert.NotNull(close);
+            Assert.False(owner.IsEnabled);
+            close();
+            await shown;
+            Assert.True(owner.IsEnabled);
+        }
+        finally
+        {
+            owner.Close();
         }
     }
 

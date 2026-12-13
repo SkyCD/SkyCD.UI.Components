@@ -118,9 +118,9 @@
       },
       "SkyCD.UI.Localization": {
         "type": "Direct",
-        "requested": "[0.1.0-alpha.1, 0.1.0-alpha.1]",
-        "resolved": "0.1.0-alpha.1",
-        "contentHash": "i2ml3itcIaxuft6Dom6Wm+EKrMKEqlWp7l+21m6XkUjeFjT8Y7owiJIbwEvw00n+n4y4/K7+dSWiingoqAZalg==",
+        "requested": "[0.1.0-alpha.3, 0.1.0-alpha.3]",
+        "resolved": "0.1.0-alpha.3",
+        "contentHash": "sDG4sQ3aCNKCtRkax7BgO8lyyWlWZzJvcHfzMR0kPTzGjVNx8iUQ3O0KHENM9zXU+X4FAU4yfMRCrSAyLP+W1Q==",
         "dependencies": {
           "Avalonia": "12.1.6",
           "I18Next.Net": "2.0.0",

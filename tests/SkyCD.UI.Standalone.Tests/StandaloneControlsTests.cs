@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
@@ -17,6 +18,7 @@ using Avalonia.Threading;
 using Avalonia.Themes.Simple;
 using Avalonia.VisualTree;
 using SkyCD.UI.Controls.Disclosure;
+using SkyCD.UI.Controls.Grids;
 using SkyCD.UI.Controls.Inputs;
 using SkyCD.UI.Controls.Preview;
 using SkyCD.UI.Controls.RichText;
@@ -75,6 +77,53 @@ public sealed class StandaloneControlsTests
 
             Assert.True(disclosure.IsExpanded);
             Assert.Contains(content, disclosure.GetVisualDescendants().Where(control => control.IsEffectivelyVisible));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void SkyGridKeepsInvalidEditorOutlineOnHoverAndFocus()
+    {
+        var grid = new SkyGrid
+        {
+            ItemsSource = new[] { "Value" },
+            ItemTemplate = new FuncDataTemplate<string>((value, _) => new TextBox
+            {
+                Text = value,
+                Classes = { "grid-editor", "invalid" }
+            })
+        };
+        var otherField = new TextBox();
+        var window = new Window
+        {
+            Content = new StackPanel { Children = { otherField, grid } }
+        };
+        window.Show();
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            var editor = Assert.Single(grid.GetVisualDescendants().OfType<TextBox>());
+            var outline = Assert.Single(editor.GetVisualDescendants().OfType<Border>(),
+                border => border.Name == "border");
+            Assert.True(editor.TryFindResource("SkyErrorForeground", editor.ActualThemeVariant, out var errorBrush));
+            Assert.True(otherField.Focus());
+            Assert.Equal(errorBrush, outline.BorderBrush);
+
+            var hoverPoint = editor.TranslatePoint(new Point(editor.Bounds.Width / 2, editor.Bounds.Height / 2), window);
+            Assert.NotNull(hoverPoint);
+            window.MouseMove(hoverPoint.Value, RawInputModifiers.None);
+            Assert.True(editor.IsPointerOver);
+            Assert.Equal(errorBrush, outline.BorderBrush);
+
+            Assert.True(editor.Focus());
+            Assert.Equal(errorBrush, outline.BorderBrush);
+
+            editor.Classes.Remove("invalid");
+            Assert.True(editor.TryFindResource("ThemeAccentBrush", editor.ActualThemeVariant, out var accentBrush));
+            Assert.Equal(accentBrush, outline.BorderBrush);
         }
         finally
         {

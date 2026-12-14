@@ -51,6 +51,9 @@
         <Style Selector="TextBox.grid-editor:focus:not(:error) /template/ Border#border">
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}" />
         </Style>
+        <Style Selector="TextBox.grid-editor.invalid /template/ Border#border">
+            <Setter Property="BorderBrush" Value="{DynamicResource SkyErrorForeground}" />
+        </Style>
         <Style Selector="CheckBox.grid-editor">
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="MinWidth" Value="0" />

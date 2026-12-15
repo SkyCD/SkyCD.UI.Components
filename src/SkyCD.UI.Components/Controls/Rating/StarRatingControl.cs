@@ -38,12 +38,12 @@ public class StarRatingControl : Control, IRangeValueProvider
     private const double Spacing = 2;
     private const double DefaultStarSize = 18;
 
-    public static readonly StyledProperty<int> ValueProperty =
-        AvaloniaProperty.Register<StarRatingControl, int>(
+    public static readonly StyledProperty<float> ValueProperty =
+        AvaloniaProperty.Register<StarRatingControl, float>(
             nameof(Value),
             defaultValue: 0,
             defaultBindingMode: BindingMode.TwoWay,
-            coerce: static (_, value) => Math.Clamp(value, 0, MaximumValue));
+            coerce: static (_, value) => CoerceValue(value));
 
     /// <summary>Label announced for the control by assistive technology, for example "Rating".</summary>
     public static readonly StyledProperty<string> RatingNameProperty =
@@ -87,7 +87,7 @@ public class StarRatingControl : Control, IRangeValueProvider
         remove => RemoveHandler(ValueSubmittedEvent, value);
     }
 
-    public int Value
+    public float Value
     {
         get => GetValue(ValueProperty);
         set => SetValue(ValueProperty, value);
@@ -108,7 +108,7 @@ public class StarRatingControl : Control, IRangeValueProvider
     }
 
     /// <summary>Number of stars drawn filled right now, including any pointer hover preview.</summary>
-    public int FillLevel => IsPreviewing ? hoveredStar : Value;
+    public float FillLevel => IsPreviewing ? hoveredStar : Value;
 
     internal bool IsPreviewing => hoveredStar > 0;
 
@@ -128,7 +128,7 @@ public class StarRatingControl : Control, IRangeValueProvider
     double IRangeValueProvider.LargeChange => 1;
 
     /// <summary>Text describing a value, for example "3 of 5", or the unrated text for 0.</summary>
-    public static string GetValueText(int value) =>
+    public static string GetValueText(float value) =>
         value <= 0
             ? LocalizationService.Current.Get(UiKeys.RatingNotSet)
             : LocalizationService.Current.Format(UiKeys.RatingValue, value, MaximumValue);
@@ -140,29 +140,29 @@ public class StarRatingControl : Control, IRangeValueProvider
     /// Returns the value produced by <paramref name="key"/>, or <see langword="null"/> when the key is not a
     /// rating command. Pure, so the keyboard map is testable without a window.
     /// </summary>
-    public static int? GetValueForKey(int currentValue, Key key, KeyModifiers modifiers)
+    public static int? GetValueForKey(float currentValue, Key key, KeyModifiers modifiers)
     {
         if ((modifiers & (KeyModifiers.Control | KeyModifiers.Alt | KeyModifiers.Meta)) != KeyModifiers.None)
         {
             return null;
         }
 
-        var current = Math.Clamp(currentValue, 0, MaximumValue);
+        var current = CoerceValue(currentValue);
         return key switch
         {
-            Key.Left or Key.Down => Math.Max(0, current - 1),
-            Key.Right or Key.Up => Math.Min(MaximumValue, current + 1),
+            Key.Left or Key.Down => Math.Max(0, (int)MathF.Ceiling(current) - 1),
+            Key.Right or Key.Up => Math.Min(MaximumValue, (int)MathF.Floor(current) + 1),
             Key.Home or Key.Back or Key.Delete => 0,
             Key.End => MaximumValue,
-            Key.Space or Key.Enter => current >= MaximumValue ? 0 : current + 1,
+            Key.Space or Key.Enter => current >= MaximumValue ? 0 : (int)MathF.Floor(current) + 1,
             _ => null
         };
     }
 
     /// <summary>Value produced by clicking <paramref name="starIndex"/> (1-based); clicking the selected star clears.</summary>
-    public static int GetValueForStarClick(int currentValue, int starIndex)
+    public static int GetValueForStarClick(float currentValue, int starIndex)
     {
-        var current = Math.Clamp(currentValue, 0, MaximumValue);
+        var current = CoerceValue(currentValue);
         return starIndex == current ? 0 : Math.Clamp(starIndex, 0, MaximumValue);
     }
 
@@ -273,9 +273,9 @@ public class StarRatingControl : Control, IRangeValueProvider
     }
 
     /// <summary>Sets the value and announces the change, exactly as keyboard, pointer and the automation peer do.</summary>
-    public void ApplyValue(int value)
+    public void ApplyValue(float value)
     {
-        var next = Math.Clamp(value, 0, MaximumValue);
+        var next = CoerceValue(value);
         // SetCurrentValue keeps a value binding intact, and because the property is TwoWay the
         // binding pushes the new value into the dialog draft immediately.
         SetCurrentValue(ValueProperty, next);
@@ -293,8 +293,10 @@ public class StarRatingControl : Control, IRangeValueProvider
                 "The star rating control is disabled and cannot accept a new value.");
         }
 
-        ApplyValue((int)Math.Clamp(Math.Round(value, MidpointRounding.AwayFromZero), 0, MaximumValue));
+        ApplyValue((float)value);
     }
+
+    private static float CoerceValue(float value) => float.IsNaN(value) ? 0 : Math.Clamp(value, 0, MaximumValue);
 
     /// <summary>Hit-tests <paramref name="point"/> (control coordinates) to a star; returns 0 outside the stars.</summary>
     public int GetStarAt(Point point)
@@ -456,7 +458,10 @@ public sealed class StarRatingCell : Control
     public int StarIndex { get; }
 
     /// <summary>True when the star is part of the current selection or hover preview.</summary>
-    public bool IsFilled => StarIndex <= owner.FillLevel;
+    public bool IsFilled => FillFraction == 1;
+
+    /// <summary>Fraction of this star filled by the saved rating or hover preview.</summary>
+    public float FillFraction => Math.Clamp(owner.FillLevel - (StarIndex - 1), 0, 1);
 
     /// <summary>True while the pointer previews this star.</summary>
     public bool IsHovered => owner.IsPreviewing && owner.FillLevel == StarIndex;
@@ -467,8 +472,19 @@ public sealed class StarRatingCell : Control
         var bounds = new Rect(Bounds.Size);
         context.FillRectangle(Brushes.Transparent, bounds);
         var outline = new Pen(owner.OutlineBrush, 1.5);
-        var fill = IsFilled ? (owner.IsPreviewing ? owner.HoverBrush : owner.FilledBrush) : null;
-        context.DrawGeometry(fill, outline, StarRatingControl.CreateStarGeometry(bounds));
+        var geometry = StarRatingControl.CreateStarGeometry(bounds);
+        var fill = owner.IsPreviewing ? owner.HoverBrush : owner.FilledBrush;
+        var fraction = FillFraction;
+        if (fraction is > 0 and < 1)
+        {
+            var starBounds = geometry.Bounds;
+            using (context.PushClip(new Rect(starBounds.X, bounds.Y, starBounds.Width * fraction, bounds.Height)))
+            {
+                context.DrawGeometry(fill, null, geometry);
+            }
+        }
+
+        context.DrawGeometry(fraction == 1 ? fill : null, outline, geometry);
 
         if (IsHovered)
         {

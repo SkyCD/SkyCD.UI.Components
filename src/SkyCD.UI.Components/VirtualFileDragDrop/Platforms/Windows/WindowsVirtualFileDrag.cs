@@ -6,7 +6,7 @@ using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 
-namespace SkyCD.UI.Components.VirtualFileDragDrop;
+namespace SkyCD.UI.Components.VirtualFileDragDrop.Platforms.Windows;
 
 /// <summary>Offers an Explorer virtual file with contents supplied only during the drop.</summary>
 [SupportedOSPlatform("windows")]

@@ -2,9 +2,9 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using static SkyCD.UI.Components.VirtualFileDragDrop.MacFilePromiseDrag;
+using static SkyCD.UI.Components.VirtualFileDragDrop.Platforms.MacOS.MacFilePromiseDrag;
 
-namespace SkyCD.UI.Components.VirtualFileDragDrop;
+namespace SkyCD.UI.Components.VirtualFileDragDrop.Platforms.MacOS;
 
 /// <summary>Coordinates the AppKit promise write on the provider's operation queue.</summary>
 [SupportedOSPlatform("macos")]

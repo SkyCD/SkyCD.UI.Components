@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 
-namespace SkyCD.UI.Components.VirtualFileDragDrop;
+namespace SkyCD.UI.Components.VirtualFileDragDrop.Platforms.Windows;
 
 [ComVisible(true)]
 [ClassInterface(ClassInterfaceType.None)]

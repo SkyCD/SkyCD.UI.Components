@@ -1,8 +1,8 @@
 using System;
-using SkyCD.UI.Components.VirtualFileDragDrop;
+using SkyCD.UI.Components.VirtualFileDragDrop.Platforms.X11;
 using Xunit;
 
-namespace SkyCD.UI.Standalone.Tests;
+namespace SkyCD.UI.Standalone.Tests.VirtualFileDragDrop;
 
 public sealed class LinuxDirectSaveDragTests
 {

@@ -5,6 +5,11 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Threading;
+using SkyCD.UI.Components.VirtualFileDragDrop.Events;
+using SkyCD.UI.Components.VirtualFileDragDrop.Exceptions;
+using SkyCD.UI.Components.VirtualFileDragDrop.Platforms.Windows;
+using SkyCD.UI.Components.VirtualFileDragDrop.Platforms.MacOS;
+using SkyCD.UI.Components.VirtualFileDragDrop.Platforms.X11;
 
 namespace SkyCD.UI.Components.VirtualFileDragDrop;
 

@@ -3,10 +3,10 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 using System.Threading.Tasks;
-using SkyCD.UI.Components.VirtualFileDragDrop;
+using SkyCD.UI.Components.VirtualFileDragDrop.Platforms.Windows;
 using Xunit;
 
-namespace SkyCD.UI.Standalone.Tests;
+namespace SkyCD.UI.Standalone.Tests.VirtualFileDragDrop;
 
 public sealed class WindowsVirtualFileDragTests
 {

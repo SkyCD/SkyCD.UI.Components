@@ -1,3 +1,4 @@
+using SkyCD.UI.Components.VirtualFileDragDrop.Exceptions;
 using System;
 using System.IO;
 using System.Reflection;
@@ -6,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 
-namespace SkyCD.UI.Components.VirtualFileDragDrop;
+namespace SkyCD.UI.Components.VirtualFileDragDrop.Platforms.X11;
 
 /// <summary>Offers XDS through GTK's X11 drag source and cursor handling.</summary>
 internal sealed class LinuxDirectSaveDrag(string fileName, Func<string, Task>? save, Func<bool, bool>? canDrop = null)

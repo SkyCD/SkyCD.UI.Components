@@ -1,11 +1,11 @@
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
-using SkyCD.UI.Components.VirtualFileDragDrop;
+using SkyCD.UI.Components.VirtualFileDragDrop.Platforms.MacOS;
 using Xunit;
-using static SkyCD.UI.Components.VirtualFileDragDrop.MacFilePromiseDrag;
+using static SkyCD.UI.Components.VirtualFileDragDrop.Platforms.MacOS.MacFilePromiseDrag;
 
-namespace SkyCD.UI.Standalone.Tests;
+namespace SkyCD.UI.Standalone.Tests.VirtualFileDragDrop;
 
 public sealed class MacFilePromiseTests
 {

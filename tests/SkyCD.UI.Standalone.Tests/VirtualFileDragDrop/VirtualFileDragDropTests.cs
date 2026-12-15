@@ -6,7 +6,7 @@ using SkyCD.UI.Components.VirtualFileDragDrop;
 using Xunit;
 using DragComponent = SkyCD.UI.Components.VirtualFileDragDrop.VirtualFileDragDrop;
 
-namespace SkyCD.UI.Standalone.Tests;
+namespace SkyCD.UI.Standalone.Tests.VirtualFileDragDrop;
 
 public sealed class VirtualFileDragDropTests
 {

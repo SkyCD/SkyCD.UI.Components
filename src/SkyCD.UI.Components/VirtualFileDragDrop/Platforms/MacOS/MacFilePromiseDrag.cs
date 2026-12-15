@@ -1,3 +1,4 @@
+using SkyCD.UI.Components.VirtualFileDragDrop.Exceptions;
 using System;
 using System.Collections.Concurrent;
 using System.IO;
@@ -6,7 +7,7 @@ using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 
-namespace SkyCD.UI.Components.VirtualFileDragDrop;
+namespace SkyCD.UI.Components.VirtualFileDragDrop.Platforms.MacOS;
 
 /// <summary>Exposes an AppKit file promise to Finder and other macOS drop targets.</summary>
 [SupportedOSPlatform("macos")]

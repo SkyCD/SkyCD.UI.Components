@@ -2,7 +2,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace SkyCD.UI.Components.VirtualFileDragDrop;
+namespace SkyCD.UI.Components.VirtualFileDragDrop.Events;
 
 public sealed record VirtualFileWriteRequest(
     IVirtualFileDragItem Item, Stream Stream, CancellationToken CancellationToken);

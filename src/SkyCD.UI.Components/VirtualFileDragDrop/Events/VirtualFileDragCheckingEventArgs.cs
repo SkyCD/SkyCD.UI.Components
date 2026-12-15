@@ -1,6 +1,6 @@
 using System;
 
-namespace SkyCD.UI.Components.VirtualFileDragDrop;
+namespace SkyCD.UI.Components.VirtualFileDragDrop.Events;
 
 public sealed class VirtualFileDragCheckingEventArgs(
     IVirtualFileDragItem item, VirtualFileDropTargetStatus targetStatus) : EventArgs

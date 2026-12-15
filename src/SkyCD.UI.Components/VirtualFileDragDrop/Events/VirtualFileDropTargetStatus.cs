@@ -1,4 +1,4 @@
-namespace SkyCD.UI.Components.VirtualFileDragDrop;
+namespace SkyCD.UI.Components.VirtualFileDragDrop.Events;
 
 public enum VirtualFileDropTargetStatus
 {

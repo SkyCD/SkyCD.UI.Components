@@ -38,12 +38,12 @@ public class StarRatingControl : Control, IRangeValueProvider
     private const double Spacing = 2;
     private const double DefaultStarSize = 18;
 
-    public static readonly StyledProperty<int> ValueProperty =
-        AvaloniaProperty.Register<StarRatingControl, int>(
+    public static readonly StyledProperty<float> ValueProperty =
+        AvaloniaProperty.Register<StarRatingControl, float>(
             nameof(Value),
             defaultValue: 0,
             defaultBindingMode: BindingMode.TwoWay,
-            coerce: static (_, value) => Math.Clamp(value, 0, MaximumValue));
+            coerce: static (_, value) => ClampRating(value));
 
     /// <summary>Label announced for the control by assistive technology, for example "Rating".</summary>
     public static readonly StyledProperty<string> RatingNameProperty =
@@ -87,7 +87,7 @@ public class StarRatingControl : Control, IRangeValueProvider
         remove => RemoveHandler(ValueSubmittedEvent, value);
     }
 
-    public int Value
+    public float Value
     {
         get => GetValue(ValueProperty);
         set => SetValue(ValueProperty, value);
@@ -108,7 +108,7 @@ public class StarRatingControl : Control, IRangeValueProvider
     }
 
     /// <summary>Number of stars drawn filled right now, including any pointer hover preview.</summary>
-    public int FillLevel => IsPreviewing ? hoveredStar : Value;
+    public int FillLevel => IsPreviewing ? hoveredStar : GetDisplayValue(Value);
 
     internal bool IsPreviewing => hoveredStar > 0;
 
@@ -128,7 +128,7 @@ public class StarRatingControl : Control, IRangeValueProvider
     double IRangeValueProvider.LargeChange => 1;
 
     /// <summary>Text describing a value, for example "3 of 5", or the unrated text for 0.</summary>
-    public static string GetValueText(int value) =>
+    public static string GetValueText(float value) =>
         value <= 0
             ? LocalizationService.Current.Get(UiKeys.RatingNotSet)
             : LocalizationService.Current.Format(UiKeys.RatingValue, value, MaximumValue);
@@ -230,7 +230,7 @@ public class StarRatingControl : Control, IRangeValueProvider
     /// <summary>Applies a keyboard command and reports whether it was a rating command.</summary>
     public bool ApplyKey(Key key, KeyModifiers modifiers)
     {
-        if (!IsEffectivelyEnabled || GetValueForKey(Value, key, modifiers) is not { } next)
+        if (!IsEffectivelyEnabled || GetValueForKey(GetDisplayValue(Value), key, modifiers) is not { } next)
         {
             return false;
         }
@@ -247,7 +247,7 @@ public class StarRatingControl : Control, IRangeValueProvider
             return false;
         }
 
-        ApplyValue(GetValueForStarClick(Value, starIndex));
+        ApplyValue(GetValueForStarClick(GetDisplayValue(Value), starIndex));
         return true;
     }
 
@@ -273,9 +273,9 @@ public class StarRatingControl : Control, IRangeValueProvider
     }
 
     /// <summary>Sets the value and announces the change, exactly as keyboard, pointer and the automation peer do.</summary>
-    public void ApplyValue(int value)
+    public void ApplyValue(float value)
     {
-        var next = Math.Clamp(value, 0, MaximumValue);
+        var next = ClampRating(value);
         // SetCurrentValue keeps a value binding intact, and because the property is TwoWay the
         // binding pushes the new value into the dialog draft immediately.
         SetCurrentValue(ValueProperty, next);
@@ -293,8 +293,13 @@ public class StarRatingControl : Control, IRangeValueProvider
                 "The star rating control is disabled and cannot accept a new value.");
         }
 
-        ApplyValue((int)Math.Clamp(Math.Round(value, MidpointRounding.AwayFromZero), 0, MaximumValue));
+        ApplyValue((float)value);
     }
+
+    private static float ClampRating(float value) => float.IsNaN(value) ? 0 : Math.Clamp(value, 0, MaximumValue);
+
+    private static int GetDisplayValue(float value) =>
+        value > 0 ? Math.Max(1, (int)MathF.Round(value, MidpointRounding.AwayFromZero)) : 0;
 
     /// <summary>Hit-tests <paramref name="point"/> (control coordinates) to a star; returns 0 outside the stars.</summary>
     public int GetStarAt(Point point)

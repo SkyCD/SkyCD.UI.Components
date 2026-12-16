@@ -1,19 +1,98 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SkyCD.SDK.Capabilities.Ui;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Dialogs;
 
 /// <summary>Displays a question using the shared SkyCD dialog layout.</summary>
 public partial class QuestionDialog : Window
 {
+    public static readonly StyledProperty<string> DetailsAutomationNameProperty =
+        AvaloniaProperty.Register<QuestionDialog, string>(nameof(DetailsAutomationName), "Details");
+
+    public string DetailsAutomationName
+    {
+        get => GetValue(DetailsAutomationNameProperty);
+        set => SetValue(DetailsAutomationNameProperty, value);
+    }
+
+    public static readonly StyledProperty<string> OkTextProperty =
+        AvaloniaProperty.Register<QuestionDialog, string>(nameof(OkText), "OK");
+
+    public string OkText
+    {
+        get => GetValue(OkTextProperty);
+        set => SetValue(OkTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> YesTextProperty =
+        AvaloniaProperty.Register<QuestionDialog, string>(nameof(YesText), "Yes");
+
+    public string YesText
+    {
+        get => GetValue(YesTextProperty);
+        set => SetValue(YesTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> NoTextProperty =
+        AvaloniaProperty.Register<QuestionDialog, string>(nameof(NoText), "No");
+
+    public string NoText
+    {
+        get => GetValue(NoTextProperty);
+        set => SetValue(NoTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> CancelTextProperty =
+        AvaloniaProperty.Register<QuestionDialog, string>(nameof(CancelText), "Cancel");
+
+    public string CancelText
+    {
+        get => GetValue(CancelTextProperty);
+        set => SetValue(CancelTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> SaveTextProperty =
+        AvaloniaProperty.Register<QuestionDialog, string>(nameof(SaveText), "Save");
+
+    public string SaveText
+    {
+        get => GetValue(SaveTextProperty);
+        set => SetValue(SaveTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> DiscardTextProperty =
+        AvaloniaProperty.Register<QuestionDialog, string>(nameof(DiscardText), "Discard");
+
+    public string DiscardText
+    {
+        get => GetValue(DiscardTextProperty);
+        set => SetValue(DiscardTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> SaveAnywayTextProperty =
+        AvaloniaProperty.Register<QuestionDialog, string>(nameof(SaveAnywayText), "Yes, Save");
+
+    public string SaveAnywayText
+    {
+        get => GetValue(SaveAnywayTextProperty);
+        set => SetValue(SaveAnywayTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> DoNotSaveTextProperty =
+        AvaloniaProperty.Register<QuestionDialog, string>(nameof(DoNotSaveText), "No, Do Not Save");
+
+    public string DoNotSaveText
+    {
+        get => GetValue(DoNotSaveTextProperty);
+        set => SetValue(DoNotSaveTextProperty, value);
+    }
+
     private QuestionResult result = QuestionResult.Cancel;
 
     public QuestionDialog(string title, string question, QuestionButtons buttons = QuestionButtons.YesNo,
@@ -40,21 +119,21 @@ public partial class QuestionDialog : Window
         DetailsBorder.IsVisible = details is { Count: > 0 };
         DetailsList.ItemsSource = details;
 
-        var ok = (QuestionResult.Ok, UiKeys.Ok);
-        var yes = (QuestionResult.Yes, UiKeys.Yes);
-        var no = (QuestionResult.No, UiKeys.No);
-        var cancel = (QuestionResult.Cancel, UiKeys.Cancel);
+        var ok = (QuestionResult.Ok, OkTextProperty);
+        var yes = (QuestionResult.Yes, YesTextProperty);
+        var no = (QuestionResult.No, NoTextProperty);
+        var cancel = (QuestionResult.Cancel, CancelTextProperty);
 
-        (QuestionResult Result, string Label)[] buttons = questionButtons switch
+        (QuestionResult Result, StyledProperty<string> Label)[] buttons = questionButtons switch
         {
             QuestionButtons.Ok => [ok],
             QuestionButtons.OkCancel => [ok, cancel],
             QuestionButtons.YesNo => [yes, no],
             QuestionButtons.YesNoCancel => [yes, no, cancel],
             QuestionButtons.SaveDiscardCancel =>
-                [(QuestionResult.Save, UiKeys.Save), (QuestionResult.Discard, UiKeys.Discard), cancel],
+                [(QuestionResult.Save, SaveTextProperty), (QuestionResult.Discard, DiscardTextProperty), cancel],
             QuestionButtons.SaveAnywayCancel =>
-                [(QuestionResult.Save, UiKeys.SaveDataLossSaveAnyway), (QuestionResult.Cancel, UiKeys.SaveDataLossDoNotSave)],
+                [(QuestionResult.Save, SaveAnywayTextProperty), (QuestionResult.Cancel, DoNotSaveTextProperty)],
             _ => throw new ArgumentOutOfRangeException(nameof(questionButtons))
         };
 
@@ -74,12 +153,18 @@ public partial class QuestionDialog : Window
         {
             var button = new Button
             {
-                Content = hasCustomAction && result == QuestionResult.Ok
-                    ? actionLabel
-                    : LocalizationService.Current.Get(label),
                 IsDefault = !preferNegative && result == defaultResult,
                 IsCancel = result == cancelResult
             };
+            if (hasCustomAction && result == QuestionResult.Ok)
+            {
+                button.Content = actionLabel;
+            }
+            else
+            {
+                button.Bind(ContentControl.ContentProperty, this.GetObservable(label));
+            }
+
             if (preferNegative && result == QuestionResult.No)
             {
                 Opened += (_, _) => button.Focus();

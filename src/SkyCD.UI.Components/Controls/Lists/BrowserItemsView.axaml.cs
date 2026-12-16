@@ -16,13 +16,38 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SkyCD.UI.Controls.Preview;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Lists;
 
 public partial class BrowserItemsView : UserControl
 {
+    public static readonly StyledProperty<string> SortAscendingTextProperty =
+        AvaloniaProperty.Register<BrowserItemsView, string>(nameof(SortAscendingText), "Sort ascending");
+
+    public string SortAscendingText
+    {
+        get => GetValue(SortAscendingTextProperty);
+        set => SetValue(SortAscendingTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> SortDescendingTextProperty =
+        AvaloniaProperty.Register<BrowserItemsView, string>(nameof(SortDescendingText), "Sort descending");
+
+    public string SortDescendingText
+    {
+        get => GetValue(SortDescendingTextProperty);
+        set => SetValue(SortDescendingTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> ThumbnailNameFormatProperty =
+        AvaloniaProperty.Register<BrowserItemsView, string>(nameof(ThumbnailNameFormat), "Thumbnail of {0}");
+
+    public string ThumbnailNameFormat
+    {
+        get => GetValue(ThumbnailNameFormatProperty);
+        set => SetValue(ThumbnailNameFormatProperty, value);
+    }
+
     private static readonly FuncValueConverter<object?, bool> HasNonEmptyValueConverter =
         new(value => !string.IsNullOrWhiteSpace(value?.ToString()));
     private static readonly FuncValueConverter<object?, IBrush> BrushFromStringConverter =
@@ -745,9 +770,9 @@ public partial class BrowserItemsView : UserControl
 
             headerPanel.Children.Add(headerText);
             cellBorder.Child = headerPanel;
-            ToolTip.SetTip(cellBorder, LocalizationService.Current.Get(isSortColumn && !isSortDescending
-                ? UiKeys.SortDescendingAction
-                : UiKeys.SortAscendingAction));
+            cellBorder.Bind(ToolTip.TipProperty, this.GetObservable(isSortColumn && !isSortDescending
+                ? SortDescendingTextProperty
+                : SortAscendingTextProperty));
             cellGrid.Children.Add(cellBorder);
 
             var splitter = new Border
@@ -1284,7 +1309,7 @@ public partial class BrowserItemsView : UserControl
                 Stretch = Stretch.UniformToFill,
                 ThumbnailProvider = thumbnailProvider
             };
-            thumbnail.Bind(AutomationProperties.NameProperty, PreviewAutomationBinding.CreateThumbnailName());
+            thumbnail.Bind(AutomationProperties.NameProperty, PreviewAutomationBinding.CreateThumbnailName(this));
             iconContainer.Children.Add(thumbnail);
         }
 

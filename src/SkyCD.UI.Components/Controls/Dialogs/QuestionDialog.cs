@@ -1,6 +1,5 @@
 using System.Threading.Tasks;
 using Avalonia.Media;
-using SkyCD.SDK.Capabilities.Ui;
 using SkyCD.UI.Dialogs;
 using SharedQuestionDialog = SkyCD.UI.Dialogs.QuestionDialog;
 

@@ -2,8 +2,8 @@
 
 Reusable Avalonia controls, dialogs and theme for .NET 10 applications.
 
-Install `SkyCD.UI.Components` from the SkyCD GitHub Packages NuGet feed. The library includes the shared translation catalogs and design tokens.
-Before loading controls, call `ComponentTranslations.Register(LocalizationService.Current)` to load their default labels. Register application catalogs afterward to override those defaults.
+Install `SkyCD.UI.Components` from the SkyCD GitHub Packages NuGet feed. The library includes the shared design tokens.
+Controls provide English defaults for labels and accessibility names. Set the control’s text properties directly or through a style to supply different labels.
 The package ships one assembly named `SkyCD.UI.Components.dll`.
 
 Choose a base theme and include the component styles:

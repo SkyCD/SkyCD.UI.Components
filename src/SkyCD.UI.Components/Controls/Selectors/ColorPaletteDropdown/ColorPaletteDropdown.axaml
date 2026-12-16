@@ -1,9 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:componentText="using:SkyCD.UI.Components.Localization"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:input="using:SkyCD.UI.Controls.Inputs"
              xmlns:palette="clr-namespace:SkyCD.UI.Controls.Selectors.ColorPaletteDropdown"
-             xmlns:i18n="clr-namespace:SkyCD.UI.Localization;assembly=SkyCD.UI.Localization"
              x:Class="SkyCD.UI.Controls.Selectors.ColorPaletteDropdown.ColorPaletteDropdownControl"
              x:Name="Root">
     <UserControl.Styles>
@@ -66,7 +64,7 @@
                     CornerRadius="{DynamicResource SkyCornerRadius}"
                     Padding="{DynamicResource SkyInsetMd}">
                 <StackPanel Spacing="{DynamicResource SkySpaceSm}">
-                    <TextBlock Text="{i18n:Translate {x:Static componentText:UiKeys.Color}}"
+                    <TextBlock Text="{Binding #Root.ColorText}"
                                Foreground="{DynamicResource ThemeForegroundBrush}"
                                FontSize="{DynamicResource SkyFontSecondary}"
                                FontWeight="SemiBold" />
@@ -94,7 +92,7 @@
                         </Grid>
                     </Border>
 
-                    <TextBlock Text="{i18n:Translate {x:Static componentText:UiKeys.Hue}}"
+                    <TextBlock Text="{Binding #Root.HueText}"
                                Margin="{DynamicResource SkyGapTopXxs}"
                                Foreground="{DynamicResource ThemeForegroundBrush}"
                                FontSize="{DynamicResource SkyFontSecondary}"
@@ -122,7 +120,7 @@
                         </Grid>
                     </Border>
 
-                    <input:LabeledTextBox Label="{i18n:Translate {x:Static componentText:UiKeys.Hex}}" Margin="{DynamicResource SkyGapTopXxs}"
+                    <input:LabeledTextBox Label="{Binding #Root.HexText}" Margin="{DynamicResource SkyGapTopXxs}"
                                           x:Name="HexTextBox"
                                           Width="200"
                                           HorizontalAlignment="Left"

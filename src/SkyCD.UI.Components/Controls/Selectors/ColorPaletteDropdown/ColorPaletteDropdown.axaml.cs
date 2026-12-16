@@ -14,6 +14,33 @@ namespace SkyCD.UI.Controls.Selectors.ColorPaletteDropdown;
 
 public partial class ColorPaletteDropdownControl : UserControl
 {
+    public static readonly StyledProperty<string> ColorTextProperty =
+        AvaloniaProperty.Register<ColorPaletteDropdownControl, string>(nameof(ColorText), "Color");
+
+    public string ColorText
+    {
+        get => GetValue(ColorTextProperty);
+        set => SetValue(ColorTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> HueTextProperty =
+        AvaloniaProperty.Register<ColorPaletteDropdownControl, string>(nameof(HueText), "Hue");
+
+    public string HueText
+    {
+        get => GetValue(HueTextProperty);
+        set => SetValue(HueTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> HexTextProperty =
+        AvaloniaProperty.Register<ColorPaletteDropdownControl, string>(nameof(HexText), "Hex");
+
+    public string HexText
+    {
+        get => GetValue(HexTextProperty);
+        set => SetValue(HexTextProperty, value);
+    }
+
     public static readonly StyledProperty<IEnumerable<string>?> ItemsSourceProperty =
         AvaloniaProperty.Register<ColorPaletteDropdownControl, IEnumerable<string>?>(nameof(ItemsSource));
 

@@ -14,6 +14,69 @@ namespace SkyCD.UI.Controls.RichText;
 
 public partial class RichTextEditor : UserControl
 {
+    public static readonly StyledProperty<string> BoldTextProperty =
+        AvaloniaProperty.Register<RichTextEditor, string>(nameof(BoldText), "Bold");
+
+    public string BoldText
+    {
+        get => GetValue(BoldTextProperty);
+        set => SetValue(BoldTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> ItalicTextProperty =
+        AvaloniaProperty.Register<RichTextEditor, string>(nameof(ItalicText), "Italic");
+
+    public string ItalicText
+    {
+        get => GetValue(ItalicTextProperty);
+        set => SetValue(ItalicTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> UnderlineTextProperty =
+        AvaloniaProperty.Register<RichTextEditor, string>(nameof(UnderlineText), "Underline");
+
+    public string UnderlineText
+    {
+        get => GetValue(UnderlineTextProperty);
+        set => SetValue(UnderlineTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> StrikeoutTextProperty =
+        AvaloniaProperty.Register<RichTextEditor, string>(nameof(StrikeoutText), "Strikethrough");
+
+    public string StrikeoutText
+    {
+        get => GetValue(StrikeoutTextProperty);
+        set => SetValue(StrikeoutTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> BulletsTextProperty =
+        AvaloniaProperty.Register<RichTextEditor, string>(nameof(BulletsText), "Bullets");
+
+    public string BulletsText
+    {
+        get => GetValue(BulletsTextProperty);
+        set => SetValue(BulletsTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> UndoTextProperty =
+        AvaloniaProperty.Register<RichTextEditor, string>(nameof(UndoText), "Undo");
+
+    public string UndoText
+    {
+        get => GetValue(UndoTextProperty);
+        set => SetValue(UndoTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> RedoTextProperty =
+        AvaloniaProperty.Register<RichTextEditor, string>(nameof(RedoText), "Redo");
+
+    public string RedoText
+    {
+        get => GetValue(RedoTextProperty);
+        set => SetValue(RedoTextProperty, value);
+    }
+
     public static readonly StyledProperty<string> RtfTextProperty =
         AvaloniaProperty.Register<RichTextEditor, string>(
             nameof(RtfText),

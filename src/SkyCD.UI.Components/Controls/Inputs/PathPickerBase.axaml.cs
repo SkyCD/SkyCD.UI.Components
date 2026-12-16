@@ -10,13 +10,30 @@ using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Inputs;
 
 /// <summary>Shared appearance and keyboard behavior for local path pickers.</summary>
 public abstract partial class PathPickerBase : UserControl
 {
+    public static readonly StyledProperty<string> BrowseTextProperty =
+        AvaloniaProperty.Register<PathPickerBase, string>(nameof(BrowseText), "Browse...");
+
+    public string BrowseText
+    {
+        get => GetValue(BrowseTextProperty);
+        set => SetValue(BrowseTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> BrowseAutomationNameProperty =
+        AvaloniaProperty.Register<PathPickerBase, string>(nameof(BrowseAutomationName), "Browse...");
+
+    public string BrowseAutomationName
+    {
+        get => GetValue(BrowseAutomationNameProperty);
+        set => SetValue(BrowseAutomationNameProperty, value);
+    }
+
     public static readonly StyledProperty<string?> LabelProperty =
         AvaloniaProperty.Register<PathPickerBase, string?>(nameof(Label));
 
@@ -43,7 +60,7 @@ public abstract partial class PathPickerBase : UserControl
 
     private string? validationFeedback;
 
-    protected PathPickerBase(string pathPropertyName, string browseNameKey)
+    protected PathPickerBase(string pathPropertyName)
     {
         InitializeComponent();
         PathEditor.Bind(TextBox.TextProperty, new Binding(pathPropertyName)
@@ -52,7 +69,7 @@ public abstract partial class PathPickerBase : UserControl
             Mode = BindingMode.TwoWay,
             UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged
         });
-        BrowseButton.Bind(AutomationProperties.NameProperty, TranslateExtension.CreateBinding(browseNameKey));
+        BrowseButton.Bind(AutomationProperties.NameProperty, new Binding(nameof(BrowseAutomationName)) { Source = this });
         LabeledField.Bind(LabeledInput.TooltipProperty, new MultiBinding
         {
             Bindings =

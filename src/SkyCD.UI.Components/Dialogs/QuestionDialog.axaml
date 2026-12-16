@@ -1,8 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
-        xmlns:componentText="using:SkyCD.UI.Components.Localization"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:i18n="clr-namespace:SkyCD.UI.Localization;assembly=SkyCD.UI.Localization"
         x:Class="SkyCD.UI.Dialogs.QuestionDialog"
+        Classes="question-dialog"
+        x:Name="Dialog"
         Width="{DynamicResource SkyQuestionDialogWidth}"
         SizeToContent="Height"
         CanResize="False"
@@ -29,7 +29,7 @@
                 Padding="{DynamicResource SkyInsetSm}">
             <ScrollViewer x:Name="QuestionDetails"
                           Focusable="True"
-                          AutomationProperties.Name="{i18n:Translate {x:Static componentText:UiKeys.QuestionDetails}}">
+                          AutomationProperties.Name="{Binding #Dialog.DetailsAutomationName}">
                 <ItemsControl x:Name="DetailsList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>

@@ -11,14 +11,30 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Inputs;
 
 /// <summary>A labeled dropdown with optional filtering and checkbox selection.</summary>
 public sealed partial class LabeledSelect : UserControl
 {
+    public static readonly StyledProperty<string> ClearTextProperty =
+        AvaloniaProperty.Register<LabeledSelect, string>(nameof(ClearText), "Clear");
+
+    public string ClearText
+    {
+        get => GetValue(ClearTextProperty);
+        set => SetValue(ClearTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> SearchTextProperty =
+        AvaloniaProperty.Register<LabeledSelect, string>(nameof(SearchText), "Search");
+
+    public string SearchText
+    {
+        get => GetValue(SearchTextProperty);
+        set => SetValue(SearchTextProperty, value);
+    }
+
     public static readonly StyledProperty<string?> LabelProperty =
         LabeledInput.LabelProperty.AddOwner<LabeledSelect>();
     public static readonly StyledProperty<string?> TooltipProperty =
@@ -186,6 +202,11 @@ public sealed partial class LabeledSelect : UserControl
         if (!ready)
         {
             return;
+        }
+
+        if (change.Property == SearchTextProperty)
+        {
+            RefreshSelection();
         }
 
         if (change.Property == LabelProperty || change.Property == TooltipProperty ||
@@ -361,7 +382,7 @@ public sealed partial class LabeledSelect : UserControl
         SelectionText.Text = labels.Length == 0 ? PlaceholderText : string.Join(", ", labels);
         DropdownButton.IsTabStop = !UseInput;
         SearchBox.PlaceholderText = OptionsPopup.IsOpen
-            ? LocalizationService.Current.Get(UiKeys.Search)
+            ? SearchText
             : SelectionText.Text;
         ToolTip.SetTip(UseInput ? SearchBox : DropdownButton,
             OptionsPopup.IsOpen || labels.Length == 0 ? null : SelectionText.Text);

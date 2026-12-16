@@ -5,8 +5,6 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Platform.Storage;
 using SkyCD.UI.Dialogs;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Inputs;
 
@@ -16,7 +14,9 @@ public class FolderPicker : PathPickerBase
     public static readonly StyledProperty<string?> FolderPathProperty =
         AvaloniaProperty.Register<FolderPicker, string?>(nameof(FolderPath), defaultBindingMode: BindingMode.TwoWay);
 
-    public FolderPicker() : base(nameof(FolderPath), UiKeys.BrowseFolder)
+    static FolderPicker() => BrowseAutomationNameProperty.OverrideDefaultValue<FolderPicker>("Browse for folder");
+
+    public FolderPicker() : base(nameof(FolderPath))
     {
     }
 

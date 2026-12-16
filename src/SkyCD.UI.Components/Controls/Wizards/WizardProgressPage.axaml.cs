@@ -7,6 +7,15 @@ namespace SkyCD.UI.Controls.Wizards;
 /// <remarks>Back and Next stay hidden so the caller decides when the work may be left.</remarks>
 public partial class WizardProgressPage : WizardPage
 {
+    public static readonly StyledProperty<string> ProgressAutomationNameProperty =
+        AvaloniaProperty.Register<WizardProgressPage, string>(nameof(ProgressAutomationName), "Progress");
+
+    public string ProgressAutomationName
+    {
+        get => GetValue(ProgressAutomationNameProperty);
+        set => SetValue(ProgressAutomationNameProperty, value);
+    }
+
     public static readonly StyledProperty<string?> TitleProperty =
         AvaloniaProperty.Register<WizardProgressPage, string?>(nameof(Title));
 

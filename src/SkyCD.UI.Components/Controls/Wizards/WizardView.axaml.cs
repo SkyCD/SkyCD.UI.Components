@@ -7,8 +7,6 @@ using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Wizards;
 
@@ -21,6 +19,42 @@ namespace SkyCD.UI.Controls.Wizards;
 /// </remarks>
 public partial class WizardView : UserControl
 {
+    public static readonly StyledProperty<string> BackTextProperty =
+        AvaloniaProperty.Register<WizardView, string>(nameof(BackText), "< _Back");
+
+    public string BackText
+    {
+        get => GetValue(BackTextProperty);
+        set => SetValue(BackTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> NextTextProperty =
+        AvaloniaProperty.Register<WizardView, string>(nameof(NextText), "_Next >");
+
+    public string NextText
+    {
+        get => GetValue(NextTextProperty);
+        set => SetValue(NextTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> CancelTextProperty =
+        AvaloniaProperty.Register<WizardView, string>(nameof(CancelText), "Cancel");
+
+    public string CancelText
+    {
+        get => GetValue(CancelTextProperty);
+        set => SetValue(CancelTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> CloseTextProperty =
+        AvaloniaProperty.Register<WizardView, string>(nameof(CloseText), "Close");
+
+    public string CloseText
+    {
+        get => GetValue(CloseTextProperty);
+        set => SetValue(CloseTextProperty, value);
+    }
+
     public static readonly StyledProperty<WizardPage?> CurrentPageProperty =
         AvaloniaProperty.Register<WizardView, WizardPage?>(nameof(CurrentPage));
 
@@ -83,6 +117,11 @@ public partial class WizardView : UserControl
         if (change.Property == CurrentPageProperty)
         {
             ApplyPage(change.OldValue as WizardPage, change.NewValue as WizardPage);
+        }
+        else if (change.Property == BackTextProperty || change.Property == NextTextProperty
+            || change.Property == CancelTextProperty || change.Property == CloseTextProperty)
+        {
+            ApplyNavigation();
         }
     }
 
@@ -176,10 +215,10 @@ public partial class WizardView : UserControl
         var page = CurrentPage;
         BackButton.IsVisible = page?.ShowBackButton == true;
         BackButton.IsEnabled = history.Count > 0;
-        BackButton.Content = page?.BackButtonText is { Length: > 0 } back ? back : Text(UiKeys.Back);
+        BackButton.Content = page?.BackButtonText is { Length: > 0 } back ? back : BackText;
         NextButton.IsVisible = page?.ShowNextButton == true;
-        NextButton.Content = page?.NextButtonText is { Length: > 0 } next ? next : Text(UiKeys.Next);
-        CancelButton.Content = Text(TryNextOf(page, out _) ? UiKeys.Cancel : UiKeys.Close);
+        NextButton.Content = page?.NextButtonText is { Length: > 0 } next ? next : NextText;
+        CancelButton.Content = TryNextOf(page, out _) ? CancelText : CloseText;
     }
 
     private void OnNextClick(object? sender, RoutedEventArgs e)
@@ -293,5 +332,4 @@ public partial class WizardView : UserControl
         }
     }
 
-    private static string Text(string key) => LocalizationService.Current.Get(key);
 }

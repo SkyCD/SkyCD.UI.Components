@@ -8,8 +8,6 @@ using Avalonia.Data;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using SkyCD.UI.Dialogs;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Inputs;
 
@@ -22,13 +20,20 @@ public sealed class FilePicker : PathPickerBase
     public static readonly StyledProperty<IReadOnlyList<FilePickerFileType>?> FileTypeFilterProperty =
         AvaloniaProperty.Register<FilePicker, IReadOnlyList<FilePickerFileType>?>(nameof(FileTypeFilter));
 
-    private static readonly StyledProperty<string?> FileErrorProperty = AvaloniaProperty.Register<FilePicker, string?>("FileError");
+    public static readonly StyledProperty<string?> FileErrorProperty = AvaloniaProperty.Register<FilePicker, string?>(nameof(FileError), "Select an existing file.");
     private bool showFileError;
     private bool isBrowsing;
 
-    public FilePicker() : base(nameof(FilePath), UiKeys.BrowseFile)
+    public string? FileError
     {
-        this.Bind(FileErrorProperty, TranslateExtension.CreateBinding(UiKeys.FilePickerRequired));
+        get => GetValue(FileErrorProperty);
+        set => SetValue(FileErrorProperty, value);
+    }
+
+    static FilePicker() => BrowseAutomationNameProperty.OverrideDefaultValue<FilePicker>("Browse for file");
+
+    public FilePicker() : base(nameof(FilePath))
+    {
         AddHandler(LostFocusEvent, OnPickerLostFocus);
     }
 
@@ -104,7 +109,7 @@ public sealed class FilePicker : PathPickerBase
 
         var files = await ModalStoragePicker.OpenFileAsync(owner, new FilePickerOpenOptions
         {
-            Title = PickerTitle ?? Label ?? PathName ?? LocalizationService.Current.Get(UiKeys.BrowseFile),
+            Title = PickerTitle ?? Label ?? PathName ?? BrowseAutomationName,
             AllowMultiple = false,
             SuggestedStartLocation = startFolder,
             FileTypeFilter = FileTypeFilter

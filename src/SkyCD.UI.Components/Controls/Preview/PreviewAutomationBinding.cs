@@ -3,39 +3,33 @@ using System.Collections.Generic;
 using System.Globalization;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
+using SkyCD.UI.Controls.Lists;
 
 namespace SkyCD.UI.Controls.Preview;
 
-/// <summary>
-/// Builds screen-reader names for previews and thumbnails. The name is a localized template that
-/// includes the entry name, and it re-evaluates when the culture changes.
-/// </summary>
+/// <summary>Builds screen-reader names from an entry name and a caller-overridable format.</summary>
 public static class PreviewAutomationBinding
 {
-    /// <summary>Localized name for a browser thumbnail of the bound item.</summary>
-    public static MultiBinding CreateThumbnailName() => Create(PreviewKeys.ThumbnailAutomation);
+    public static MultiBinding CreateThumbnailName() => Create(new Binding("Name"), new Binding(), "Thumbnail of {0}");
 
-    /// <summary>Localized name for the large preview of the bound entry.</summary>
-    public static MultiBinding CreatePreviewImageName() => Create(PreviewKeys.PreviewImageAutomation);
+    public static MultiBinding CreatePreviewImageName() => Create(new Binding("Name"), new Binding(), "Preview image of {0}");
 
-    private static MultiBinding Create(string key) => new()
+    internal static MultiBinding CreateThumbnailName(BrowserItemsView owner) =>
+        Create(new Binding("Name"), new Binding(nameof(owner.ThumbnailNameFormat)) { Source = owner }, "Thumbnail of {0}");
+
+    internal static MultiBinding Create(Binding name, Binding format, string fallbackFormat) => new()
     {
-        Bindings =
-        {
-            new Binding("Name"),
-            new Binding(nameof(LocalizationService.CurrentCulture)) { Source = LocalizationService.Current }
-        },
-        Converter = new TemplateConverter(key)
+        Bindings = { name, format },
+        Converter = new TemplateConverter(fallbackFormat)
     };
 
-    private sealed class TemplateConverter(string key) : IMultiValueConverter
+    private sealed class TemplateConverter(string fallbackFormat) : IMultiValueConverter
     {
-        public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
+        public object Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
         {
             var name = values.Count > 0 ? values[0] as string : null;
-            return LocalizationService.Current.Format(key, name ?? string.Empty);
+            var format = values.Count > 1 ? values[1] as string : null;
+            return string.Format(culture, format ?? fallbackFormat, name ?? string.Empty);
         }
     }
 }

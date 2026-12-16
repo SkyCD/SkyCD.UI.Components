@@ -15,6 +15,24 @@ namespace SkyCD.UI.Controls.Progress;
 /// <summary>Displays an observable log, with caller-provided row bindings and actions.</summary>
 public sealed partial class OperationLogViewer : UserControl
 {
+    public static readonly StyledProperty<string> CopyTextProperty =
+        AvaloniaProperty.Register<OperationLogViewer, string>(nameof(CopyText), "Copy");
+
+    public string CopyText
+    {
+        get => GetValue(CopyTextProperty);
+        set => SetValue(CopyTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> ClearTextProperty =
+        AvaloniaProperty.Register<OperationLogViewer, string>(nameof(ClearText), "Clear");
+
+    public string ClearText
+    {
+        get => GetValue(ClearTextProperty);
+        set => SetValue(ClearTextProperty, value);
+    }
+
     public static readonly StyledProperty<string?> HeaderProperty =
         AvaloniaProperty.Register<OperationLogViewer, string?>(nameof(Header));
 

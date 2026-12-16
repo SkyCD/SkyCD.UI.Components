@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="SkyCD.UI.Controls.Wizards.WizardView">
+             x:Class="SkyCD.UI.Controls.Wizards.WizardView"
+        x:Name="Root">
     <!-- Pages are the markup content property of this view, so the chrome is assigned explicitly. -->
     <UserControl.Content>
         <Grid RowDefinitions="*,Auto">

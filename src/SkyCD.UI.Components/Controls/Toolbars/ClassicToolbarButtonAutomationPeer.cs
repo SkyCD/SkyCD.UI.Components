@@ -2,7 +2,6 @@ using System;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Toolbars;
 
@@ -55,7 +54,7 @@ internal sealed class ClassicToolbarButtonAutomationPeer : ButtonAutomationPeer,
     protected override string? GetNameCore()
     {
         var name = base.GetNameCore();
-        return string.IsNullOrEmpty(name) ? MnemonicText.Strip(Button.Text) : name;
+        return string.IsNullOrEmpty(name) ? Button.Text?.Replace("_", string.Empty).Replace("&", string.Empty) : name;
     }
 
     private static ToggleState ToState(bool isChecked) =>

@@ -1,9 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:componentText="using:SkyCD.UI.Components.Localization"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:search="using:SkyCD.UI.Controls.SearchTextBox"
              xmlns:inputs="using:SkyCD.UI.Controls.Inputs"
-             xmlns:i18n="using:SkyCD.UI.Localization"
              xmlns:lucide="using:IconPacks.Avalonia.Lucide"
              x:Class="SkyCD.UI.Controls.Inputs.LabeledSelect"
              x:Name="Field">
@@ -131,8 +129,8 @@
                     VerticalAlignment="Center" HorizontalContentAlignment="Center" Padding="0"
                     IsVisible="False"
                     Margin="{DynamicResource SkyComboBoxInlineClearMargin}"
-                    AutomationProperties.Name="{i18n:Translate {x:Static componentText:UiKeys.Clear}}"
-                    ToolTip.Tip="{i18n:Translate {x:Static componentText:UiKeys.Clear}}"
+                    AutomationProperties.Name="{Binding #Field.ClearText}"
+                    ToolTip.Tip="{Binding #Field.ClearText}"
                     Click="OnClearClick">
                 <Border Width="{DynamicResource SkyComboBoxInlineClearBadgeSize}"
                         Height="{DynamicResource SkyComboBoxInlineClearBadgeSize}"

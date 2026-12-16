@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+using Avalonia.Data;
 using System;
 using System.Collections;
 using System.Threading.Tasks;
@@ -17,6 +19,69 @@ namespace SkyCD.UI.Controls.Preview;
 /// </summary>
 public partial class MediaPreviewPane : UserControl
 {
+    public static readonly StyledProperty<string> EntryNameAutomationProperty =
+        AvaloniaProperty.Register<MediaPreviewPane, string>(nameof(EntryNameAutomation), "Selected item");
+
+    public string EntryNameAutomation
+    {
+        get => GetValue(EntryNameAutomationProperty);
+        set => SetValue(EntryNameAutomationProperty, value);
+    }
+
+    public static readonly StyledProperty<string> StateAutomationProperty =
+        AvaloniaProperty.Register<MediaPreviewPane, string>(nameof(StateAutomation), "Preview availability");
+
+    public string StateAutomation
+    {
+        get => GetValue(StateAutomationProperty);
+        set => SetValue(StateAutomationProperty, value);
+    }
+
+    public static readonly StyledProperty<string> PreviewTextAutomationProperty =
+        AvaloniaProperty.Register<MediaPreviewPane, string>(nameof(PreviewTextAutomation), "Preview text of {0}");
+
+    public string PreviewTextAutomation
+    {
+        get => GetValue(PreviewTextAutomationProperty);
+        set => SetValue(PreviewTextAutomationProperty, value);
+    }
+
+    public static readonly StyledProperty<string> LoadingAutomationProperty =
+        AvaloniaProperty.Register<MediaPreviewPane, string>(nameof(LoadingAutomation), "Loading...");
+
+    public string LoadingAutomation
+    {
+        get => GetValue(LoadingAutomationProperty);
+        set => SetValue(LoadingAutomationProperty, value);
+    }
+
+    public static readonly StyledProperty<string> FieldsHeaderProperty =
+        AvaloniaProperty.Register<MediaPreviewPane, string>(nameof(FieldsHeader), "Details");
+
+    public string FieldsHeader
+    {
+        get => GetValue(FieldsHeaderProperty);
+        set => SetValue(FieldsHeaderProperty, value);
+    }
+
+    public static readonly StyledProperty<string> FieldsAutomationProperty =
+        AvaloniaProperty.Register<MediaPreviewPane, string>(nameof(FieldsAutomation), "Preview fields");
+
+    public string FieldsAutomation
+    {
+        get => GetValue(FieldsAutomationProperty);
+        set => SetValue(FieldsAutomationProperty, value);
+    }
+
+    public static readonly StyledProperty<string> CopyValueTextProperty =
+        AvaloniaProperty.Register<MediaPreviewPane, string>(nameof(CopyValueText), "Copy");
+
+    public string CopyValueText
+    {
+        get => GetValue(CopyValueTextProperty);
+        set => SetValue(CopyValueTextProperty, value);
+    }
+
     public static readonly StyledProperty<MediaPreviewState> StateProperty =
         AvaloniaProperty.Register<MediaPreviewPane, MediaPreviewState>(nameof(State));
 
@@ -56,6 +121,10 @@ public partial class MediaPreviewPane : UserControl
 
         previewImageControl = this.FindControl<Image>("PreviewImageControl");
         previewTextControl = this.FindControl<TextBox>("PreviewTextControl");
+        previewTextControl?.Bind(AutomationProperties.NameProperty, PreviewAutomationBinding.Create(
+            new Binding(nameof(EntryName)) { Source = this },
+            new Binding(nameof(PreviewTextAutomation)) { Source = this },
+            "Preview text of {0}"));
         loadingIndicator = this.FindControl<ProgressBar>("LoadingIndicator");
         stateMessage = this.FindControl<TextBlock>("StateMessageText");
         fieldsSection = this.FindControl<Control>("FieldsSection");

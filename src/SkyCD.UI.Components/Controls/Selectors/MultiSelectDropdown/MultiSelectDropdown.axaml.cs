@@ -14,18 +14,52 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Selectors.MultiSelectDropdown;
 
 public partial class MultiSelectDropdown : UserControl
 {
+    public static readonly StyledProperty<string> IconSearchTextProperty =
+        AvaloniaProperty.Register<MultiSelectDropdown, string>(nameof(IconSearchText), "Search icons");
+
+    public string IconSearchText
+    {
+        get => GetValue(IconSearchTextProperty);
+        set => SetValue(IconSearchTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> SelectedGroupTextProperty =
+        AvaloniaProperty.Register<MultiSelectDropdown, string>(nameof(SelectedGroupText), "Selected");
+
+    public string SelectedGroupText
+    {
+        get => GetValue(SelectedGroupTextProperty);
+        set => SetValue(SelectedGroupTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> AvailableGroupTextProperty =
+        AvaloniaProperty.Register<MultiSelectDropdown, string>(nameof(AvailableGroupText), "Available");
+
+    public string AvailableGroupText
+    {
+        get => GetValue(AvailableGroupTextProperty);
+        set => SetValue(AvailableGroupTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> SelectedCountFormatProperty =
+        AvaloniaProperty.Register<MultiSelectDropdown, string>(nameof(SelectedCountFormat), "{0} selected");
+
+    public string SelectedCountFormat
+    {
+        get => GetValue(SelectedCountFormatProperty);
+        set => SetValue(SelectedCountFormatProperty, value);
+    }
+
     public static readonly StyledProperty<IEnumerable<MultiSelectOptionItem>?> ItemsSourceProperty =
         AvaloniaProperty.Register<MultiSelectDropdown, IEnumerable<MultiSelectOptionItem>?>(nameof(ItemsSource));
 
     public static readonly StyledProperty<string?> PlaceholderTextProperty =
-        AvaloniaProperty.Register<MultiSelectDropdown, string?>(nameof(PlaceholderText));
+        AvaloniaProperty.Register<MultiSelectDropdown, string?>(nameof(PlaceholderText), "Select...");
 
     public static readonly StyledProperty<bool> IsSingleSelectProperty =
         AvaloniaProperty.Register<MultiSelectDropdown, bool>(nameof(IsSingleSelect));
@@ -78,11 +112,6 @@ public partial class MultiSelectDropdown : UserControl
     public MultiSelectDropdown()
     {
         InitializeComponent();
-        this.Bind(PlaceholderTextProperty, new Binding($"[{UiKeys.Select}]")
-        {
-            Source = LocalizationService.Current,
-            Priority = BindingPriority.Style
-        });
         ItemsListBox.ItemsSource = filteredItems;
         IconCategoryList.ItemsSource = iconCategories;
         IconTilesListBox.ItemsSource = iconRows;
@@ -165,14 +194,15 @@ public partial class MultiSelectDropdown : UserControl
             return;
         }
 
-        if (change.Property == GroupSelectionsProperty)
+        if (change.Property == GroupSelectionsProperty || change.Property == SelectedGroupTextProperty
+            || change.Property == AvailableGroupTextProperty)
         {
             RefreshFilteredItems();
             RefreshSelectedItemsView();
             return;
         }
 
-        if (change.Property == PlaceholderTextProperty || change.Property == SelectedIconKeyProperty)
+        if (change.Property == SelectedCountFormatProperty || change.Property == PlaceholderTextProperty || change.Property == SelectedIconKeyProperty)
         {
             RefreshSelectedItemsView();
             return;
@@ -409,8 +439,8 @@ public partial class MultiSelectDropdown : UserControl
         if (GroupSelections)
         {
             var sections = matches.ToLookup(item => item.IsSelected);
-            AddSection(UiKeys.MultiSelectSelected, sections[true]);
-            AddSection(UiKeys.MultiSelectAvailable, sections[false]);
+            AddSection(SelectedGroupText, sections[true]);
+            AddSection(AvailableGroupText, sections[false]);
             ItemsListBox.SelectedItem = filteredItems.Contains(highlighted!) ? highlighted : null;
             return;
         }
@@ -421,7 +451,7 @@ public partial class MultiSelectDropdown : UserControl
         }
     }
 
-    private void AddSection(string titleKey, IEnumerable<MultiSelectOptionItem> options)
+    private void AddSection(string title, IEnumerable<MultiSelectOptionItem> options)
     {
         using var enumerator = options.GetEnumerator();
         if (!enumerator.MoveNext())
@@ -429,7 +459,7 @@ public partial class MultiSelectDropdown : UserControl
             return;
         }
 
-        filteredItems.Add(new SelectionSectionHeader(LocalizationService.Current.Get(titleKey)));
+        filteredItems.Add(new SelectionSectionHeader(title));
         do
         {
             filteredItems.Add(enumerator.Current);
@@ -808,7 +838,7 @@ public partial class MultiSelectDropdown : UserControl
 
             if (selected.Length > 1)
             {
-                summary = LocalizationService.Current.Format(UiKeys.MultiSelectSelectedCount, selected.Length);
+                summary = string.Format(SelectedCountFormat, selected.Length);
             }
         }
 

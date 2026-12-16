@@ -23,8 +23,6 @@ using SkyCD.UI.Controls.Inputs;
 using SkyCD.UI.Controls.Preview;
 using SkyCD.UI.Controls.RichText;
 using SkyCD.UI.Controls.Toolbars;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
 using SkyCD.UI.Styles;
 using Xunit;
 
@@ -42,7 +40,6 @@ public sealed class StandaloneControlsTests
     {
         Assert.Equal("SkyCD.UI.Components", typeof(RichTextEditor).Assembly.GetName().Name);
         Assert.Equal("SkyCD.UI.Components", typeof(SkyCdComponentStyles).Assembly.GetName().Name);
-        Assert.NotSame(typeof(RichTextEditor).Assembly, typeof(LocalizationService).Assembly);
         Assert.False(File.Exists(Path.Combine(AppContext.BaseDirectory, "SkyCD.App.dll")));
         Assert.False(File.Exists(Path.Combine(AppContext.BaseDirectory, "SkyCD.Presentation.dll")));
         Assert.False(File.Exists(Path.Combine(AppContext.BaseDirectory, "SkyCD.SDK.dll")));
@@ -166,29 +163,28 @@ public sealed class StandaloneControlsTests
         }
     }
 
-    [Fact]
-    public void StandaloneCatalogProvidesCommonLabelsWithoutPluginOptionsCopy()
+    [AvaloniaFact]
+    public void DialogLabelsProvideEnglishDefaultsAndAcceptOverrides()
     {
-        var localizer = new LocalizationService();
-        ComponentTranslations.Register(localizer);
-        var culture = CultureInfo.GetCultureInfo("en");
+        Assert.False(File.Exists(Path.Combine(AppContext.BaseDirectory, "SkyCD.UI.Localization.dll")));
 
-        Assert.Equal("Cancel", localizer.Get(UiKeys.Cancel, culture));
-        const string appKey = "core.window.plugins.repository_hint";
-        Assert.Equal(appKey, localizer.Get(appKey, culture));
-        const string catalogKey = "core.dialog.catalog_password.title";
-        Assert.Equal(catalogKey, localizer.Get(catalogKey, culture));
-        Assert.Equal("Atšaukti", localizer.Get(UiKeys.Cancel, CultureInfo.GetCultureInfo("lt")));
-        Assert.Equal("Thumbnail of {0}", localizer.Get(PreviewKeys.ThumbnailAutomation, culture));
-        Assert.Equal("core.window.general.comments_label", localizer.Get("core.window.general.comments_label", culture));
-        Assert.Null(typeof(RichTextEditor).Assembly.GetType("SkyCD.UI.Icons.ProviderBrandIcon"));
+        var question = new QuestionDialog("Example", "Continue?");
+        var actions = question.FindControl<Panel>("Actions");
+        Assert.NotNull(actions);
+        var buttons = actions.Children.OfType<Button>().ToArray();
+        Assert.Equal("Yes", buttons[0].Content);
+        Assert.Equal("No", buttons[1].Content);
+
+        question.YesText = "Proceed";
+        question.NoText = "Go back";
+        Assert.Equal("Proceed", buttons[0].Content);
+        Assert.Equal("Go back", buttons[1].Content);
     }
 
     private sealed class StandaloneApplication : Application
     {
         public override void Initialize()
         {
-            ComponentTranslations.Register(LocalizationService.Current);
             Styles.Add(new SimpleTheme());
             Styles.Add(new SkyCdComponentStyles());
         }

@@ -10,8 +10,6 @@ using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using SkyCD.UI.Components.Localization;
-using SkyCD.UI.Localization;
 
 namespace SkyCD.UI.Controls.Rating;
 
@@ -29,6 +27,33 @@ namespace SkyCD.UI.Controls.Rating;
 /// </remarks>
 public class StarRatingControl : Control, IRangeValueProvider
 {
+    public static readonly StyledProperty<string> UnratedTextProperty =
+        AvaloniaProperty.Register<StarRatingControl, string>(nameof(UnratedText), "Not rated");
+
+    public string UnratedText
+    {
+        get => GetValue(UnratedTextProperty);
+        set => SetValue(UnratedTextProperty, value);
+    }
+
+    public static readonly StyledProperty<string> RatingValueFormatProperty =
+        AvaloniaProperty.Register<StarRatingControl, string>(nameof(RatingValueFormat), "{0} of {1} stars");
+
+    public string RatingValueFormat
+    {
+        get => GetValue(RatingValueFormatProperty);
+        set => SetValue(RatingValueFormatProperty, value);
+    }
+
+    public static readonly StyledProperty<string> StarNameFormatProperty =
+        AvaloniaProperty.Register<StarRatingControl, string>(nameof(StarNameFormat), "{0} stars");
+
+    public string StarNameFormat
+    {
+        get => GetValue(StarNameFormatProperty);
+        set => SetValue(StarNameFormatProperty, value);
+    }
+
     /// <summary>Highest rating a user can select.</summary>
     public const int MaximumValue = 5;
 
@@ -49,7 +74,7 @@ public class StarRatingControl : Control, IRangeValueProvider
     public static readonly StyledProperty<string> RatingNameProperty =
         AvaloniaProperty.Register<StarRatingControl, string>(
             nameof(RatingName),
-            defaultValue: LocalizationService.Current.Get(UiKeys.RatingName));
+            defaultValue: "Rating:");
 
     public static readonly StyledProperty<double> StarSizeProperty =
         AvaloniaProperty.Register<StarRatingControl, double>(nameof(StarSize), DefaultStarSize);
@@ -128,13 +153,13 @@ public class StarRatingControl : Control, IRangeValueProvider
     double IRangeValueProvider.LargeChange => 1;
 
     /// <summary>Text describing a value, for example "3 of 5", or the unrated text for 0.</summary>
-    public static string GetValueText(float value) =>
+    public string GetValueText(float value) =>
         value <= 0
-            ? LocalizationService.Current.Get(UiKeys.RatingNotSet)
-            : LocalizationService.Current.Format(UiKeys.RatingValue, value, MaximumValue);
+            ? UnratedText
+            : string.Format(RatingValueFormat, value, MaximumValue);
 
     /// <summary>Accessible name of the star at <paramref name="starIndex"/> (1-based).</summary>
-    public static string GetStarText(int starIndex) => LocalizationService.Current.Format(UiKeys.RatingStar, starIndex);
+    public string GetStarText(int starIndex) => string.Format(StarNameFormat, starIndex);
 
     /// <summary>
     /// Returns the value produced by <paramref name="key"/>, or <see langword="null"/> when the key is not a
@@ -336,7 +361,8 @@ public class StarRatingControl : Control, IRangeValueProvider
             UpdateAccessibility();
             InvalidateStars();
         }
-        else if (change.Property == RatingNameProperty)
+        else if (change.Property == RatingNameProperty || change.Property == UnratedTextProperty
+            || change.Property == RatingValueFormatProperty || change.Property == StarNameFormatProperty)
         {
             UpdateAccessibility();
         }

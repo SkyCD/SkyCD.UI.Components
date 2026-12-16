@@ -14,8 +14,7 @@ target the [Avalonia](https://github.com/AvaloniaUI/Avalonia) framework, so one 
 ## Why this library?
 
 - It stands alone: the project takes its packages from `src/SkyCD.UI.Components/SkyCD.UI.Components.csproj` and
-  declares no project reference, so nothing here depends on a host application or a plugin SDK. The tests assert
-  `SkyCD.App.dll`, `SkyCD.Presentation.dll` and `SkyCD.SDK.dll` stay out of the output folder.
+  declares no project reference, so nothing here depends on a host application or a plugin SDK.
 - No base theme of its own: the library references no `Avalonia.Themes.*` package, unlike the test project, which adds
   `Avalonia.Themes.Simple` just to have one, so the host picks the theme and these styles layer on it.
 - Wording belongs to the caller: each control exposes its labels as properties with an English default, such as
@@ -105,7 +104,9 @@ then `publish` pushes `artifacts/*.nupkg` to the SkyCD feed with `--skip-duplica
 `Directory.Build.props` sets `RestorePackagesWithLockFile`, both projects commit a `packages.lock.json`, and the `SkyCD.UI.Sounds`
 reference is pinned to one exact release.
 
-`tests/SkyCD.UI.Standalone.Tests` holds 22 test methods: 7 `[AvaloniaFact]`, 14 `[Fact]` and one `[Theory]` with 8 `[InlineData]`
+One test in `tests/SkyCD.UI.Standalone.Tests` asserts that `SkyCD.App.dll`, `SkyCD.Presentation.dll`
+and `SkyCD.SDK.dll` are absent from the output folder, which is how the standalone claim in the first section is
+enforced. `tests/SkyCD.UI.Standalone.Tests` holds 22 test methods: 7 `[AvaloniaFact]`, 14 `[Fact]` and one `[Theory]` with 8 `[InlineData]`
 cases, three of them skipping unless the runner is Windows or macOS. `Avalonia.Headless.XUnit` drives the controls without a
 display server, xunit.v3 3.2.2 runs them, `Nullable` is enabled in both projects, and `ImplicitUsings` and
 `TreatWarningsAsErrors` are set nowhere.

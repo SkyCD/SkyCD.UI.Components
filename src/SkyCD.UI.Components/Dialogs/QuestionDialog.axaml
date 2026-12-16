@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="SkyCD.UI.Dialogs.QuestionDialog"
+        Classes="question-dialog"
         x:Name="Dialog"
         Width="{DynamicResource SkyQuestionDialogWidth}"
         SizeToContent="Height"

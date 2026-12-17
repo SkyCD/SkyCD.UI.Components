@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using SkyCD.Formatting.Rtf;
 using Xunit;
+using SkyCD.Formatting.Rtf.Exceptions;
 
 namespace SkyCD.Formatting.Tests;
 

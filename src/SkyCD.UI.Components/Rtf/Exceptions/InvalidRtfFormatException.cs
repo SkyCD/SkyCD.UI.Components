@@ -1,6 +1,6 @@
 using System;
 
-namespace SkyCD.Formatting.Rtf;
+namespace SkyCD.Formatting.Rtf.Exceptions;
 
 public class InvalidRtfFormatException : FormatException
 {

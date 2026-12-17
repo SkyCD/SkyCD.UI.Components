@@ -1,6 +1,6 @@
 using System;
 
-namespace SkyCD.UI.Controls.Wizards;
+namespace SkyCD.UI.Controls.Wizards.Exceptions;
 
 /// <summary>Step identifier a wizard page declares as its successor but no page provides.</summary>
 public sealed class WizardStepNotFoundException : Exception

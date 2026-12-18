@@ -1,15 +1,15 @@
-# SkyNumericUpDown
+# NumericUpDownControl
 
 A numeric input styled for the SkyCD component set. It builds on Avalonia `NumericUpDown` and keeps range limits,
 spinner buttons and keyboard stepping from the base control.
 
 Namespace: `SkyCD.UI.Controls.Inputs`
 
-![SkyNumericUpDown](images/sky-numeric-up-down.png)
+![NumericUpDownControl](images/numeric-up-down.png)
 
 ## API
 
-`SkyNumericUpDown` adds no properties of its own. Use the inherited Avalonia `NumericUpDown` members, including:
+`NumericUpDownControl` adds no properties of its own. Use the inherited Avalonia `NumericUpDown` members, including:
 
 | Property | Type | Description |
 | --- | --- | --- |
@@ -24,16 +24,16 @@ Namespace: `SkyCD.UI.Controls.Inputs`
 ## Usage
 
 ```xml
-<inputs:SkyNumericUpDown Width="140"
-                         Minimum="0"
-                         Maximum="100"
-                         Value="{Binding Copies}" />
+<inputs:NumericUpDownControl Width="140"
+                              Minimum="0"
+                              Maximum="100"
+                              Value="{Binding Copies}" />
 ```
 
 ```csharp
 using SkyCD.UI.Controls.Inputs;
 
-var number = new SkyNumericUpDown
+var number = new NumericUpDownControl
 {
     Minimum = 0,
     Maximum = 100,

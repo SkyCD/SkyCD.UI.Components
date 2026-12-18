@@ -238,6 +238,44 @@ public sealed class StandaloneControlsTests
     }
 
     [AvaloniaFact]
+    public void SkyGridClassStylesReachGeneratedRows()
+    {
+        var details = new SkyGrid
+        {
+            Classes = { "details" },
+            ItemsSource = new[] { new NamedRow("Arrival.mkv") }
+        };
+        var window = ShowInWindow(details);
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            var row = Assert.IsType<ListBoxItem>(details.ContainerFromIndex(0));
+            Assert.Equal("Arrival.mkv", Avalonia.Automation.AutomationProperties.GetName(row));
+        }
+        finally
+        {
+            window.Close();
+        }
+
+        var nonTab = new SkyGrid
+        {
+            Classes = { "details" },
+            RowIsTabStop = false,
+            ItemsSource = new[] { new NamedRow("Beta") }
+        };
+        window = ShowInWindow(nonTab);
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            Assert.False(Assert.IsType<ListBoxItem>(nonTab.ContainerFromIndex(0)).IsTabStop);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
     public void SkyGridBuildsPropertyRowsHeadersAndDescriptionRow()
     {
         var grid = new SkyGrid

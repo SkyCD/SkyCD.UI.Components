@@ -11,14 +11,14 @@ using SkyCD.UI.Sounds;
 namespace SkyCD.UI.Controls.Inputs;
 
 /// <summary>A spinner for whole numbers entered with digits.</summary>
-public sealed class SkyNumericUpDown : NumericUpDown
+public sealed class NumericUpDownControl : NumericUpDown
 {
     private TextBox? textEditor;
 
-    static SkyNumericUpDown()
+    static NumericUpDownControl()
     {
-        ParsingNumberStyleProperty.OverrideDefaultValue<SkyNumericUpDown>(NumberStyles.None);
-        FormatStringProperty.OverrideDefaultValue<SkyNumericUpDown>("0");
+        ParsingNumberStyleProperty.OverrideDefaultValue<NumericUpDownControl>(NumberStyles.None);
+        FormatStringProperty.OverrideDefaultValue<NumericUpDownControl>("0");
     }
 
     protected override Type StyleKeyOverride => typeof(NumericUpDown);

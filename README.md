@@ -149,8 +149,8 @@ A filterable multi-select dropdown that also works as a searchable icon picker.
 A labeled vertical group of radio buttons with exclusive selection.
 </td>
 <td width="33%" valign="top">
-<p align="center"><a href="docs/sky-numeric-up-down.md"><b>SkyNumericUpDown</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/sky-numeric-up-down.md"><img src=".github/images/sky-numeric-up-down.gif" alt="SkyNumericUpDown" width="160" align="middle" /></a></p>
+<p align="center"><a href="docs/numeric-up-down.md"><b>NumericUpDownControl</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/numeric-up-down.md"><img src=".github/images/numeric-up-down.gif" alt="NumericUpDownControl" width="160" align="middle" /></a></p>
 A numeric input with spinner stepping, range limits and arrow key support.
 </td>
 <td width="33%" valign="top">

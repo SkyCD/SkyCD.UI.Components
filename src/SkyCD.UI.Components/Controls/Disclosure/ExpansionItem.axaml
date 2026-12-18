@@ -63,7 +63,7 @@
                 <ContentPresenter x:Name="PART_ContentPresenter"
                                   Content="{TemplateBinding Content}"
                                   ContentTemplate="{TemplateBinding ContentTemplate}"
-                                  IsVisible="{TemplateBinding IsExpanded}" />
+                                  ClipToBounds="True" />
             </StackPanel>
         </ControlTemplate>
     </Expander.Template>

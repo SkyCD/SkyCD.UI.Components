@@ -48,7 +48,6 @@ Namespace: `SkyCD.UI.Controls.Inputs`
 ```xml
 <inputs:FolderPicker Label="Output folder"
                      FolderPath="{Binding OutputFolder}"
-                     BrowseBelow="True"
                      SubmitPathCommand="{Binding ExportCommand}" />
 ```
 
@@ -58,8 +57,7 @@ using SkyCD.UI.Controls.Inputs;
 var field = new FolderPicker
 {
     Label = "Output folder",
-    FolderPath = "/home/user/Pictures",
-    BrowseBelow = true
+    FolderPath = "/home/user/Pictures"
 };
 field.FolderSelected += (_, folder) => status.Text = "Folder selected: " + folder.Name;
 field.SubmitPathCommand = new RelayCommand(_ => Export(field.FolderPath));

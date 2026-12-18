@@ -88,6 +88,194 @@ visible owner centers on the screen, which is why `ContentDialog.ShowAsync` skip
 `VirtualFileDragDrop.StartAsync` needs the UI thread, allows one active drag per instance and throws
 `VirtualFileDragUnavailableException` when no backend applies. No window sets an `Icon`; the package ships no desktop asset.
 
+## Components
+
+### [SplitActionButton](docs/split-action-button.md)
+
+![SplitActionButton](.github/images/split-action-button.gif)
+
+A two-part action button with a primary command and an optional split secondary command.
+
+### [ExpansionItem](docs/expansion-item.md)
+
+![ExpansionItem](.github/images/expansion-item.gif)
+
+A collapsible section that reveals its content when expanded, with a localized toggle tooltip.
+
+### [ClassicToolbar](docs/classic-toolbar.md)
+
+![ClassicToolbar](.github/images/classic-toolbar.gif)
+
+A desktop toolbar with buttons, separators, checkable toggles and dock dragging.
+
+### [StatusBar](docs/status-bar.md)
+
+![StatusBar](.github/images/status-bar.gif)
+
+A window footer with status text, progress, MCP and network indicators.
+
+### [Wizard](docs/wizard.md)
+
+![Wizard](.github/images/wizard.gif)
+
+Installer-style wizard pages with Back, Next and Cancel navigation, progress pages and an optional dialog window.
+
+### [LabeledInput](docs/labeled-input.md)
+
+![LabeledInput](.github/images/labeled-input.gif)
+
+A labeled field wrapper with validation state, tooltip and an optional inline action control.
+
+### [LabeledTextBox](docs/labeled-text-box.md)
+
+![LabeledTextBox](.github/images/labeled-text-box.gif)
+
+A text box with a built-in label, tooltip and validation state.
+
+### [LabeledSelect](docs/labeled-select.md)
+
+![LabeledSelect](.github/images/labeled-select.gif)
+
+A labeled dropdown with search input, grouped options, multi-select and a clear button.
+
+### [MultiSelectDropdown](docs/multi-select-dropdown.md)
+
+![MultiSelectDropdown](.github/images/multi-select-dropdown.gif)
+
+A filterable multi-select dropdown that also works as a searchable icon picker.
+
+### [RadioChoiceGroup](docs/radio-choice-group.md)
+
+![RadioChoiceGroup](.github/images/radio-choice-group.gif)
+
+A labeled vertical group of radio buttons with exclusive selection.
+
+### [SkyNumericUpDown](docs/sky-numeric-up-down.md)
+
+![SkyNumericUpDown](.github/images/sky-numeric-up-down.gif)
+
+A numeric input with spinner stepping, range limits and arrow key support.
+
+### [SearchTextBox](docs/search-text-box.md)
+
+![SearchTextBox](.github/images/search-text-box.gif)
+
+A text box with a search icon for filtering lists and catalogs.
+
+### [ColorPaletteDropdownControl](docs/color-palette-dropdown.md)
+
+![ColorPaletteDropdownControl](.github/images/color-palette-dropdown.gif)
+
+A dropdown color picker with a saturation/value square, hue bar and hex input.
+
+### [FilePicker](docs/file-picker.md)
+
+![FilePicker](.github/images/file-picker.gif)
+
+An editable file path field with native browsing and existence validation.
+
+### [FolderPicker](docs/folder-picker.md)
+
+![FolderPicker](.github/images/folder-picker.gif)
+
+An editable folder path field with native browsing and shared validation feedback.
+
+### [StarRatingControl](docs/star-rating.md)
+
+![StarRatingControl](.github/images/star-rating.gif)
+
+A five-star rating control with hover preview, keyboard stepping and localizable text.
+
+### [RichTextEditor](docs/rich-text-editor.md)
+
+![RichTextEditor](.github/images/rich-text-editor.gif)
+
+A rich-text editor for bold, italic, underline, strikeout and bullets with undo and RTF read/write.
+
+### [SkyGrid](docs/sky-grid.md)
+
+![SkyGrid](.github/images/sky-grid.gif)
+
+A compact table with a fixed header, virtualized rows, inline editors and validation classes.
+
+### [DetailsListView](docs/details-list-view.md)
+
+![DetailsListView](.github/images/details-list-view.gif)
+
+A selectable list with a caller-supplied header and row template for details panes.
+
+### [BrowserItemsView](docs/browser-items-view.md)
+
+![BrowserItemsView](.github/images/browser-items-view.gif)
+
+A browser-style item view with tiles, icons, list and details layouts, column controls and inline rename.
+
+### [VirtualizingWrapPanel](docs/virtualizing-wrap-panel.md)
+
+![VirtualizingWrapPanel](.github/images/virtualizing-wrap-panel.gif)
+
+A virtualizing panel that wraps items and reflows them as the available size changes.
+
+### [PropertiesList](docs/properties-list.md)
+
+![PropertiesList](.github/images/properties-list.gif)
+
+A two-column property table with hints, copy support and optional in-place value editing.
+
+### [OperationLogViewer](docs/operation-log-viewer.md)
+
+![OperationLogViewer](.github/images/operation-log-viewer.gif)
+
+A log panel with timestamped severity rows plus Copy and Clear actions.
+
+### [AsyncThumbnailImage](docs/async-thumbnail-image.md)
+
+![AsyncThumbnailImage](.github/images/async-thumbnail-image.gif)
+
+An image that loads thumbnails asynchronously for visible items and cancels stale requests.
+
+### [MediaPreviewPane](docs/media-preview-pane.md)
+
+![MediaPreviewPane](.github/images/media-preview-pane.gif)
+
+A preview and metadata surface for images, text previews, availability states and typed fields.
+
+### [CircularProgress](docs/circular-progress.md)
+
+![CircularProgress](.github/images/circular-progress.gif)
+
+A ring-shaped progress indicator driven by a value, minimum and maximum.
+
+### [TreeViewFocus](docs/tree-view-focus.md)
+
+![TreeViewFocus](.github/images/tree-view-focus.gif)
+
+Helper methods that find and focus TreeView items, including virtualized ones.
+
+### [ContentDialog](docs/content-dialog.md)
+
+![ContentDialog](.github/images/content-dialog.gif)
+
+Shows caller-provided content in an application-modal window with a close callback.
+
+### [QuestionDialog](docs/question-dialog.md)
+
+![QuestionDialog](.github/images/question-dialog.gif)
+
+An application-modal prompt with configurable buttons, icons, details and localized labels.
+
+### [ModalStoragePicker](docs/modal-storage-picker.md)
+
+![ModalStoragePicker](.github/images/modal-storage-picker.gif)
+
+Wraps native file and folder pickers so the owning window stays unavailable while they are open.
+
+### [VirtualFileDragDrop](docs/virtual-file-drag-drop.md)
+
+![VirtualFileDragDrop](.github/images/virtual-file-drag-drop.gif)
+
+Exports virtual files from a window by writing content only when a drop target accepts the file.
+
 ## Testing & Quality
 
 ```sh

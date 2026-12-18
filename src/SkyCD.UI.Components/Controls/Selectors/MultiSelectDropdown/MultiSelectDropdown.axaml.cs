@@ -315,19 +315,45 @@ public partial class MultiSelectDropdown : UserControl
             return;
         }
 
-        searchText = InlineSearchTextBox.Text?.Trim() ?? string.Empty;
-
-        if (InlineSearchTextBox.IsFocused && !DropdownPopup.IsOpen)
+        // The closed field shows the selection summary, not a query. TextChanged can arrive after
+        // the popup closes, so ignoring closed-state edits keeps that summary out of searchText.
+        if (!DropdownPopup.IsOpen)
         {
-            DropdownPopup.IsOpen = true;
+            return;
         }
 
+        searchText = InlineSearchTextBox.Text?.Trim() ?? string.Empty;
         RefreshFilteredItems();
     }
 
     private void OnInlineSearchTextBoxGotFocus(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         if (suppressOpenOnInlineFocus)
+        {
+            return;
+        }
+
+        OpenDropdown();
+    }
+
+    private void OnChevronPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (DropdownPopup.IsOpen)
+        {
+            DropdownPopup.IsOpen = false;
+        }
+        else
+        {
+            OpenDropdown();
+            InlineSearchTextBox.Focus();
+        }
+
+        e.Handled = true;
+    }
+
+    private void OpenDropdown()
+    {
+        if (DropdownPopup.IsOpen)
         {
             return;
         }
@@ -339,18 +365,6 @@ public partial class MultiSelectDropdown : UserControl
         DropdownPopup.IsOpen = true;
         UpdateSelectedIconPreview();
         RefreshFilteredItems();
-    }
-
-    private void OnChevronPointerPressed(object? sender, PointerPressedEventArgs e)
-    {
-        DropdownPopup.IsOpen = !DropdownPopup.IsOpen;
-        if (DropdownPopup.IsOpen)
-        {
-            InlineSearchTextBox.Focus();
-            RefreshFilteredItems();
-        }
-
-        e.Handled = true;
     }
 
     private void OnInlineSearchTextBoxLostFocus(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -375,11 +389,7 @@ public partial class MultiSelectDropdown : UserControl
 
             if (e.Key is Key.Down or Key.Up or Key.Space or Key.Enter)
             {
-                if (!DropdownPopup.IsOpen)
-                {
-                    DropdownPopup.IsOpen = true;
-                }
-
+                OpenDropdown();
                 Dispatcher.UIThread.Post(FocusIconSearch, DispatcherPriority.Input);
                 e.Handled = true;
             }
@@ -392,11 +402,7 @@ public partial class MultiSelectDropdown : UserControl
             return;
         }
 
-        if (!DropdownPopup.IsOpen)
-        {
-            DropdownPopup.IsOpen = true;
-            RefreshFilteredItems();
-        }
+        OpenDropdown();
 
         if (ItemsListBox.ItemCount == 0)
         {
@@ -831,15 +837,18 @@ public partial class MultiSelectDropdown : UserControl
         if (GroupSelections)
         {
             ToolTip.SetTip(InlineSearchTextBox, selected.Length > 0 && !DropdownPopup.IsOpen ? summary : null);
-            if (DropdownPopup.IsOpen)
-            {
-                return;
-            }
+        }
 
-            if (selected.Length > 1)
-            {
-                summary = string.Format(SelectedCountFormat, selected.Length);
-            }
+        // While the list is open the inline box is the live filter. Writing the selection summary
+        // there would make it the filter text and collapse the list the user is still choosing from.
+        if (DropdownPopup.IsOpen)
+        {
+            return;
+        }
+
+        if (GroupSelections && selected.Length > 1)
+        {
+            summary = string.Format(SelectedCountFormat, selected.Length);
         }
 
         suppressInlineTextProcessing = true;

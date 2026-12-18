@@ -190,15 +190,10 @@ A rich-text editor for bold, italic, underline, strikeout and bullets with undo 
 <td width="33%" valign="top">
 <p align="center"><a href="docs/sky-grid.md"><b>SkyGrid</b></a></p>
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/sky-grid.md"><img src=".github/images/sky-grid.gif" alt="SkyGrid" width="160" align="middle" /></a></p>
-A compact table with a fixed header, virtualized rows, inline editors and validation classes.
+A compact table that switches between a details list and an editable property table by attribute.
 </td>
 </tr>
 <tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/details-list-view.md"><b>DetailsListView</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/details-list-view.md"><img src=".github/images/details-list-view.gif" alt="DetailsListView" width="160" align="middle" /></a></p>
-A selectable list with a caller-supplied header and row template for details panes.
-</td>
 <td width="33%" valign="top">
 <p align="center"><a href="docs/browser-items-view.md"><b>BrowserItemsView</b></a></p>
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/browser-items-view.md"><img src=".github/images/browser-items-view.gif" alt="BrowserItemsView" width="160" align="middle" /></a></p>
@@ -209,25 +204,18 @@ A browser-style item view with tiles, icons, list and details layouts, column co
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/virtualizing-wrap-panel.md"><img src=".github/images/virtualizing-wrap-panel.gif" alt="VirtualizingWrapPanel" width="160" align="middle" /></a></p>
 A virtualizing panel that wraps items and reflows them as the available size changes.
 </td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/properties-list.md"><b>PropertiesList</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/properties-list.md"><img src=".github/images/properties-list.gif" alt="PropertiesList" width="160" align="middle" /></a></p>
-A two-column property table with hints, copy support and optional in-place value editing.
-</td>
 <td width="33%" valign="top">
 <p align="center"><a href="docs/operation-log-viewer.md"><b>OperationLogViewer</b></a></p>
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/operation-log-viewer.md"><img src=".github/images/operation-log-viewer.gif" alt="OperationLogViewer" width="160" align="middle" /></a></p>
 A log panel with timestamped severity rows plus Copy and Clear actions.
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <p align="center"><a href="docs/async-thumbnail-image.md"><b>AsyncThumbnailImage</b></a></p>
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/async-thumbnail-image.md"><img src=".github/images/async-thumbnail-image.gif" alt="AsyncThumbnailImage" width="160" align="middle" /></a></p>
 An image that loads thumbnails asynchronously for visible items and cancels stale requests.
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <p align="center"><a href="docs/media-preview-pane.md"><b>MediaPreviewPane</b></a></p>
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/media-preview-pane.md"><img src=".github/images/media-preview-pane.gif" alt="MediaPreviewPane" width="160" align="middle" /></a></p>
@@ -238,13 +226,13 @@ A preview and metadata surface for images, text previews, availability states an
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/circular-progress.md"><img src=".github/images/circular-progress.gif" alt="CircularProgress" width="160" align="middle" /></a></p>
 A ring-shaped progress indicator driven by a value, minimum and maximum.
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <p align="center"><a href="docs/tree-view-focus.md"><b>TreeViewFocus</b></a></p>
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/tree-view-focus.md"><img src=".github/images/tree-view-focus.gif" alt="TreeViewFocus" width="160" align="middle" /></a></p>
 Helper methods that find and focus TreeView items, including virtualized ones.
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <p align="center"><a href="docs/content-dialog.md"><b>ContentDialog</b></a></p>
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/content-dialog.md"><img src=".github/images/content-dialog.gif" alt="ContentDialog" width="160" align="middle" /></a></p>
@@ -255,13 +243,13 @@ Shows caller-provided content in an application-modal window with a close callba
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/question-dialog.md"><img src=".github/images/question-dialog.gif" alt="QuestionDialog" width="160" align="middle" /></a></p>
 An application-modal prompt with configurable buttons, icons, details and localized labels.
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <p align="center"><a href="docs/modal-storage-picker.md"><b>ModalStoragePicker</b></a></p>
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/modal-storage-picker.md"><img src=".github/images/modal-storage-picker.gif" alt="ModalStoragePicker" width="160" align="middle" /></a></p>
 Wraps native file and folder pickers so the owning window stays unavailable while they are open.
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <p align="center"><a href="docs/virtual-file-drag-drop.md"><b>VirtualFileDragDrop</b></a></p>
 <p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/virtual-file-drag-drop.md"><img src=".github/images/virtual-file-drag-drop.gif" alt="VirtualFileDragDrop" width="160" align="middle" /></a></p>

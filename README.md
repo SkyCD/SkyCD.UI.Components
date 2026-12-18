@@ -28,7 +28,7 @@ target the [Avalonia](https://github.com/AvaloniaUI/Avalonia) framework, so one 
 ### From NuGet.org
 
 ```sh
-dotnet add package SkyCD.UI.Components --version 0.1.0
+dotnet add package SkyCD.UI.Components
 ```
 
 The package is published through NuGet.org Trusted Publishing.
@@ -87,173 +87,37 @@ visible owner centers on the screen, which is why `ContentDialog.ShowAsync` skip
 
 ## Components
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/split-action-button.md"><b>SplitActionButton</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/split-action-button.md"><img src=".github/images/split-action-button.gif" alt="SplitActionButton" width="160" align="middle" /></a></p>
-A two-part action button with a primary command and an optional split secondary command.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/expansion-item.md"><b>ExpansionItem</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/expansion-item.md"><img src=".github/images/expansion-item.gif" alt="ExpansionItem" width="160" align="middle" /></a></p>
-A collapsible section that reveals its content when expanded, with a localized toggle tooltip.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/classic-toolbar.md"><b>ClassicToolbar</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/classic-toolbar.md"><img src=".github/images/classic-toolbar.gif" alt="ClassicToolbar" width="160" align="middle" /></a></p>
-A desktop toolbar with buttons, separators, checkable toggles and dock dragging.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/status-bar.md"><b>StatusBar</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/status-bar.md"><img src=".github/images/status-bar.gif" alt="StatusBar" width="160" align="middle" /></a></p>
-A window footer with status text, progress, MCP and network indicators.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/wizard.md"><b>Wizard</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/wizard.md"><img src=".github/images/wizard.gif" alt="Wizard" width="160" align="middle" /></a></p>
-Installer-style wizard pages with Back, Next and Cancel navigation, progress pages and an optional dialog window.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/labeled-input.md"><b>LabeledInput</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/labeled-input.md"><img src=".github/images/labeled-input.gif" alt="LabeledInput" width="160" align="middle" /></a></p>
-A labeled field wrapper with validation state, tooltip and an optional inline action control.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/labeled-text-box.md"><b>LabeledTextBox</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/labeled-text-box.md"><img src=".github/images/labeled-text-box.gif" alt="LabeledTextBox" width="160" align="middle" /></a></p>
-A text box with a built-in label, tooltip and validation state.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/labeled-select.md"><b>LabeledSelect</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/labeled-select.md"><img src=".github/images/labeled-select.gif" alt="LabeledSelect" width="160" align="middle" /></a></p>
-A labeled dropdown with search input, grouped options, multi-select and a clear button.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/multi-select-dropdown.md"><b>MultiSelectDropdown</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/multi-select-dropdown.md"><img src=".github/images/multi-select-dropdown.gif" alt="MultiSelectDropdown" width="160" align="middle" /></a></p>
-A filterable multi-select dropdown that also works as a searchable icon picker.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/radio-choice-group.md"><b>RadioChoiceGroup</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/radio-choice-group.md"><img src=".github/images/radio-choice-group.gif" alt="RadioChoiceGroup" width="160" align="middle" /></a></p>
-A labeled vertical group of radio buttons with exclusive selection.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/numeric-up-down.md"><b>NumericUpDownControl</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/numeric-up-down.md"><img src=".github/images/numeric-up-down.gif" alt="NumericUpDownControl" width="160" align="middle" /></a></p>
-A numeric input with spinner stepping, range limits and arrow key support.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/search-text-box.md"><b>SearchTextBox</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/search-text-box.md"><img src=".github/images/search-text-box.gif" alt="SearchTextBox" width="160" align="middle" /></a></p>
-A text box with a search icon for filtering lists and catalogs.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/color-palette-dropdown.md"><b>ColorPaletteDropdownControl</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/color-palette-dropdown.md"><img src=".github/images/color-palette-dropdown.gif" alt="ColorPaletteDropdownControl" width="160" align="middle" /></a></p>
-A dropdown color picker with a saturation/value square, hue bar and hex input.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/file-picker.md"><b>FilePicker</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/file-picker.md"><img src=".github/images/file-picker.gif" alt="FilePicker" width="160" align="middle" /></a></p>
-An editable file path field with native browsing and existence validation.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/folder-picker.md"><b>FolderPicker</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/folder-picker.md"><img src=".github/images/folder-picker.gif" alt="FolderPicker" width="160" align="middle" /></a></p>
-An editable folder path field with native browsing and shared validation feedback.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/star-rating.md"><b>StarRatingControl</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/star-rating.md"><img src=".github/images/star-rating.gif" alt="StarRatingControl" width="160" align="middle" /></a></p>
-A five-star rating control with hover preview, keyboard stepping and localizable text.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/rich-text-editor.md"><b>RichTextEditor</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/rich-text-editor.md"><img src=".github/images/rich-text-editor.gif" alt="RichTextEditor" width="160" align="middle" /></a></p>
-A rich-text editor for bold, italic, underline, strikeout and bullets with undo and RTF read/write.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/sky-grid.md"><b>SkyGrid</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/sky-grid.md"><img src=".github/images/sky-grid.gif" alt="SkyGrid" width="160" align="middle" /></a></p>
-A compact table that switches between a details list and an editable property table by attribute.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/browser-items-view.md"><b>BrowserItemsView</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/browser-items-view.md"><img src=".github/images/browser-items-view.gif" alt="BrowserItemsView" width="160" align="middle" /></a></p>
-A browser-style item view with tiles, icons, list and details layouts, column controls and inline rename.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/virtualizing-wrap-panel.md"><b>VirtualizingWrapPanel</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/virtualizing-wrap-panel.md"><img src=".github/images/virtualizing-wrap-panel.gif" alt="VirtualizingWrapPanel" width="160" align="middle" /></a></p>
-A virtualizing panel that wraps items and reflows them as the available size changes.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/operation-log-viewer.md"><b>OperationLogViewer</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/operation-log-viewer.md"><img src=".github/images/operation-log-viewer.gif" alt="OperationLogViewer" width="160" align="middle" /></a></p>
-A log panel with timestamped severity rows plus Copy and Clear actions.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/async-thumbnail-image.md"><b>AsyncThumbnailImage</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/async-thumbnail-image.md"><img src=".github/images/async-thumbnail-image.gif" alt="AsyncThumbnailImage" width="160" align="middle" /></a></p>
-An image that loads thumbnails asynchronously for visible items and cancels stale requests.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/media-preview-pane.md"><b>MediaPreviewPane</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/media-preview-pane.md"><img src=".github/images/media-preview-pane.gif" alt="MediaPreviewPane" width="160" align="middle" /></a></p>
-A preview and metadata surface for images, text previews, availability states and typed fields.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/circular-progress.md"><b>CircularProgress</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/circular-progress.md"><img src=".github/images/circular-progress.gif" alt="CircularProgress" width="160" align="middle" /></a></p>
-A ring-shaped progress indicator driven by a value, minimum and maximum.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/tree-view-focus.md"><b>TreeViewFocus</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/tree-view-focus.md"><img src=".github/images/tree-view-focus.gif" alt="TreeViewFocus" width="160" align="middle" /></a></p>
-Helper methods that find and focus TreeView items, including virtualized ones.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/content-dialog.md"><b>ContentDialog</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/content-dialog.md"><img src=".github/images/content-dialog.gif" alt="ContentDialog" width="160" align="middle" /></a></p>
-Shows caller-provided content in an application-modal window with a close callback.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/question-dialog.md"><b>QuestionDialog</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/question-dialog.md"><img src=".github/images/question-dialog.gif" alt="QuestionDialog" width="160" align="middle" /></a></p>
-An application-modal prompt with configurable buttons, icons, details and localized labels.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/modal-storage-picker.md"><b>ModalStoragePicker</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/modal-storage-picker.md"><img src=".github/images/modal-storage-picker.gif" alt="ModalStoragePicker" width="160" align="middle" /></a></p>
-Wraps native file and folder pickers so the owning window stays unavailable while they are open.
-</td>
-<td width="33%" valign="top">
-<p align="center"><a href="docs/virtual-file-drag-drop.md"><b>VirtualFileDragDrop</b></a></p>
-<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/virtual-file-drag-drop.md"><img src=".github/images/virtual-file-drag-drop.gif" alt="VirtualFileDragDrop" width="160" align="middle" /></a></p>
-Exports virtual files from a window by writing content only when a drop target accepts the file.
-</td>
-</tr>
-</table>
+| Component | Preview | Description |
+| --- | --- | --- |
+| [SplitActionButton](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/split-action-button.md) | [![SplitActionButton demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/split-action-button.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/split-action-button.md) | A two-part action button with a primary command and an optional split secondary command. |
+| [ExpansionItem](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/expansion-item.md) | [![ExpansionItem demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/expansion-item.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/expansion-item.md) | A collapsible section that reveals its content when expanded, with a localized toggle tooltip. |
+| [ClassicToolbar](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/classic-toolbar.md) | [![ClassicToolbar demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/classic-toolbar.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/classic-toolbar.md) | A desktop toolbar with buttons, separators, checkable toggles and dock dragging. |
+| [StatusBar](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/status-bar.md) | [![StatusBar demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/status-bar.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/status-bar.md) | A window footer with status text, progress, MCP and network indicators. |
+| [Wizard](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/wizard.md) | [![Wizard demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/wizard.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/wizard.md) | Installer-style wizard pages with Back, Next and Cancel navigation, progress pages and an optional dialog window. |
+| [LabeledInput](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/labeled-input.md) | [![LabeledInput demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/labeled-input.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/labeled-input.md) | A labeled field wrapper with validation state, tooltip and an optional inline action control. |
+| [LabeledTextBox](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/labeled-text-box.md) | [![LabeledTextBox demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/labeled-text-box.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/labeled-text-box.md) | A text box with a built-in label, tooltip and validation state. |
+| [LabeledSelect](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/labeled-select.md) | [![LabeledSelect demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/labeled-select.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/labeled-select.md) | A labeled dropdown with search input, grouped options, multi-select and a clear button. |
+| [MultiSelectDropdown](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/multi-select-dropdown.md) | [![MultiSelectDropdown demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/multi-select-dropdown.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/multi-select-dropdown.md) | A filterable multi-select dropdown that also works as a searchable icon picker. |
+| [RadioChoiceGroup](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/radio-choice-group.md) | [![RadioChoiceGroup demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/radio-choice-group.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/radio-choice-group.md) | A labeled vertical group of radio buttons with exclusive selection. |
+| [NumericUpDownControl](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/numeric-up-down.md) | [![NumericUpDownControl demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/numeric-up-down.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/numeric-up-down.md) | A numeric input with spinner stepping, range limits and arrow key support. |
+| [SearchTextBox](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/search-text-box.md) | [![SearchTextBox demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/search-text-box.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/search-text-box.md) | A text box with a search icon for filtering lists and catalogs. |
+| [ColorPaletteDropdownControl](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/color-palette-dropdown.md) | [![ColorPaletteDropdownControl demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/color-palette-dropdown.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/color-palette-dropdown.md) | A dropdown color picker with a saturation/value square, hue bar and hex input. |
+| [FilePicker](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/file-picker.md) | [![FilePicker demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/file-picker.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/file-picker.md) | An editable file path field with native browsing and existence validation. |
+| [FolderPicker](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/folder-picker.md) | [![FolderPicker demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/folder-picker.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/folder-picker.md) | An editable folder path field with native browsing and shared validation feedback. |
+| [StarRatingControl](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/star-rating.md) | [![StarRatingControl demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/star-rating.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/star-rating.md) | A five-star rating control with hover preview, keyboard stepping and localizable text. |
+| [RichTextEditor](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/rich-text-editor.md) | [![RichTextEditor demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/rich-text-editor.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/rich-text-editor.md) | A rich-text editor for bold, italic, underline, strikeout and bullets with undo and RTF read/write. |
+| [SkyGrid](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/sky-grid.md) | [![SkyGrid demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/sky-grid.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/sky-grid.md) | A compact table that switches between a details list and an editable property table by attribute. |
+| [BrowserItemsView](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/browser-items-view.md) | [![BrowserItemsView demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/browser-items-view.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/browser-items-view.md) | A browser-style item view with tiles, icons, list and details layouts, column controls and inline rename. |
+| [VirtualizingWrapPanel](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/virtualizing-wrap-panel.md) | [![VirtualizingWrapPanel demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/virtualizing-wrap-panel.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/virtualizing-wrap-panel.md) | A virtualizing panel that wraps items and reflows them as the available size changes. |
+| [OperationLogViewer](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/operation-log-viewer.md) | [![OperationLogViewer demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/operation-log-viewer.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/operation-log-viewer.md) | A log panel with timestamped severity rows plus Copy and Clear actions. |
+| [AsyncThumbnailImage](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/async-thumbnail-image.md) | [![AsyncThumbnailImage demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/async-thumbnail-image.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/async-thumbnail-image.md) | An image that loads thumbnails asynchronously for visible items and cancels stale requests. |
+| [MediaPreviewPane](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/media-preview-pane.md) | [![MediaPreviewPane demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/media-preview-pane.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/media-preview-pane.md) | A preview and metadata surface for images, text previews, availability states and typed fields. |
+| [CircularProgress](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/circular-progress.md) | [![CircularProgress demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/circular-progress.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/circular-progress.md) | A ring-shaped progress indicator driven by a value, minimum and maximum. |
+| [TreeViewFocus](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/tree-view-focus.md) | [![TreeViewFocus demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/tree-view-focus.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/tree-view-focus.md) | Helper methods that find and focus TreeView items, including virtualized ones. |
+| [ContentDialog](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/content-dialog.md) | [![ContentDialog demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/content-dialog.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/content-dialog.md) | Shows caller-provided content in an application-modal window with a close callback. |
+| [QuestionDialog](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/question-dialog.md) | [![QuestionDialog demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/question-dialog.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/question-dialog.md) | An application-modal prompt with configurable buttons, icons, details and localized labels. |
+| [ModalStoragePicker](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/modal-storage-picker.md) | [![ModalStoragePicker demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/modal-storage-picker.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/modal-storage-picker.md) | Wraps native file and folder pickers so the owning window stays unavailable while they are open. |
+| [VirtualFileDragDrop](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/virtual-file-drag-drop.md) | [![VirtualFileDragDrop demo](https://raw.githubusercontent.com/SkyCD/SkyCD.UI.Components/main/.github/images/virtual-file-drag-drop.gif)](https://github.com/SkyCD/SkyCD.UI.Components/blob/main/docs/virtual-file-drag-drop.md) | Exports virtual files from a window by writing content only when a drop target accepts the file. |
 
 ## Testing & Quality
 

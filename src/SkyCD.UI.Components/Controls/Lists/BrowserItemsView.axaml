@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:cl="clr-namespace:SkyCD.UI.Controls.Lists;assembly=SkyCD.UI.Components"
+             xmlns:gr="clr-namespace:SkyCD.UI.Controls.Grids;assembly=SkyCD.UI.Components"
              x:Class="SkyCD.UI.Controls.Lists.BrowserItemsView"
              x:Name="Root">
     <UserControl.Styles>
@@ -41,13 +42,15 @@
     </UserControl.Styles>
 
     <Grid>
-        <cl:DetailsListView x:Name="DetailsListView"
-                            IsVisible="False"
-                            ListMinWidth="{Binding ListMinWidth, ElementName=Root}"
-                            ItemsSource="{Binding ItemsSource, ElementName=Root}"
-                            ListContextMenu="{Binding ListContextMenu, ElementName=Root}"
-                            HeaderContent="{Binding HeaderContent, ElementName=Root}"
-                            RowTemplate="{Binding DetailsRowTemplate, ElementName=Root}" />
+        <gr:SkyGrid x:Name="DetailsGrid"
+                    Classes="details"
+                    IsVisible="False"
+                    TypeToSelect="True"
+                    SelectionMode="Multiple"
+                    MinWidth="{Binding ListMinWidth, ElementName=Root}"
+                    ItemsSource="{Binding ItemsSource, ElementName=Root}"
+                    ContextMenu="{Binding ListContextMenu, ElementName=Root}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto" />
 
         <ListBox x:Name="ListModeListBox"
                  MinWidth="{Binding ListMinWidth, ElementName=Root}"

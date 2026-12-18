@@ -15,6 +15,7 @@ using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using SkyCD.UI.Controls.Grids;
 using SkyCD.UI.Controls.Preview;
 
 namespace SkyCD.UI.Controls.Lists;
@@ -54,7 +55,7 @@ public partial class BrowserItemsView : UserControl
         new(value => Color.TryParse(value?.ToString(), out var color) ? new SolidColorBrush(color) : Brushes.White);
 
     private readonly SelectionSyncGuard selectionSync = new();
-    private readonly DetailsListView? detailsListView;
+    private readonly SkyGrid? detailsGrid;
     private readonly ListBox? listModeListBox;
     private readonly ListBox? iconGridListBox;
 
@@ -172,30 +173,21 @@ public partial class BrowserItemsView : UserControl
     {
         AvaloniaXamlLoader.Load(this);
 
-        detailsListView = this.FindControl<DetailsListView>("DetailsListView");
+        detailsGrid = this.FindControl<SkyGrid>("DetailsGrid");
         listModeListBox = this.FindControl<ListBox>("ListModeListBox");
         iconGridListBox = this.FindControl<ListBox>("IconGridListBox");
-        if (detailsListView is null || listModeListBox is null || iconGridListBox is null)
+        if (detailsGrid is null || listModeListBox is null || iconGridListBox is null)
         {
             return;
         }
 
-        detailsListView.DoubleTapped += (_, e) => DoubleTapped?.Invoke(this, e);
-        detailsListView.ContextRequested += (_, e) => ContextRequested?.Invoke(this, e);
-        detailsListView.PropertyChanged += (_, e) =>
+        detailsGrid.DoubleTapped += (_, e) => DoubleTapped?.Invoke(this, e);
+        detailsGrid.ContextRequested += (_, e) => ContextRequested?.Invoke(this, e);
+        detailsGrid.SelectionChanged += (_, _) =>
         {
-            if (ViewMode != BrowserViewMode.Details)
+            if (ViewMode == BrowserViewMode.Details)
             {
-                return;
-            }
-
-            if (e.Property == DetailsListView.SelectedItemProperty)
-            {
-                selectionSync.TryRun(() => SelectedItem = detailsListView.SelectedItem);
-            }
-            else if (e.Property == DetailsListView.SelectedItemsProperty)
-            {
-                selectionSync.TryRun(() => SelectedItems = detailsListView.SelectedItems);
+                selectionSync.TryRun(() => PublishSelection(detailsGrid));
             }
         };
 
@@ -397,7 +389,7 @@ public partial class BrowserItemsView : UserControl
     {
         return ViewMode switch
         {
-            BrowserViewMode.Details => detailsListView,
+            BrowserViewMode.Details => detailsGrid,
             BrowserViewMode.List => listModeListBox,
             _ => iconGridListBox
         };
@@ -405,23 +397,7 @@ public partial class BrowserItemsView : UserControl
 
     private static void SyncSelectionToControl(Control? control, object? selectedItem, IList? selectedItems)
     {
-        if (control is null)
-        {
-            return;
-        }
-
-        if (control is DetailsListView details)
-        {
-            var inner = details.FindControl<ListBox>("InnerListBox");
-            if (inner is not null)
-            {
-                ListBoxSelectionSynchronization.Apply(inner, selectedItem, selectedItems);
-            }
-
-            details.SelectedItem = selectedItem;
-            details.SelectedItems = selectedItems;
-        }
-        else if (control is ListBox listBox)
+        if (control is ListBox listBox)
         {
             ListBoxSelectionSynchronization.Apply(listBox, selectedItem, selectedItems);
         }
@@ -436,7 +412,7 @@ public partial class BrowserItemsView : UserControl
 
     private void RevealChangedSelection(Control control, object? item)
     {
-        if (control is not DetailsListView details || item is null)
+        if (control is not SkyGrid grid || item is null)
         {
             RevealSelectedItem(control, item);
             return;
@@ -450,7 +426,7 @@ public partial class BrowserItemsView : UserControl
             if (ReferenceEquals(source, ItemsSource) && ReferenceEquals(item, SelectedItem) &&
                 ReferenceEquals(control, GetActiveControl()))
             {
-                details.ScrollIntoView(item);
+                grid.ScrollIntoView(item);
             }
         }, DispatcherPriority.Loaded);
     }
@@ -462,11 +438,7 @@ public partial class BrowserItemsView : UserControl
             return;
         }
 
-        if (control is DetailsListView details)
-        {
-            details.ScrollIntoView(item);
-        }
-        else if (control is ListBox listBox)
+        if (control is ListBox listBox)
         {
             listBox.ScrollIntoView(item);
         }
@@ -474,7 +446,7 @@ public partial class BrowserItemsView : UserControl
 
     private void UpdateViewMode()
     {
-        if (detailsListView is null || listModeListBox is null || iconGridListBox is null)
+        if (detailsGrid is null || listModeListBox is null || iconGridListBox is null)
         {
             return;
         }
@@ -482,7 +454,7 @@ public partial class BrowserItemsView : UserControl
         var currentItem = SelectedItem;
         var currentItems = SelectedItems;
 
-        detailsListView.IsVisible = ViewMode == BrowserViewMode.Details;
+        detailsGrid.IsVisible = ViewMode == BrowserViewMode.Details;
         listModeListBox.IsVisible = ViewMode == BrowserViewMode.List;
         iconGridListBox.IsVisible =
             ViewMode is BrowserViewMode.Tiles or BrowserViewMode.SmallIcons or BrowserViewMode.LargeIcons;
@@ -504,24 +476,24 @@ public partial class BrowserItemsView : UserControl
 
     private void UpdateDetailsTemplate()
     {
-        if (detailsListView is null)
+        if (detailsGrid is null)
         {
             return;
         }
 
         var detailsColumns = (DetailsColumns ?? []).ToList();
-        detailsListView.HeaderContent = BuildDetailsHeaderContent(detailsColumns);
-        detailsListView.RowTemplate = BuildDetailsRowTemplate(detailsColumns);
+        detailsGrid.Header = BuildDetailsHeaderContent(detailsColumns);
+        detailsGrid.ItemTemplate = BuildDetailsRowTemplate(detailsColumns);
     }
 
     private void UpdateDetailsHeader()
     {
-        if (detailsListView is null)
+        if (detailsGrid is null)
         {
             return;
         }
 
-        detailsListView.HeaderContent = BuildDetailsHeaderContent((DetailsColumns ?? []).ToList());
+        detailsGrid.Header = BuildDetailsHeaderContent((DetailsColumns ?? []).ToList());
     }
 
     private void UpdateListTemplate()
@@ -703,7 +675,7 @@ public partial class BrowserItemsView : UserControl
         });
     }
 
-    private object BuildDetailsHeaderContent(IReadOnlyList<BrowserDetailsColumn> detailsColumns)
+    private Control BuildDetailsHeaderContent(IReadOnlyList<BrowserDetailsColumn> detailsColumns)
     {
         var grid = new Grid
         {
@@ -1247,12 +1219,7 @@ public partial class BrowserItemsView : UserControl
 
     private static object? FindItem(Control control, string itemId)
     {
-        var items = control switch
-        {
-            DetailsListView details => details.ItemsSource,
-            ListBox listBox => listBox.ItemsSource,
-            _ => null
-        };
+        var items = control is ListBox listBox ? listBox.ItemsSource : null;
         if (items is null)
         {
             return null;
@@ -1269,12 +1236,8 @@ public partial class BrowserItemsView : UserControl
         return null;
     }
 
-    private static Control? GetItemContainer(Control control, object item) => control switch
-    {
-        DetailsListView details => details.FindControl<ListBox>("InnerListBox")?.ContainerFromItem(item) as Control,
-        ListBox listBox => listBox.ContainerFromItem(item) as Control,
-        _ => null
-    };
+    private static Control? GetItemContainer(Control control, object item) =>
+        control is ListBox listBox ? listBox.ContainerFromItem(item) as Control : null;
 
     private static string? GetItemId(object? item) =>
         item?.GetType().GetProperty("Id")?.GetValue(item) as string;

@@ -61,6 +61,44 @@
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
+        <Style Selector="g|SkyGrid.editable-rows">
+            <Setter Property="KeyboardNavigation.TabNavigation" Value="Continue" />
+        </Style>
+        <Style Selector="g|SkyGrid.non-tab-rows ListBoxItem">
+            <Setter Property="IsTabStop" Value="False" />
+        </Style>
+        <Style Selector="g|SkyGrid.details ListBoxItem">
+            <Setter Property="AutomationProperties.Name"
+                    Value="{ReflectionBinding Content.Name, RelativeSource={RelativeSource Self}}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="{DynamicResource SkyGapYXxs}" />
+            <Setter Property="MinHeight" Value="22" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="{DynamicResource SkyCornerRadiusSmall}" />
+            <Setter Property="Focusable" Value="True" />
+        </Style>
+        <Style Selector="g|SkyGrid.details ListBoxItem:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ThemeControlHighlightLowBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeControlHighlightMidBrush}" />
+        </Style>
+        <Style Selector="g|SkyGrid.details ListBoxItem:selected">
+            <Setter Property="Background" Value="{DynamicResource ThemeControlMidBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderLowBrush}" />
+        </Style>
+        <Style Selector="g|SkyGrid.details ListBoxItem:selected:focus">
+            <Setter Property="Background" Value="{DynamicResource ThemeControlHighlightMidBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeControlHighlightHighBrush}" />
+        </Style>
+        <Style Selector="g|SkyGrid.details:focus ListBoxItem:selected">
+            <Setter Property="Background" Value="{DynamicResource ThemeControlHighlightMidBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeControlHighlightHighBrush}" />
+        </Style>
+        <Style Selector="g|SkyGrid.details ListBoxItem.drop-target">
+            <Setter Property="Background" Value="{DynamicResource ThemeControlHighlightMidBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}" />
+        </Style>
     </ListBox.Styles>
     <ListBox.Template>
         <ControlTemplate TargetType="g:SkyGrid">
@@ -71,9 +109,21 @@
                 <Grid RowDefinitions="Auto,*">
                     <Border Background="{DynamicResource ThemeControlMidBrush}"
                             IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}">
-                        <ContentPresenter Content="{TemplateBinding Header}"
-                                          HorizontalAlignment="Left"
-                                          Width="{Binding Viewport.Width, ElementName=PART_ScrollViewer}" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <ScrollViewer Name="PART_HeaderScrollViewer"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Disabled">
+                                <ContentPresenter Name="PART_HeaderContent"
+                                                  Content="{TemplateBinding Header}"
+                                                  HorizontalAlignment="Left" />
+                            </ScrollViewer>
+                            <Border Name="PART_HeaderSpacer"
+                                    Grid.Column="1"
+                                    Width="0"
+                                    Background="{DynamicResource ThemeControlMidBrush}"
+                                    BorderThickness="0,0,0,1"
+                                    BorderBrush="{DynamicResource ThemeBorderLowBrush}" />
+                        </Grid>
                     </Border>
                     <ScrollViewer Grid.Row="1"
                                   Name="PART_ScrollViewer"

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -20,6 +21,7 @@ using Avalonia.VisualTree;
 using SkyCD.UI.Controls.Disclosure;
 using SkyCD.UI.Controls.Grids;
 using SkyCD.UI.Controls.Inputs;
+using SkyCD.UI.Controls.Lists;
 using SkyCD.UI.Controls.Preview;
 using SkyCD.UI.Controls.RichText;
 using SkyCD.UI.Controls.Toolbars;
@@ -180,6 +182,172 @@ public sealed class StandaloneControlsTests
         Assert.Equal("Proceed", buttons[0].Content);
         Assert.Equal("Go back", buttons[1].Content);
     }
+
+    [AvaloniaFact]
+    public void SkyGridPublishesAndAppliesMultipleSelection()
+    {
+        var items = new[] { new NamedRow("Alpha"), new NamedRow("Beta"), new NamedRow("Gamma") };
+        var grid = new SkyGrid { ItemsSource = items, SelectionMode = SelectionMode.Multiple };
+        var window = ShowInWindow(grid);
+        try
+        {
+            grid.Selection!.Select(0);
+            grid.Selection.Select(2);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(new[] { items[0], items[2] }, grid.SelectedItemsSource!.Cast<NamedRow>());
+
+            grid.SelectedItemsSource = new List<object> { items[1] };
+            Dispatcher.UIThread.RunJobs();
+            var selected = Assert.Single(grid.SelectedItems!.Cast<NamedRow>());
+            Assert.Same(items[1], selected);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void SkyGridSelectAllAndTypeToSelectFollowItsAttributes()
+    {
+        var items = new[] { new NamedRow("Alpha"), new NamedRow("Beta"), new NamedRow("Charlie") };
+        var grid = new SkyGrid
+        {
+            ItemsSource = items,
+            SelectionMode = SelectionMode.Multiple,
+            TypeToSelect = true
+        };
+        var window = ShowInWindow(grid);
+        try
+        {
+            var firstRow = (ListBoxItem)grid.ContainerFromIndex(0)!;
+            Assert.True(firstRow.Focus());
+            window.KeyTextInput("c");
+            Dispatcher.UIThread.RunJobs();
+            Assert.Same(items[2], grid.SelectedItem);
+
+            window.KeyPress(Key.A, RawInputModifiers.Control, PhysicalKey.A, string.Empty);
+            window.KeyRelease(Key.A, RawInputModifiers.Control, PhysicalKey.A, string.Empty);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(items.Length, grid.SelectedItems!.Count);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void SkyGridBuildsPropertyRowsHeadersAndDescriptionRow()
+    {
+        var grid = new SkyGrid
+        {
+            PropertyHeader = "Property",
+            ValueHeader = "Value",
+            DescriptionRowHeader = "Description",
+            PropertiesData = new Dictionary<string, object?>
+            {
+                ["Format"] = "JPEG",
+                ["Dimensions"] = "1920 x 1080",
+                ["Description"] = "Catalog cover image"
+            }
+        };
+        var window = ShowInWindow(grid);
+        try
+        {
+            var rows = grid.ItemsSource!.Cast<PropertiesRow>().ToList();
+            Assert.Equal(3, rows.Count);
+            Assert.True(rows[2].IsDescriptionRow);
+            Assert.False(rows[0].IsDescriptionRow);
+
+            var headerTexts = grid.GetVisualDescendants().OfType<TextBlock>().Select(text => text.Text).ToList();
+            Assert.Contains("Property", headerTexts);
+            Assert.Contains("Value", headerTexts);
+
+            var rowTexts = grid.GetVisualDescendants().OfType<TextBlock>().Select(text => text.Text).ToList();
+            Assert.Contains("Format", rowTexts);
+            Assert.Contains("JPEG", rowTexts);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void SkyGridEditValueInPlaceRequestsTheEditorAndNavigatesRows()
+    {
+        var grid = new SkyGrid
+        {
+            EditValueInPlace = true,
+            RowIsTabStop = false,
+            ValueCellTemplate = new FuncDataTemplate<PropertiesRow>((row, _) => new TextBox { Text = row.Value }),
+            PropertiesData = new Dictionary<string, object?>
+            {
+                ["Format"] = "JPEG",
+                ["Dimensions"] = "1920 x 1080"
+            }
+        };
+        var window = ShowInWindow(grid);
+        try
+        {
+            object? requested = null;
+            grid.ValueCellEditRequested += (_, args) => requested = args.Item;
+
+            var firstRow = (ListBoxItem)grid.ContainerFromIndex(0)!;
+            Assert.True(firstRow.Focus());
+            Dispatcher.UIThread.RunJobs();
+            var firstItem = Assert.IsType<PropertiesRow>(requested);
+            Assert.Equal("Format", firstItem.Key);
+
+            Assert.NotNull(grid.FindValueEditor(firstItem));
+            Assert.True(grid.MoveEdit(firstItem, 1));
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal("Dimensions", Assert.IsType<PropertiesRow>(grid.SelectedItem).Key);
+            Assert.False(grid.MoveEdit(grid.SelectedItem!, 1));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void BrowserItemsViewHostsTheUnifiedGridInDetailsMode()
+    {
+        var items = new[] { new NamedRow("Alpha"), new NamedRow("Beta") };
+        var view = new BrowserItemsView { ItemsSource = items };
+        var window = ShowInWindow(view);
+        try
+        {
+            var grid = Assert.Single(view.GetVisualDescendants().OfType<SkyGrid>());
+            Assert.True(grid.IsVisible);
+            Assert.Contains("details", grid.Classes);
+            Assert.Same(items, grid.ItemsSource);
+
+            grid.Selection!.Select(1);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Same(items[1], view.SelectedItem);
+
+            view.ViewMode = BrowserViewMode.List;
+            Dispatcher.UIThread.RunJobs();
+            Assert.False(grid.IsVisible);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    private static Window ShowInWindow(Control content)
+    {
+        var window = new Window { Width = 480, Height = 360, Content = content };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        return window;
+    }
+
+    private sealed record NamedRow(string Name);
 
     private sealed class StandaloneApplication : Application
     {

@@ -25,16 +25,13 @@ target the [Avalonia](https://github.com/AvaloniaUI/Avalonia) framework, so one 
 
 ## Installation
 
-### From the SkyCD NuGet feed
+### From NuGet.org
 
-```powershell
-dotnet nuget add source https://nuget.pkg.github.com/SkyCD/index.json --name skycd
-dotnet add package SkyCD.UI.Components --version 0.1.0-alpha.16
+```sh
+dotnet add package SkyCD.UI.Components --version 0.1.0
 ```
 
-GitHub Packages needs a token with the `read:packages` scope even for public packages, and `packageSourceMapping` should map
-`SkyCD.UI.Components` plus the three SkyCD packages it needs to that source, the way `NuGet.Config` here does. Every published
-version so far is a prerelease.
+The package is published through NuGet.org Trusted Publishing.
 
 ### From source
 
@@ -45,8 +42,8 @@ dotnet pack src/SkyCD.UI.Components -c Release -o artifacts
 dotnet nuget add source "$PWD/artifacts" --name skycd-local
 ```
 
-Building needs the current .NET SDK and reach to both feeds in `NuGet.Config`, because three dependencies come from GitHub
-Packages. The package ships one assembly and carries the control sources and four style dictionaries under `source/`.
+Building needs the current .NET SDK and access to NuGet.org for all dependencies.
+The package ships one assembly and carries the control sources and four style dictionaries under `source/`.
 
 ## Usage
 
@@ -268,9 +265,9 @@ dotnet pack src/SkyCD.UI.Components -c Release --no-build -o artifacts
 test "$GITHUB_REF_NAME" = "v$(dotnet msbuild src/SkyCD.UI.Components -getProperty:PackageVersion)"
 ```
 
-`.github/workflows/package.yml` ("Components package") runs those steps on one `ubuntu-latest` runner for pull requests, pushes to
+`.github/workflows/package.yml` ("Components package") runs those steps on Linux, Windows and macOS ARM64 runners for pull requests, pushes to
 `main` and `v*` tags, and installs the .NET SDK version it pins (there is no `global.json`). The last command runs only on a tag,
-then `publish` pushes `artifacts/*.nupkg` to the SkyCD feed with `--skip-duplicate`. There is no SBOM or license-scan step.
+then `publish` pushes `artifacts/*.nupkg` to NuGet.org using Trusted Publishing. There is no SBOM or license-scan step.
 `Directory.Build.props` sets `RestorePackagesWithLockFile`, both projects commit a `packages.lock.json`, and the `SkyCD.UI.Sounds`
 reference is pinned to one exact release.
 

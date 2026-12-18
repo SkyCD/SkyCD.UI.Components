@@ -88,6 +88,176 @@ visible owner centers on the screen, which is why `ContentDialog.ShowAsync` skip
 `VirtualFileDragDrop.StartAsync` needs the UI thread, allows one active drag per instance and throws
 `VirtualFileDragUnavailableException` when no backend applies. No window sets an `Icon`; the package ships no desktop asset.
 
+## Components
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/split-action-button.md"><b>SplitActionButton</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/split-action-button.md"><img src=".github/images/split-action-button.gif" alt="SplitActionButton" width="160" align="middle" /></a></p>
+A two-part action button with a primary command and an optional split secondary command.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/expansion-item.md"><b>ExpansionItem</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/expansion-item.md"><img src=".github/images/expansion-item.gif" alt="ExpansionItem" width="160" align="middle" /></a></p>
+A collapsible section that reveals its content when expanded, with a localized toggle tooltip.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/classic-toolbar.md"><b>ClassicToolbar</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/classic-toolbar.md"><img src=".github/images/classic-toolbar.gif" alt="ClassicToolbar" width="160" align="middle" /></a></p>
+A desktop toolbar with buttons, separators, checkable toggles and dock dragging.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/status-bar.md"><b>StatusBar</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/status-bar.md"><img src=".github/images/status-bar.gif" alt="StatusBar" width="160" align="middle" /></a></p>
+A window footer with status text, progress, MCP and network indicators.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/wizard.md"><b>Wizard</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/wizard.md"><img src=".github/images/wizard.gif" alt="Wizard" width="160" align="middle" /></a></p>
+Installer-style wizard pages with Back, Next and Cancel navigation, progress pages and an optional dialog window.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/labeled-input.md"><b>LabeledInput</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/labeled-input.md"><img src=".github/images/labeled-input.gif" alt="LabeledInput" width="160" align="middle" /></a></p>
+A labeled field wrapper with validation state, tooltip and an optional inline action control.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/labeled-text-box.md"><b>LabeledTextBox</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/labeled-text-box.md"><img src=".github/images/labeled-text-box.gif" alt="LabeledTextBox" width="160" align="middle" /></a></p>
+A text box with a built-in label, tooltip and validation state.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/labeled-select.md"><b>LabeledSelect</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/labeled-select.md"><img src=".github/images/labeled-select.gif" alt="LabeledSelect" width="160" align="middle" /></a></p>
+A labeled dropdown with search input, grouped options, multi-select and a clear button.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/multi-select-dropdown.md"><b>MultiSelectDropdown</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/multi-select-dropdown.md"><img src=".github/images/multi-select-dropdown.gif" alt="MultiSelectDropdown" width="160" align="middle" /></a></p>
+A filterable multi-select dropdown that also works as a searchable icon picker.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/radio-choice-group.md"><b>RadioChoiceGroup</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/radio-choice-group.md"><img src=".github/images/radio-choice-group.gif" alt="RadioChoiceGroup" width="160" align="middle" /></a></p>
+A labeled vertical group of radio buttons with exclusive selection.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/numeric-up-down.md"><b>NumericUpDownControl</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/numeric-up-down.md"><img src=".github/images/numeric-up-down.gif" alt="NumericUpDownControl" width="160" align="middle" /></a></p>
+A numeric input with spinner stepping, range limits and arrow key support.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/search-text-box.md"><b>SearchTextBox</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/search-text-box.md"><img src=".github/images/search-text-box.gif" alt="SearchTextBox" width="160" align="middle" /></a></p>
+A text box with a search icon for filtering lists and catalogs.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/color-palette-dropdown.md"><b>ColorPaletteDropdownControl</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/color-palette-dropdown.md"><img src=".github/images/color-palette-dropdown.gif" alt="ColorPaletteDropdownControl" width="160" align="middle" /></a></p>
+A dropdown color picker with a saturation/value square, hue bar and hex input.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/file-picker.md"><b>FilePicker</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/file-picker.md"><img src=".github/images/file-picker.gif" alt="FilePicker" width="160" align="middle" /></a></p>
+An editable file path field with native browsing and existence validation.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/folder-picker.md"><b>FolderPicker</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/folder-picker.md"><img src=".github/images/folder-picker.gif" alt="FolderPicker" width="160" align="middle" /></a></p>
+An editable folder path field with native browsing and shared validation feedback.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/star-rating.md"><b>StarRatingControl</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/star-rating.md"><img src=".github/images/star-rating.gif" alt="StarRatingControl" width="160" align="middle" /></a></p>
+A five-star rating control with hover preview, keyboard stepping and localizable text.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/rich-text-editor.md"><b>RichTextEditor</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/rich-text-editor.md"><img src=".github/images/rich-text-editor.gif" alt="RichTextEditor" width="160" align="middle" /></a></p>
+A rich-text editor for bold, italic, underline, strikeout and bullets with undo and RTF read/write.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/sky-grid.md"><b>SkyGrid</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/sky-grid.md"><img src=".github/images/sky-grid.gif" alt="SkyGrid" width="160" align="middle" /></a></p>
+A compact table that switches between a details list and an editable property table by attribute.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/browser-items-view.md"><b>BrowserItemsView</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/browser-items-view.md"><img src=".github/images/browser-items-view.gif" alt="BrowserItemsView" width="160" align="middle" /></a></p>
+A browser-style item view with tiles, icons, list and details layouts, column controls and inline rename.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/virtualizing-wrap-panel.md"><b>VirtualizingWrapPanel</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/virtualizing-wrap-panel.md"><img src=".github/images/virtualizing-wrap-panel.gif" alt="VirtualizingWrapPanel" width="160" align="middle" /></a></p>
+A virtualizing panel that wraps items and reflows them as the available size changes.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/operation-log-viewer.md"><b>OperationLogViewer</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/operation-log-viewer.md"><img src=".github/images/operation-log-viewer.gif" alt="OperationLogViewer" width="160" align="middle" /></a></p>
+A log panel with timestamped severity rows plus Copy and Clear actions.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/async-thumbnail-image.md"><b>AsyncThumbnailImage</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/async-thumbnail-image.md"><img src=".github/images/async-thumbnail-image.gif" alt="AsyncThumbnailImage" width="160" align="middle" /></a></p>
+An image that loads thumbnails asynchronously for visible items and cancels stale requests.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/media-preview-pane.md"><b>MediaPreviewPane</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/media-preview-pane.md"><img src=".github/images/media-preview-pane.gif" alt="MediaPreviewPane" width="160" align="middle" /></a></p>
+A preview and metadata surface for images, text previews, availability states and typed fields.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/circular-progress.md"><b>CircularProgress</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/circular-progress.md"><img src=".github/images/circular-progress.gif" alt="CircularProgress" width="160" align="middle" /></a></p>
+A ring-shaped progress indicator driven by a value, minimum and maximum.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/tree-view-focus.md"><b>TreeViewFocus</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/tree-view-focus.md"><img src=".github/images/tree-view-focus.gif" alt="TreeViewFocus" width="160" align="middle" /></a></p>
+Helper methods that find and focus TreeView items, including virtualized ones.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/content-dialog.md"><b>ContentDialog</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/content-dialog.md"><img src=".github/images/content-dialog.gif" alt="ContentDialog" width="160" align="middle" /></a></p>
+Shows caller-provided content in an application-modal window with a close callback.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/question-dialog.md"><b>QuestionDialog</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/question-dialog.md"><img src=".github/images/question-dialog.gif" alt="QuestionDialog" width="160" align="middle" /></a></p>
+An application-modal prompt with configurable buttons, icons, details and localized labels.
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/modal-storage-picker.md"><b>ModalStoragePicker</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/modal-storage-picker.md"><img src=".github/images/modal-storage-picker.gif" alt="ModalStoragePicker" width="160" align="middle" /></a></p>
+Wraps native file and folder pickers so the owning window stays unavailable while they are open.
+</td>
+<td width="33%" valign="top">
+<p align="center"><a href="docs/virtual-file-drag-drop.md"><b>VirtualFileDragDrop</b></a></p>
+<p align="center"><img src=".github/images/component-spacer.png" alt="" width="1" height="120" align="middle" /><a href="docs/virtual-file-drag-drop.md"><img src=".github/images/virtual-file-drag-drop.gif" alt="VirtualFileDragDrop" width="160" align="middle" /></a></p>
+Exports virtual files from a window by writing content only when a drop target accepts the file.
+</td>
+</tr>
+</table>
+
 ## Testing & Quality
 
 ```sh

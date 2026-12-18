@@ -61,13 +61,13 @@
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style Selector="g|SkyGrid.editable-rows">
+        <Style Selector="ListBox.editable-rows">
             <Setter Property="KeyboardNavigation.TabNavigation" Value="Continue" />
         </Style>
-        <Style Selector="g|SkyGrid.non-tab-rows ListBoxItem">
+        <Style Selector="ListBox.non-tab-rows ListBoxItem">
             <Setter Property="IsTabStop" Value="False" />
         </Style>
-        <Style Selector="g|SkyGrid.details ListBoxItem">
+        <Style Selector="ListBox.details ListBoxItem">
             <Setter Property="AutomationProperties.Name"
                     Value="{ReflectionBinding Content.Name, RelativeSource={RelativeSource Self}}" />
             <Setter Property="Padding" Value="0" />
@@ -79,23 +79,23 @@
             <Setter Property="CornerRadius" Value="{DynamicResource SkyCornerRadiusSmall}" />
             <Setter Property="Focusable" Value="True" />
         </Style>
-        <Style Selector="g|SkyGrid.details ListBoxItem:pointerover">
+        <Style Selector="ListBox.details ListBoxItem:pointerover">
             <Setter Property="Background" Value="{DynamicResource ThemeControlHighlightLowBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeControlHighlightMidBrush}" />
         </Style>
-        <Style Selector="g|SkyGrid.details ListBoxItem:selected">
+        <Style Selector="ListBox.details ListBoxItem:selected">
             <Setter Property="Background" Value="{DynamicResource ThemeControlMidBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderLowBrush}" />
         </Style>
-        <Style Selector="g|SkyGrid.details ListBoxItem:selected:focus">
+        <Style Selector="ListBox.details ListBoxItem:selected:focus">
             <Setter Property="Background" Value="{DynamicResource ThemeControlHighlightMidBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeControlHighlightHighBrush}" />
         </Style>
-        <Style Selector="g|SkyGrid.details:focus ListBoxItem:selected">
+        <Style Selector="ListBox.details:focus ListBoxItem:selected">
             <Setter Property="Background" Value="{DynamicResource ThemeControlHighlightMidBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeControlHighlightHighBrush}" />
         </Style>
-        <Style Selector="g|SkyGrid.details ListBoxItem.drop-target">
+        <Style Selector="ListBox.details ListBoxItem.drop-target">
             <Setter Property="Background" Value="{DynamicResource ThemeControlHighlightMidBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}" />
         </Style>

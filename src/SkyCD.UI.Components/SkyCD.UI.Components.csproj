@@ -4,7 +4,7 @@
         <RootNamespace>SkyCD.UI</RootNamespace>
         <PackageId>SkyCD.UI.Components</PackageId>
         <Nullable>enable</Nullable>
-        <Version>0.1.1</Version>
+        <Version>0.1.2</Version>
         <Description>Reusable Avalonia controls, dialogs and theme for SkyCD.</Description>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <PackageIcon>package-icon.png</PackageIcon>

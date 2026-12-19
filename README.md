@@ -132,7 +132,7 @@ test "$GITHUB_REF_NAME" = "v$(dotnet msbuild src/SkyCD.UI.Components -getPropert
 
 `.github/workflows/package.yml` ("Components package") runs those steps on Linux, Windows and macOS ARM64 runners for pull requests, pushes to
 `main` and `v*` tags, and installs the .NET SDK version it pins (there is no `global.json`). The last command runs only on a tag,
-then `publish` pushes `artifacts/*.nupkg` to NuGet.org using Trusted Publishing. There is no SBOM or license-scan step.
+then `publish` pushes `artifacts/*.nupkg` to NuGet.org using Trusted Publishing. There is no SBOM step.
 `Directory.Build.props` sets `RestorePackagesWithLockFile`, both projects commit a `packages.lock.json`, and the `SkyCD.UI.Sounds`
 reference is pinned to one exact release.
 
@@ -151,8 +151,6 @@ display server, xunit.v3 3.2.2 runs them, `Nullable` is enabled in both projects
   begin with the issue number, for example `[24] Keep the shared dialog spacing`.
 - Pull requests target `main`, start with `Fixes #<issue-number>: <issue title>`, list the commands you ran, and pass
   `dotnet format SkyCD.UI.Components.slnx --verify-no-changes`.
-- New NuGet dependencies must pass the SkyCD license gate (GPL, LGPL, AGPL, SSPL-1.0 and CC-BY-NC are rejected):
-  https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md.
 
 BSD-2-Clause, see `LICENSE`.
 

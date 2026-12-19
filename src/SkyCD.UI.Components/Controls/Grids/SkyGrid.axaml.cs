@@ -95,6 +95,7 @@ public partial class SkyGrid : ListBox
             selectionSync.TryRun(PublishSelection);
             RowSelectionChanged?.Invoke(this, EventArgs.Empty);
         };
+        InitializeRowReordering();
         UpdateRowClasses();
     }
 
@@ -242,6 +243,7 @@ public partial class SkyGrid : ListBox
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        CancelRowReorder();
         base.OnDetachedFromVisualTree(e);
         UnhookScrollViewer();
     }
@@ -249,6 +251,11 @@ public partial class SkyGrid : ListBox
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+        if ((change.Property == CanReorderRowsProperty && !CanReorderRows) || change.Property == ItemsSourceProperty)
+        {
+            CancelRowReorder();
+        }
+
         if (change.Property == SelectedItemsSourceProperty)
         {
             if (SelectedItemsSource is { } list)

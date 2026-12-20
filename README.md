@@ -13,15 +13,15 @@ target the [Avalonia](https://github.com/AvaloniaUI/Avalonia) framework, so one 
 
 ## Why this library?
 
-- It stands alone: the project takes its packages from `src/SkyCD.UI.Components/SkyCD.UI.Components.csproj` and
+- It stands alone: the project takes its packages from src/SkyCD.UI.Components/SkyCD.UI.Components.csproj and
   declares no project reference, so nothing here depends on a host application or a plugin SDK.
-- No base theme of its own: the library references no `Avalonia.Themes.*` package, unlike the test project, which adds
-  `Avalonia.Themes.Simple` just to have one, so the host picks the theme and these styles layer on it.
+- No base theme of its own: the library references no Avalonia.Themes.\* package, unlike the test project, which adds
+  Avalonia.Themes.Simple just to have one, so the host picks the theme and these styles layer on it.
 - Wording belongs to the caller: each control exposes its labels as properties with an English default, such as
-  `QuestionDialog.YesText`, `WizardView.NextText` and `PathPickerBase.BrowseText`, and references no translation
-  service or embedded catalog. The prompt window is tagged `Classes="question-dialog"` so a host style can restyle it.
-- Platform behavior is chosen at run time: `VirtualFileDragDrop.StartAsync` selects the Windows, macOS or X11 path per
-  call, and those backends are `internal`, visible only to the tests.
+  QuestionDialog.YesText, WizardView.NextText and PathPickerBase.BrowseText, and references no translation
+  service or embedded catalog. The prompt window is tagged Classes="question-dialog" so a host style can restyle it.
+- Platform behavior is chosen at run time: VirtualFileDragDrop.StartAsync selects the Windows, macOS or X11 path per
+  call, and those backends are internal, visible only to the tests.
 
 ## Installation
 
@@ -43,12 +43,12 @@ dotnet nuget add source "$PWD/artifacts" --name skycd-local
 ```
 
 Building needs the current .NET SDK and access to NuGet.org for all dependencies.
-The package ships one assembly and carries the control sources and four style dictionaries under `source/`.
+The package ships one assembly and carries the control sources and four style dictionaries under source/.
 
 ## Usage
 
-Load the component styles once, after a base theme, then use the types under `SkyCD.UI.Controls.*` and `SkyCD.UI.Dialogs`.
-Declare `xmlns:ui="using:SkyCD.UI.Styles"` on the application element.
+Load the component styles once, after a base theme, then use the types under SkyCD.UI.Controls.\* and SkyCD.UI.Dialogs.
+Declare xmlns:ui="using:SkyCD.UI.Styles" on the application element.
 
 ```xml
 <Application.Styles>
@@ -79,11 +79,11 @@ wizard.GoToStep("scan");
 ```
 
 Dialogs are application-modal: other windows are disabled while one is open, a close attempt is canceled, and a dialog with no
-visible owner centers on the screen, which is why `ContentDialog.ShowAsync` skips its content factory when none is visible.
-`GoToStep` throws `WizardStepNotFoundException` for a step no page declares. Controls resolve the 159 distinct `Sky*` keys of
-`Styles/DesignTokens.axaml` through dynamic lookups, so a theme must be loaded and the host is an Avalonia application.
-`VirtualFileDragDrop.StartAsync` needs the UI thread, allows one active drag per instance and throws
-`VirtualFileDragUnavailableException` when no backend applies. No window sets an `Icon`; the package ships no desktop asset.
+visible owner centers on the screen, which is why ContentDialog.ShowAsync skips its content factory when none is visible.
+GoToStep throws WizardStepNotFoundException for a step no page declares. Controls resolve the 159 distinct Sky\* keys of
+Styles/DesignTokens.axaml through dynamic lookups, so a theme must be loaded and the host is an Avalonia application.
+VirtualFileDragDrop.StartAsync needs the UI thread, allows one active drag per instance and throws
+VirtualFileDragUnavailableException when no backend applies. No window sets an Icon; the package ships no desktop asset.
 
 ## Components
 
@@ -130,40 +130,40 @@ dotnet pack src/SkyCD.UI.Components -c Release --no-build -o artifacts
 test "$GITHUB_REF_NAME" = "v$(dotnet msbuild src/SkyCD.UI.Components -getProperty:PackageVersion)"
 ```
 
-`.github/workflows/package.yml` ("Components package") runs those steps on Linux, Windows and macOS ARM64 runners for pull requests, pushes to
-`main` and `v*` tags, and installs the .NET SDK version it pins (there is no `global.json`). The last command runs only on a tag,
-then `publish` pushes `artifacts/*.nupkg` to NuGet.org using Trusted Publishing. There is no SBOM step.
-`Directory.Build.props` sets `RestorePackagesWithLockFile`, both projects commit a `packages.lock.json`, and the `SkyCD.UI.Sounds`
+.github/workflows/package.yml ("Components package") runs those steps on Linux, Windows and macOS ARM64 runners for pull requests, pushes to
+main and v\* tags, and installs the .NET SDK version it pins (there is no global.json). The last command runs only on a tag,
+then publish pushes artifacts/\*.nupkg to NuGet.org using Trusted Publishing. There is no SBOM step.
+Directory.Build.props sets RestorePackagesWithLockFile, both projects commit a packages.lock.json, and the SkyCD.UI.Sounds
 reference is pinned to one exact release.
 
-One test in `tests/SkyCD.UI.Standalone.Tests` asserts that `SkyCD.App.dll`, `SkyCD.Presentation.dll`
-and `SkyCD.SDK.dll` are absent from the output folder, which is how the standalone claim in the first section is
-enforced. `tests/SkyCD.UI.Standalone.Tests` holds 36 test methods: 21 `[AvaloniaFact]`, 14 `[Fact]` and one `[Theory]` with 8 `[InlineData]`
-cases, three of them skipping unless the runner is Windows or macOS. `Avalonia.Headless.XUnit` drives the controls without a
-display server, xunit.v3 3.2.2 runs them, `Nullable` is enabled in both projects, and `ImplicitUsings` and
-`TreatWarningsAsErrors` are set nowhere.
+One test in tests/SkyCD.UI.Standalone.Tests asserts that SkyCD.App.dll, SkyCD.Presentation.dll
+and SkyCD.SDK.dll are absent from the output folder, which is how the standalone claim in the first section is
+enforced. tests/SkyCD.UI.Standalone.Tests holds 36 test methods: 21 \[AvaloniaFact\], 14 \[Fact\] and one \[Theory\] with 8 \[InlineData\]
+cases, three of them skipping unless the runner is Windows or macOS. Avalonia.Headless.XUnit drives the controls without a
+display server, xunit.v3 3.2.2 runs them, Nullable is enabled in both projects, and ImplicitUsings and
+TreatWarningsAsErrors are set nowhere.
 
 ## Contributing
 
 - Report a bug at https://github.com/SkyCD/SkyCD.UI.Components/issues/new with the package version, the operating system
   and a minimal repro; app-level symptoms belong in https://github.com/SkyCD/SkyCD/issues.
-- Open an issue first when none covers the change, then branch from `main` as `<issue>-<short-slug>`. Commit messages
-  begin with the issue number, for example `[24] Keep the shared dialog spacing`.
-- Pull requests target `main`, start with `Fixes #<issue-number>: <issue title>`, list the commands you ran, and pass
-  `dotnet format SkyCD.UI.Components.slnx --verify-no-changes`.
+- Open an issue first when none covers the change, then branch from main as \<issue\>-\<short-slug\>. Commit messages
+  begin with the issue number, for example \[24\] Keep the shared dialog spacing.
+- Pull requests target main, start with Fixes #\<issue-number\>: \<issue title\>, list the commands you ran, and pass
+  dotnet format SkyCD.UI.Components.slnx --verify-no-changes.
 
-BSD-2-Clause, see `LICENSE`.
+BSD-2-Clause, see LICENSE.
 
 ## Third-party licenses
 
 | Component | Role here | License | Upstream |
 | --- | --- | --- | --- |
 | [Avalonia](https://github.com/AvaloniaUI/Avalonia) | the UI framework, with Avalonia.Skia as the Skia backend | MIT | AvaloniaUI/Avalonia |
-| [Skia](https://github.com/google/skia) | native engine inside `libSkiaSharp`, through SkiaSharp | BSD-3-Clause | google/skia |
-| [IconPacks.Avalonia](https://github.com/MahApps/IconPacks.Avalonia) | the `PackIconLucide` control wrapper (Core, Lucide) | MIT | MahApps/IconPacks.Avalonia |
-| [Lucide](https://github.com/lucide-icons/lucide) | icon path data compiled into `IconPacks.Avalonia.Lucide.dll` | ISC; MIT for Feather-derived icons | lucide-icons/lucide |
-| [Twemoji](https://github.com/twitter/twemoji) | emoji artwork for dialog icons, via `SkyCD.Lookup.Twemoji` | CC BY 4.0 | twitter/twemoji |
+| [Skia](https://github.com/google/skia) | native engine inside libSkiaSharp, through SkiaSharp | BSD-3-Clause | google/skia |
+| [IconPacks.Avalonia](https://github.com/MahApps/IconPacks.Avalonia) | the PackIconLucide control wrapper (Core, Lucide) | MIT | MahApps/IconPacks.Avalonia |
+| [Lucide](https://github.com/lucide-icons/lucide) | icon path data compiled into IconPacks.Avalonia.Lucide.dll | ISC; MIT for Feather-derived icons | lucide-icons/lucide |
+| [Twemoji](https://github.com/twitter/twemoji) | emoji artwork for dialog icons, via SkyCD.Lookup.Twemoji | CC BY 4.0 | twitter/twemoji |
 
-The three `SkyCD.*` packages are first-party and get no row. `IconPacks.Avalonia.Lucide` declares MIT in its nuspec for its wrapper
-code, while the icon paths it embeds come from [Lucide](https://github.com/lucide-icons/lucide), whose `LICENSE` is ISC plus an MIT
-grant for the Feather-derived icons listed there. Skia's BSD notice sits in the SkiaSharp native-assets `THIRD-PARTY-NOTICES.txt`.
+The three SkyCD.\* packages are first-party and get no row. IconPacks.Avalonia.Lucide declares MIT in its nuspec for its wrapper
+code, while the icon paths it embeds come from [Lucide](https://github.com/lucide-icons/lucide), whose LICENSE is ISC plus an MIT
+grant for the Feather-derived icons listed there. Skia's BSD notice sits in the SkiaSharp native-assets THIRD-PARTY-NOTICES.txt.

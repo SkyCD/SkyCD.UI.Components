@@ -165,27 +165,46 @@ public sealed partial class ToolbarConfigurator
         }
 
         var wasDragging = e.Pointer.Captured == this;
-        if (wasDragging && GetDrop(e) is { } drop && dragItem is { } item)
-        {
-            if (drop.Remove)
-            {
-                if (dragFromConfigured)
-                {
-                    RemoveConfiguredItem(item);
-                }
-            }
-            else if (dragFromConfigured)
-            {
-                MoveConfiguredItem(item, drop.Index);
-            }
-            else
-            {
-                InsertAvailableItem(item, drop.Index);
-            }
-        }
+        var request = wasDragging && GetDrop(e) is { } drop && dragItem is { } item
+            ? new ToolbarDropRequestedEventArgs(
+                item, dragFromConfigured ? ConfiguredButtons.IndexOf(item) : null, drop.Remove ? null : drop.Index)
+            : null;
 
         EndDrag();
         e.Handled = wasDragging;
+
+        if (request is not null)
+        {
+            RequestDrop(request);
+        }
+    }
+
+    private void RequestDrop(ToolbarDropRequestedEventArgs request)
+    {
+        if (DropRequested is { } handler)
+        {
+            handler(this, request);
+            if (request.Accepted)
+            {
+                ConfiguredList.SelectedIndex = Math.Min(
+                    request.TargetIndex ?? request.SourceIndex!.Value, ConfiguredButtons.Count - 1);
+            }
+
+            return;
+        }
+
+        if (request.TargetIndex is not { } targetIndex)
+        {
+            RemoveConfiguredItem(request.Item);
+        }
+        else if (request.SourceIndex.HasValue)
+        {
+            MoveConfiguredItem(request.Item, targetIndex);
+        }
+        else
+        {
+            InsertAvailableItem(request.Item, targetIndex);
+        }
     }
 
     private (bool Remove, int Index, double Edge)? GetDrop(PointerEventArgs e)
@@ -196,6 +215,11 @@ public sealed partial class ToolbarConfigurator
         }
 
         var sourceIndex = dragFromConfigured ? ConfiguredButtons.IndexOf(item) : -1;
+        if (dragFromConfigured && sourceIndex < 0)
+        {
+            return null;
+        }
+
         if (sourceIndex >= 0 && HitList(AvailableList, e) is not null)
         {
             return (true, -1, 0);

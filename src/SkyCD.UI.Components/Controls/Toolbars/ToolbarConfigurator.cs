@@ -116,6 +116,13 @@ public sealed partial class ToolbarConfigurator : UserControl
     /// </summary>
     public event EventHandler? ResetRequested;
 
+    /// <summary>
+    /// Raised for a valid drag-and-drop gesture before the configured list changes.
+    /// Subscribers own the edit and can decline it by leaving the list unchanged.
+    /// Without a subscriber, the configurator applies the drop itself.
+    /// </summary>
+    public event EventHandler<ToolbarDropRequestedEventArgs>? DropRequested;
+
     private void OnAvailableButtonsChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
     {
         RefreshAvailability();

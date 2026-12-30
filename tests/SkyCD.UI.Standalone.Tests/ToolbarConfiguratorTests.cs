@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Automation.Peers;
@@ -265,6 +266,75 @@ public sealed class ToolbarConfiguratorTests
         {
             window.Close();
         }
+    }
+
+    [AvaloniaFact]
+    public void DragRequestsDescribeTheEditAndLeaveTheLayoutUnchangedWhenDeclined()
+    {
+        var configurator = new ToolbarConfigurator();
+        var find = Item("find", "Find", "Catalog");
+        var open = Item("open", "Open", "File");
+        var divider = ToolbarConfiguratorItem.Separator("Divider");
+        configurator.AvailableButtons.AddRange([find, open]);
+        configurator.ConfiguredButtons.AddRange([find, divider]);
+        var requests = new List<ToolbarDropRequestedEventArgs>();
+        configurator.DropRequested += (_, request) =>
+        {
+            Assert.Equal([find, divider], configurator.ConfiguredButtons);
+            requests.Add(request);
+        };
+
+        var window = Show(configurator);
+        try
+        {
+            var available = configurator.FindControl<ListBox>("AvailableList")!;
+            var configured = configurator.FindControl<ListBox>("ConfiguredList")!;
+            var openPoint = ListRowPoint(available, 1, window, 0.5);
+            var findPoint = ListRowPoint(configured, 0, window, 0.5);
+            var afterDivider = ListRowPoint(configured, 1, window, 0.75);
+
+            window.MouseDown(openPoint, MouseButton.Left);
+            window.MouseMove(afterDivider, RawInputModifiers.LeftMouseButton);
+            Assert.Empty(requests);
+            window.MouseUp(afterDivider, MouseButton.Left);
+            Pump();
+
+            Drag(findPoint, afterDivider);
+            Drag(findPoint, openPoint);
+
+            window.MouseDown(findPoint, MouseButton.Left);
+            window.MouseMove(openPoint, RawInputModifiers.LeftMouseButton);
+            window.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+            window.MouseUp(openPoint, MouseButton.Left);
+
+            Assert.Collection(requests,
+                request => AssertRequest(request, open, null, 2),
+                request => AssertRequest(request, find, 0, 1),
+                request => AssertRequest(request, find, 0, null));
+            Assert.Equal([find, divider], configurator.ConfiguredButtons);
+            Assert.False(configurator.FindControl<Border>("DragPreview")!.IsVisible);
+        }
+        finally
+        {
+            window.Close();
+        }
+
+        void Drag(Point from, Point to)
+        {
+            window.MouseDown(from, MouseButton.Left);
+            window.MouseMove(to, RawInputModifiers.LeftMouseButton);
+            window.MouseUp(to, MouseButton.Left);
+            Pump();
+        }
+    }
+
+    private static void AssertRequest(ToolbarDropRequestedEventArgs request, ToolbarConfiguratorItem item,
+        int? sourceIndex, int? targetIndex)
+    {
+        Assert.Same(item, request.Item);
+        Assert.Equal(sourceIndex, request.SourceIndex);
+        Assert.Equal(targetIndex, request.TargetIndex);
+        Assert.False(request.Accepted);
     }
 
     [AvaloniaFact]

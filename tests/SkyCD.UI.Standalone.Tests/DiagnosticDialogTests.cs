@@ -1,7 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
@@ -20,12 +20,20 @@ namespace SkyCD.UI.Standalone.Tests;
 public sealed class DiagnosticDialogTests
 {
     [AvaloniaFact]
-    public async Task DiagnosticDialogProvidesButtonsForConfiguredCommandsAndClosesOnEscape()
+    public async Task DiagnosticDialogUsesTheConfiguredRepositoryForItsBuiltInActions()
     {
         var details = new DiagnosticDetailsView("Report", [new("Application", "Example")]);
-        var command = new RecordingCommand();
+        var opened = new List<Uri>();
+        var reportBody = "Initial report";
+        var repository = new DiagnosticRepositoryReport(new Uri("https://github.example/org/product/"),
+            "Error & warning", () => reportBody, "label:diagnostics #42", ReviewText: "Open report",
+            FindRelatedText: "Find reports");
         var dialog = new DiagnosticDialog("System error", "Could not continue", "Review the report.", details,
-            new DiagnosticDialogActions(Review: new("Open report", command), CloseText: "Dismiss"));
+            new DiagnosticDialogActions(Repository: repository, CloseText: "Dismiss"), uri =>
+            {
+                opened.Add(uri);
+                return Task.FromResult(true);
+            });
         var owner = new Window();
         owner.Show();
         try
@@ -37,15 +45,17 @@ public sealed class DiagnosticDialogTests
             Assert.Equal("Application", Assert.IsType<TextBlock>(AutomationProperties.GetLabeledBy(value)).Text);
             var actions = dialog.FindControl<WrapPanel>("Actions")!.Children.OfType<Button>()
                 .Where(button => button.IsEffectivelyVisible).ToArray();
-            Assert.Equal(new[] { "Open report", "Dismiss" }, actions.Select(button => button.Content));
+            Assert.Equal(new[] { "Open report", "Find reports", "Dismiss" }, actions.Select(button => button.Content));
             Assert.All(actions, button => Assert.Contains("text-action", button.Classes));
-            Assert.Null(command.ExecutedWith);
-            var peer = ControlAutomationPeer.CreatePeerForElement(actions[0]);
-            Assert.IsAssignableFrom<IInvokeProvider>(peer.GetProvider<IInvokeProvider>()).Invoke();
-            Dispatcher.UIThread.RunJobs();
-            Assert.Same(dialog, command.ExecutedWith);
-            command.Disable();
-            Assert.False(actions[0].IsEffectivelyEnabled);
+            Assert.Empty(opened);
+
+            reportBody = "Reviewed report\nFollow fixes: yes";
+            Invoke(actions[0]);
+            Assert.Equal("https://github.example/org/product/issues/new?title=Error%20%26%20warning" +
+                "&body=Reviewed%20report%0AFollow%20fixes%3A%20yes", Assert.Single(opened).AbsoluteUri);
+
+            Invoke(actions[1]);
+            Assert.Equal("https://github.example/org/product/issues?q=label%3Adiagnostics%20%2342", opened[1].AbsoluteUri);
 
             dialog.ShowFeedback("Report saved.");
             var feedback = dialog.FindControl<TextBlock>("Feedback")!;
@@ -86,21 +96,10 @@ public sealed class DiagnosticDialogTests
         }
     }
 
-    private sealed class RecordingCommand : ICommand
+    private static void Invoke(Button button)
     {
-        private bool enabled = true;
-
-        public event EventHandler? CanExecuteChanged;
-        public object? ExecutedWith { get; private set; }
-
-        public bool CanExecute(object? parameter) => enabled;
-
-        public void Execute(object? parameter) => ExecutedWith = parameter;
-
-        public void Disable()
-        {
-            enabled = false;
-            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
-        }
+        var peer = ControlAutomationPeer.CreatePeerForElement(button);
+        Assert.IsAssignableFrom<IInvokeProvider>(peer.GetProvider<IInvokeProvider>()).Invoke();
+        Dispatcher.UIThread.RunJobs();
     }
 }

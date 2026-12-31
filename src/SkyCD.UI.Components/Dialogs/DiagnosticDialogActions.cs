@@ -1,8 +1,7 @@
 namespace SkyCD.UI.Dialogs;
 
-/// <summary>Configures the actions in a diagnostic dialog. Omitted actions are hidden.</summary>
+/// <summary>Supplies the optional repository and export data for the dialog's built-in actions.</summary>
 public sealed record DiagnosticDialogActions(
-    DiagnosticDialogAction? Review = null,
-    DiagnosticDialogAction? Save = null,
-    DiagnosticDialogAction? FindRelated = null,
+    DiagnosticRepositoryReport? Repository = null,
+    DiagnosticReportExport? Export = null,
     string CloseText = "Close");

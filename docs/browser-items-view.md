@@ -50,6 +50,7 @@ Namespace: `SkyCD.UI.Controls.Lists`
 | `RenameCommitted` | `EventArgs` | Raised when Enter confirms the active inline rename edit. |
 | `RenameCancelled` | `EventArgs` | Raised when Escape ends the active inline rename edit. |
 | `RenameAbandoned` | `EventArgs` | Raised when focus leaving the editor ends the active inline rename edit. |
+| `VirtualFileDragRequested` | `EventHandler<VirtualFileDragRequestedEventArgs<object>>` | Enables [virtual-file drag requests](virtual-file-drag-drop.md#item-controls) for the item under the press in any view mode. |
 
 ### Methods
 

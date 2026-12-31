@@ -16,6 +16,8 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using SkyCD.UI.Components.VirtualFileDragDrop;
+using SkyCD.UI.Components.VirtualFileDragDrop.Events;
 using SkyCD.UI.Controls.Lists;
 
 namespace SkyCD.UI.Controls.Grids;
@@ -81,8 +83,18 @@ public partial class SkyGrid : ListBox
     public static readonly StyledProperty<string?> DescriptionRowHeaderProperty =
         AvaloniaProperty.Register<SkyGrid, string?>(nameof(DescriptionRowHeader));
 
+    private readonly ItemFileDragSource<object> fileDragSource;
+
+    /// <summary>Subscribing enables virtual-file drag requests for the pressed row when row reordering is disabled.</summary>
+    public event EventHandler<VirtualFileDragRequestedEventArgs<object>> VirtualFileDragRequested
+    {
+        add => fileDragSource.Requested += value;
+        remove => fileDragSource.Requested -= value;
+    }
+
     public SkyGrid()
     {
+        fileDragSource = new(this, () => this);
         AvaloniaXamlLoader.Load(this);
         AddHandler(GotFocusEvent, OnGridGotFocus, RoutingStrategies.Bubble, handledEventsToo: true);
         AddHandler(KeyDownEvent, OnGridKeyDown, RoutingStrategies.Bubble);

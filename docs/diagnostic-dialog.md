@@ -7,22 +7,34 @@ Configure a GitHub repository URL, title, reviewed body, and search query to sho
 Configure file picker options and a report byte provider to show Save. The dialog opens the picker, writes the report, and shows success or failure feedback. It leaves feedback unchanged on cancellation. Omit the repository or export configuration to hide the corresponding buttons.
 
 ```csharp
+using System;
+using System.Text;
+using System.Threading.Tasks;
 using Avalonia.Platform.Storage;
 using SkyCD.UI.Controls.Diagnostics;
 using SkyCD.UI.Dialogs;
 
-var fields = new DiagnosticDetailsView("Error details",
-    [new("Application", "Example"), new("Operation", "Import")]);
+var fields = new DiagnosticDetailsView(
+    name: "Error details",
+    details: [
+        new(Label: "Application", Value: "Example"),
+        new(Label: "Operation", Value: "Import")
+    ]);
 var actions = new DiagnosticDialogActions(
     Repository: new DiagnosticRepositoryReport(
-        new Uri("https://github.com/example/project"),
-        "Import failed",
-        () => reviewedReport,
-        "import failure"),
+        RepositoryUrl: new Uri("https://github.com/example/project"),
+        IssueTitle: "Import failed",
+        GetIssueBody: () => reviewedReport,
+        RelatedIssuesQuery: "import failure"),
     Export: new DiagnosticReportExport(
-        new FilePickerSaveOptions { Title = "Save diagnostics", SuggestedFileName = "report.txt" },
-        () => Task.FromResult<ReadOnlyMemory<byte>>(System.Text.Encoding.UTF8.GetBytes(reviewedReport))));
-var dialog = new DiagnosticDialog("System error", "Import failed", "Review the details.", fields, actions);
+        PickerOptions: new FilePickerSaveOptions { Title = "Save diagnostics", SuggestedFileName = "report.txt" },
+        GetReportAsync: () => Task.FromResult<ReadOnlyMemory<byte>>(Encoding.UTF8.GetBytes(reviewedReport))));
+var dialog = new DiagnosticDialog(
+    title: "System error",
+    heading: "Import failed",
+    introduction: "Review the details.",
+    details: fields,
+    actions: actions);
 await dialog.ShowDialog(owner);
 ```
 

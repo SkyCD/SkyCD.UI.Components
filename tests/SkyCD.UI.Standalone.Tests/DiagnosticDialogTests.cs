@@ -22,14 +22,25 @@ public sealed class DiagnosticDialogTests
     [AvaloniaFact]
     public async Task DiagnosticDialogUsesTheConfiguredRepositoryForItsBuiltInActions()
     {
-        var details = new DiagnosticDetailsView("Report", [new("Application", "Example")]);
+        var details = new DiagnosticDetailsView(
+            name: "Report",
+            details: [new(Label: "Application", Value: "Example")]);
         var opened = new List<Uri>();
         var reportBody = "Initial report";
-        var repository = new DiagnosticRepositoryReport(new Uri("https://github.example/org/product/"),
-            "Error & warning", () => reportBody, "label:diagnostics #42", ReviewText: "Open report",
+        var repository = new DiagnosticRepositoryReport(
+            RepositoryUrl: new Uri("https://github.example/org/product/"),
+            IssueTitle: "Error & warning",
+            GetIssueBody: () => reportBody,
+            RelatedIssuesQuery: "label:diagnostics #42",
+            ReviewText: "Open report",
             FindRelatedText: "Find reports");
-        var dialog = new DiagnosticDialog("System error", "Could not continue", "Review the report.", details,
-            new DiagnosticDialogActions(Repository: repository, CloseText: "Dismiss"), uri =>
+        var dialog = new DiagnosticDialog(
+            title: "System error",
+            heading: "Could not continue",
+            introduction: "Review the report.",
+            details: details,
+            actions: new DiagnosticDialogActions(Repository: repository, CloseText: "Dismiss"),
+            launchUriAsync: uri =>
             {
                 opened.Add(uri);
                 return Task.FromResult(true);
@@ -77,7 +88,12 @@ public sealed class DiagnosticDialogTests
     [AvaloniaFact]
     public void EmbeddedDetailsCanSelectRows()
     {
-        var details = new DiagnosticDetailsView("Issues", [new("Warning", "Skipped item"), new("Error", "Read failed")],
+        var details = new DiagnosticDetailsView(
+            name: "Issues",
+            details: [
+                new(Label: "Warning", Value: "Skipped item"),
+                new(Label: "Error", Value: "Read failed")
+            ],
             selectRows: true);
         var window = new Window { Content = details };
         window.Show();

@@ -35,6 +35,7 @@ When `SelectionMode` allows more than one row, `Ctrl+A` selects everything.
 | --- | --- | --- |
 | `ValueCellEditRequested` | `PropertiesValueEditRequestedEventArgs` | Raised when a row asks to edit its value cell. The host owns the editor lifecycle. |
 | `RowSelectionChanged` | `EventArgs` | Raised after the grid selection changes, so the host can commit an editor left behind. |
+| `VirtualFileDragRequested` | `EventHandler<VirtualFileDragRequestedEventArgs<object>>` | Enables [virtual-file drag requests](virtual-file-drag-drop.md#item-controls) for the pressed row when `CanReorderRows` is disabled. |
 
 ### Methods
 

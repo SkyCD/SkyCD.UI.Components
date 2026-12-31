@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
@@ -9,6 +10,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
+using SkyCD.UI.Components.VirtualFileDragDrop;
+using SkyCD.UI.Components.VirtualFileDragDrop.Events;
 
 namespace SkyCD.UI.Controls.Tree;
 
@@ -29,8 +32,18 @@ public sealed class VirtualizingTreeView : ListBox
 
     protected override System.Type StyleKeyOverride => typeof(ListBox);
 
+    private readonly ItemFileDragSource<IVirtualizingTreeNode> fileDragSource;
+
+    /// <summary>Subscribing enables virtual-file drag requests for the pressed node.</summary>
+    public event EventHandler<VirtualFileDragRequestedEventArgs<IVirtualizingTreeNode>> VirtualFileDragRequested
+    {
+        add => fileDragSource.Requested += value;
+        remove => fileDragSource.Requested -= value;
+    }
+
     public VirtualizingTreeView()
     {
+        fileDragSource = new(this, () => this);
         ItemsSource = rows;
         AddHandler(KeyDownEvent, OnTreeKeyDown, RoutingStrategies.Tunnel);
     }

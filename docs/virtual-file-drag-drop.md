@@ -47,6 +47,16 @@ active throws `InvalidOperationException`.
 | `VirtualFileDragUnavailableException` | `SkyCD.UI.Components.VirtualFileDragDrop.Exceptions` | No drag backend applies to the current window. |
 | `VirtualFileWriteUnhandledException` | `SkyCD.UI.Components.VirtualFileDragDrop.Exceptions` | The drop target asked for content but no `WriteRequested` handler wrote it. |
 
+## Item controls
+
+Subscribe to `VirtualFileDragRequested` on `BrowserItemsView`, `VirtualizingTreeView` or `SkyGrid` to enable drag requests.
+The request supplies the item under the original press. The browser supports every view mode, the tree supplies
+an `IVirtualizingTreeNode`, and the grid gives row reordering priority when `CanReorderRows` is enabled. The last
+subscriber's removal disables tracking on the control.
+
+For a custom control that supplies its own item resolver, use `VirtualFileDragBehavior<T>` from
+`SkyCD.UI.Components.VirtualFileDragDrop.Behaviors`.
+
 ## Usage
 
 ```csharp
@@ -58,7 +68,7 @@ var drag = new VirtualFileDragDrop();
 
 drag.CanDrop += (_, e) =>
 {
-    e.TargetStatus = VirtualFileDropTargetStatus.Accepted;
+    e.Cancel = !CanDropEntry(e.Item);
 };
 
 drag.WriteRequested += async request =>
@@ -74,16 +84,31 @@ drag.Completed += (_, e) =>
         : "Drag " + e.Outcome;
 };
 
-itemCard.PointerPressed += async (_, e) =>
+browser.VirtualFileDragRequested += async (_, request) =>
 {
-    await drag.StartAsync((Window)TopLevel.GetTopLevel(itemCard)!, e,
-        new CatalogDragItem("cover", "cover.png"));
+    if (request.Item is not CatalogDragItem item || !CanExport(item))
+        return;
+
+    await request.AcceptAsync(
+        token => CheckAvailabilityAsync(item, token),
+        () => drag.StartAsync(window, request.Press, item));
 };
 ```
 
-## Drag lifecycle
+## Gesture and drag lifecycle
 
-On pointer press, call `StartAsync` with the item and the original `PointerPressedEventArgs`. The library chooses the
+Editing and button controls do not start gestures. A drag request is raised once the pointer moves six
+device-independent units along either axis. The request carries the resolved item and the original left mouse press.
+For a custom control, construct `VirtualFileDragBehavior<T>` on the UI thread and subscribe to `DragRequested`.
+Its resolver can return null to exclude a source.
+
+To accept a request, call `AcceptAsync` before the event handler yields. A handler can decline by returning without
+accepting. The preparation callback can decline by returning false. Button release, window deactivation or source
+detachment cancel pending gestures and preparation. The start callback runs only after successful preparation. Await
+the returned task to handle errors from either callback. The behavior disposes itself when the window closes and can
+also be disposed early to remove its handlers.
+
+`VirtualFileDragDrop.StartAsync` uses the original press and selects the
 Windows, macOS or X11 backend at run time. Before the drag starts, `CanDrop` asks whether a target accepts the item.
 While dragging, a write request streams the content directly to the drop location; handle `WriteRequested` and copy
 into `request.Stream`, honoring the token. `Completed` reports whether the drag finished, was cancelled or failed, with

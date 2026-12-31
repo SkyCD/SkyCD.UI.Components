@@ -15,6 +15,8 @@ using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using SkyCD.UI.Components.VirtualFileDragDrop;
+using SkyCD.UI.Components.VirtualFileDragDrop.Events;
 using SkyCD.UI.Controls.Grids;
 using SkyCD.UI.Controls.Preview;
 
@@ -169,8 +171,18 @@ public partial class BrowserItemsView : UserControl
     /// <summary>Creates an optional binding for the secondary label in tile view.</summary>
     public Func<BindingBase>? TileTypeBindingFactory { get; set; }
 
+    private readonly ItemFileDragSource<object> fileDragSource;
+
+    /// <summary>Subscribing enables virtual-file drag requests for the pressed item in any view mode.</summary>
+    public event EventHandler<VirtualFileDragRequestedEventArgs<object>> VirtualFileDragRequested
+    {
+        add => fileDragSource.Requested += value;
+        remove => fileDragSource.Requested -= value;
+    }
+
     public BrowserItemsView()
     {
+        fileDragSource = new(this, GetActiveControl);
         AvaloniaXamlLoader.Load(this);
 
         detailsGrid = this.FindControl<SkyGrid>("DetailsGrid");
@@ -385,7 +397,7 @@ public partial class BrowserItemsView : UserControl
         }
     }
 
-    private Control? GetActiveControl()
+    private ListBox? GetActiveControl()
     {
         return ViewMode switch
         {

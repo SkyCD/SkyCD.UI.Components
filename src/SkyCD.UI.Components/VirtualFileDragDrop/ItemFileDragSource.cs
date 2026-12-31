@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.VisualTree;
+using SkyCD.UI.Components.VirtualFileDragDrop.Behaviors;
 using SkyCD.UI.Components.VirtualFileDragDrop.Events;
 using SkyCD.UI.Controls.Grids;
 

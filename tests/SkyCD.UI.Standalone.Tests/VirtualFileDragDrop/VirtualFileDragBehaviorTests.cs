@@ -13,6 +13,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using SkyCD.UI.Components.VirtualFileDragDrop;
+using SkyCD.UI.Components.VirtualFileDragDrop.Behaviors;
 using Xunit;
 using DragComponent = SkyCD.UI.Components.VirtualFileDragDrop.VirtualFileDragDrop;
 

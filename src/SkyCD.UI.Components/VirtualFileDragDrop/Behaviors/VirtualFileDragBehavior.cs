@@ -9,7 +9,7 @@ using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using SkyCD.UI.Components.VirtualFileDragDrop.Events;
 
-namespace SkyCD.UI.Components.VirtualFileDragDrop;
+namespace SkyCD.UI.Components.VirtualFileDragDrop.Behaviors;
 
 /// <summary>Recognizes mouse drag gestures on an opt-in source within an Avalonia window.</summary>
 public sealed class VirtualFileDragBehavior<T> : IDisposable where T : class

@@ -54,7 +54,8 @@ The request supplies the item under the original press. The browser supports eve
 an `IVirtualizingTreeNode`, and the grid gives row reordering priority when `CanReorderRows` is enabled. The last
 subscriber's removal disables tracking on the control.
 
-Use `VirtualFileDragBehavior<T>` directly for a custom control that supplies its own item resolver.
+For a custom control that supplies its own item resolver, use `VirtualFileDragBehavior<T>` from
+`SkyCD.UI.Components.VirtualFileDragDrop.Behaviors`.
 
 ## Usage
 

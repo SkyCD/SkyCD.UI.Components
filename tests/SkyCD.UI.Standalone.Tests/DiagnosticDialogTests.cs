@@ -1,6 +1,10 @@
+using System;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using Avalonia.Automation;
+using Avalonia.Automation.Peers;
+using Avalonia.Automation.Provider;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
@@ -16,12 +20,12 @@ namespace SkyCD.UI.Standalone.Tests;
 public sealed class DiagnosticDialogTests
 {
     [AvaloniaFact]
-    public async Task DiagnosticDialogHostsCopyableFieldsAndCallerActions()
+    public async Task DiagnosticDialogProvidesButtonsForConfiguredCommandsAndClosesOnEscape()
     {
         var details = new DiagnosticDetailsView("Report", [new("Application", "Example")]);
-        var close = new Button { Content = "Close", IsCancel = true };
-        var dialog = new DiagnosticDialog("System error", "Could not continue", "Review the report.", details, close);
-        close.Click += (_, _) => dialog.Close();
+        var command = new RecordingCommand();
+        var dialog = new DiagnosticDialog("System error", "Could not continue", "Review the report.", details,
+            new DiagnosticDialogActions(Review: new("Open report", command), CloseText: "Dismiss"));
         var owner = new Window();
         owner.Show();
         try
@@ -31,7 +35,17 @@ public sealed class DiagnosticDialogTests
             var value = Assert.Single(details.GetVisualDescendants().OfType<SelectableTextBlock>());
             Assert.Equal("Example", value.Text);
             Assert.Equal("Application", Assert.IsType<TextBlock>(AutomationProperties.GetLabeledBy(value)).Text);
-            Assert.Contains("text-action", close.Classes);
+            var actions = dialog.FindControl<WrapPanel>("Actions")!.Children.OfType<Button>()
+                .Where(button => button.IsEffectivelyVisible).ToArray();
+            Assert.Equal(new[] { "Open report", "Dismiss" }, actions.Select(button => button.Content));
+            Assert.All(actions, button => Assert.Contains("text-action", button.Classes));
+            Assert.Null(command.ExecutedWith);
+            var peer = ControlAutomationPeer.CreatePeerForElement(actions[0]);
+            Assert.IsAssignableFrom<IInvokeProvider>(peer.GetProvider<IInvokeProvider>()).Invoke();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Same(dialog, command.ExecutedWith);
+            command.Disable();
+            Assert.False(actions[0].IsEffectivelyEnabled);
 
             dialog.ShowFeedback("Report saved.");
             var feedback = dialog.FindControl<TextBlock>("Feedback")!;
@@ -69,6 +83,24 @@ public sealed class DiagnosticDialogTests
         finally
         {
             window.Close();
+        }
+    }
+
+    private sealed class RecordingCommand : ICommand
+    {
+        private bool enabled = true;
+
+        public event EventHandler? CanExecuteChanged;
+        public object? ExecutedWith { get; private set; }
+
+        public bool CanExecute(object? parameter) => enabled;
+
+        public void Execute(object? parameter) => ExecutedWith = parameter;
+
+        public void Disable()
+        {
+            enabled = false;
+            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 }

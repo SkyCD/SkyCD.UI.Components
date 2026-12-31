@@ -80,6 +80,7 @@ wizard.GoToStep("scan");
 
 Dialogs are application-modal: other windows are disabled while one is open, a close attempt is canceled, and a dialog with no
 visible owner centers on the screen, which is why ContentDialog.ShowAsync skips its content factory when none is visible.
+See [Diagnostic dialog](docs/diagnostic-dialog.md) for configuring its built-in review, save, and related-issue buttons.
 GoToStep throws WizardStepNotFoundException for a step no page declares. Controls resolve the 159 distinct Sky\* keys of
 Styles/DesignTokens.axaml through dynamic lookups, so a theme must be loaded and the host is an Avalonia application.
 VirtualFileDragDrop.StartAsync needs the UI thread, allows one active drag per instance and throws

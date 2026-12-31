@@ -14,7 +14,12 @@
         <ContentControl Name="Details" Grid.Row="1"
                         HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
         <WrapPanel Name="Actions" Grid.Row="2" ItemsAlignment="End"
-                   ItemSpacing="{DynamicResource SkySpaceSm}" LineSpacing="{DynamicResource SkySpaceSm}" />
+                   ItemSpacing="{DynamicResource SkySpaceSm}" LineSpacing="{DynamicResource SkySpaceSm}">
+            <Button Name="ReviewButton" Classes="text-action" />
+            <Button Name="SaveButton" Classes="text-action" />
+            <Button Name="RelatedButton" Classes="text-action" />
+            <Button Name="CloseButton" Classes="text-action" IsCancel="True" />
+        </WrapPanel>
         <TextBlock Name="Feedback" Grid.Row="3" TextWrapping="Wrap"
                    AutomationProperties.LiveSetting="Polite" />
     </Grid>

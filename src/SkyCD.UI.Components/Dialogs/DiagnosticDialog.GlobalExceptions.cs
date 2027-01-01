@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 
 namespace SkyCD.UI.Dialogs;
@@ -10,33 +11,50 @@ public sealed partial class DiagnosticDialog
 {
     /// <summary>Shows a redacted error dialog for unhandled UI dispatcher exceptions.</summary>
     /// <returns>A registration that removes the handler when disposed.</returns>
-    public static IDisposable EnableGlobalUIExceptionsHandling() =>
-        EnableGlobalUIExceptionsHandling(createDialog: exception => new DiagnosticDialog(
-            title: "Application error",
-            heading: "An unexpected error occurred.",
-            introduction: "The application encountered an error while processing a UI action.",
-            details: [new(Label: "Error type", Value: exception.GetType().Name)]));
-
-    /// <summary>Shows diagnostics for recoverable exceptions that reach the UI dispatcher.</summary>
-    /// <param name="createDialog">
-    /// Return a fresh dialog when the application can safely continue after the exception.
-    /// Return null to leave the exception unhandled.
-    /// </param>
-    /// <returns>A registration that removes the handler when disposed.</returns>
-    public static IDisposable EnableGlobalUIExceptionsHandling(Func<Exception, DiagnosticDialog?> createDialog)
+    public static IDisposable EnableGlobalUIExceptionsHandling(
+        string title = "Application error",
+        string heading = "An unexpected error occurred.",
+        string introduction = "The application encountered an error while processing a UI action.",
+        string errorTypeLabel = "Error type",
+        string detailsName = "Diagnostic report",
+        Uri? repositoryUrl = null, string? issueTitle = null, string? relatedIssuesQuery = null,
+        FilePickerSaveOptions? pickerOptions = null, string reviewText = "Review report…",
+        string findRelatedText = "Find related issues", string saveText = "Save diagnostics…",
+        string closeText = "Close", string launchFailedText = "Could not open the browser.",
+        string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.")
     {
-        ArgumentNullException.ThrowIfNull(createDialog);
         Dispatcher.UIThread.VerifyAccess();
         ApplicationModalWindow.Initialize();
-        return new GlobalExceptionRegistration(createDialog);
+        return new GlobalExceptionRegistration(exception =>
+        {
+            var errorType = exception.GetType().Name;
+            return new DiagnosticDialog(
+                title: title,
+                heading: heading,
+                introduction: introduction,
+                details: [new(Label: errorTypeLabel, Value: errorType)],
+                repositoryUrl: repositoryUrl,
+                issueTitle: issueTitle,
+                getIssueBody: () => $"{errorTypeLabel}: {errorType}",
+                relatedIssuesQuery: relatedIssuesQuery,
+                pickerOptions: pickerOptions,
+                reviewText: reviewText,
+                findRelatedText: findRelatedText,
+                saveText: saveText,
+                closeText: closeText,
+                launchFailedText: launchFailedText,
+                savedText: savedText,
+                saveFailedText: saveFailedText,
+                detailsName: detailsName);
+        });
     }
 
     private sealed class GlobalExceptionRegistration : IDisposable
     {
-        private readonly Func<Exception, DiagnosticDialog?> createDialog;
+        private readonly Func<Exception, DiagnosticDialog> createDialog;
         private bool showing;
 
-        public GlobalExceptionRegistration(Func<Exception, DiagnosticDialog?> createDialog)
+        public GlobalExceptionRegistration(Func<Exception, DiagnosticDialog> createDialog)
         {
             this.createDialog = createDialog;
             Dispatcher.UIThread.UnhandledException += OnUnhandledException;
@@ -54,12 +72,10 @@ public sealed partial class DiagnosticDialog
             showing = true;
             try
             {
-                if (createDialog(args.Exception) is { } dialog)
-                {
-                    Dispatcher.UIThread.Post(() => _ = ShowAsync(dialog, owner));
-                    args.Handled = true;
-                    return;
-                }
+                var dialog = createDialog(args.Exception);
+                Dispatcher.UIThread.Post(() => _ = ShowAsync(dialog, owner));
+                args.Handled = true;
+                return;
             }
             catch (Exception exception)
             {

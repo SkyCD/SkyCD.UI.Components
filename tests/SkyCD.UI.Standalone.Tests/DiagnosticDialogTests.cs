@@ -171,37 +171,58 @@ public sealed class DiagnosticDialogTests
     }
 
     [AvaloniaFact]
-    public void GlobalHandlerShowsOnlyAcceptedExceptionsAndCanBeDisposed()
+    public void GlobalHandlerUsesNamedDialogSettingsAndCanBeDisposed()
     {
-        var recoverable = new InvalidOperationException("Recoverable test exception");
-        DiagnosticDialog? shown = null;
         var owner = new Window();
         owner.Show();
         using var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling(
-            createDialog: exception => ReferenceEquals(exception, recoverable)
-                ? shown = new DiagnosticDialog(
-                    title: "Test", heading: "Operation failed", introduction: "Details",
-                    details: [])
-                : null);
+            title: "Programos klaida",
+            heading: "Įvyko klaida",
+            introduction: "Peržiūrėkite ataskaitą.",
+            errorTypeLabel: "Klaidos tipas",
+            detailsName: "Ataskaita",
+            repositoryUrl: new Uri("https://github.example/org/product"),
+            issueTitle: "Programos klaida",
+            reviewText: "Atverti formą",
+            saveText: "Išsaugoti ZIP",
+            closeText: "Uždaryti");
+        var failure = new InvalidOperationException("Private detail");
         try
         {
-            Dispatcher.UIThread.Post(() => throw recoverable);
+            Dispatcher.UIThread.Post(() => throw failure);
             Dispatcher.UIThread.RunJobs();
-            Assert.True(shown?.IsVisible);
-            shown!.Close();
-            Dispatcher.UIThread.RunJobs();
+            var dialog = Assert.IsType<DiagnosticDialog>(Assert.Single(owner.OwnedWindows));
+            Assert.Equal("Programos klaida", dialog.Title);
+            var view = Assert.Single(dialog.GetVisualDescendants().OfType<DiagnosticDetailsView>());
+            var scroll = Assert.Single(view.GetVisualDescendants().OfType<ScrollViewer>());
+            Assert.Equal("Ataskaita", AutomationProperties.GetName(scroll));
+            var text = view.GetVisualDescendants().OfType<TextBlock>().Select(block => block.Text).ToArray();
+            Assert.Contains("Klaidos tipas", text);
+            var actions = dialog.FindControl<WrapPanel>("Actions")!.Children.OfType<Button>()
+                .Where(button => button.IsEffectivelyVisible).ToArray();
+            Assert.Equal(new[] { "Atverti formą", "Išsaugoti ZIP", "Uždaryti" },
+                actions.Select(button => button.Content));
 
-            var rejected = new ArgumentException("Unhandled test exception");
-            Dispatcher.UIThread.Post(() => throw rejected);
-            Assert.Same(rejected, Assert.Throws<ArgumentException>(() => Dispatcher.UIThread.RunJobs()));
+            Uri? opened = null;
+            dialog.LaunchUriAsync = uri =>
+            {
+                opened = uri;
+                return Task.FromResult(true);
+            };
+            Invoke(actions[0]);
+            Assert.Equal("https://github.example/org/product/issues/new", opened?.GetLeftPart(UriPartial.Path));
+            var query = Uri.UnescapeDataString(opened!.Query);
+            Assert.Contains("title=Programos klaida", query);
+            Assert.Contains("body=Klaidos tipas: InvalidOperationException", query);
+            Assert.DoesNotContain("Private detail", query);
+            dialog.Close();
 
             registration.Dispose();
-            Dispatcher.UIThread.Post(() => throw recoverable);
-            Assert.Same(recoverable, Assert.Throws<InvalidOperationException>(() => Dispatcher.UIThread.RunJobs()));
+            Dispatcher.UIThread.Post(() => throw failure);
+            Assert.Same(failure, Assert.Throws<InvalidOperationException>(() => Dispatcher.UIThread.RunJobs()));
         }
         finally
         {
-            shown?.Close();
             owner.Close();
         }
     }

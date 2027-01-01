@@ -32,4 +32,17 @@ var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling();
 
 The default handler shows a generic error dialog with the exception type when an unhandled exception reaches the UI dispatcher and a visible owner exists. The app can continue after dismissal. Exceptions caught by application code never reach this handler.
 
-The optional factory overload lets the app supply its own diagnostic dialog or return null to leave the exception unhandled.
+Use optional named arguments to translate dialog text, button labels and feedback. Supply `repositoryUrl` to enable the built-in GitHub issue form. Its body contains the same redacted exception type shown in the dialog.
+
+```csharp
+var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling(
+    title: "Programos klaida",
+    heading: "Įvyko netikėta klaida.",
+    introduction: "Peržiūrėkite klaidos informaciją.",
+    errorTypeLabel: "Klaidos tipas",
+    detailsName: "Diagnostikos ataskaita",
+    saveText: "Išsaugoti diagnostiką…",
+    savedText: "Diagnostika išsaugota.",
+    saveFailedText: "Nepavyko išsaugoti diagnostikos.",
+    closeText: "Uždaryti");
+```

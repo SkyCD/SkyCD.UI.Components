@@ -35,3 +35,14 @@ await dialog.ShowDialog(owner);
 ```
 
 The caller supplies the reviewed report text and export bytes. The dialog does not submit an issue.
+
+## Global UI exception handling
+
+Register on the UI thread during startup and dispose the registration when the app shuts down.
+
+```csharp
+var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling(
+    createDialog: exception => CanRecover(exception) ? CreateErrorDialog(exception) : null);
+```
+
+The factory decides whether the app can safely continue and supplies a fresh, redacted diagnostic dialog for each accepted exception. The registration handles accepted dispatcher exceptions when a visible owner exists. Exceptions already caught by the application can use the same factory and dialog directly.

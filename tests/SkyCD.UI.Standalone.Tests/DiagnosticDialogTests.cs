@@ -137,6 +137,42 @@ public sealed class DiagnosticDialogTests
         }
     }
 
+    [AvaloniaFact]
+    public void GlobalHandlerShowsOnlyAcceptedExceptionsAndCanBeDisposed()
+    {
+        var recoverable = new InvalidOperationException("Recoverable test exception");
+        DiagnosticDialog? shown = null;
+        var owner = new Window();
+        owner.Show();
+        using var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling(
+            createDialog: exception => ReferenceEquals(exception, recoverable)
+                ? shown = new DiagnosticDialog(
+                    title: "Test", heading: "Operation failed", introduction: "Details",
+                    details: new TextBlock { Text = "Redacted report" })
+                : null);
+        try
+        {
+            Dispatcher.UIThread.Post(() => throw recoverable);
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(shown?.IsVisible);
+            shown!.Close();
+            Dispatcher.UIThread.RunJobs();
+
+            var rejected = new ArgumentException("Unhandled test exception");
+            Dispatcher.UIThread.Post(() => throw rejected);
+            Assert.Same(rejected, Assert.Throws<ArgumentException>(() => Dispatcher.UIThread.RunJobs()));
+
+            registration.Dispose();
+            Dispatcher.UIThread.Post(() => throw recoverable);
+            Assert.Same(recoverable, Assert.Throws<InvalidOperationException>(() => Dispatcher.UIThread.RunJobs()));
+        }
+        finally
+        {
+            shown?.Close();
+            owner.Close();
+        }
+    }
+
     private static void Invoke(Button button)
     {
         var peer = ControlAutomationPeer.CreatePeerForElement(button);

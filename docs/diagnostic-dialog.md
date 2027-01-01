@@ -4,7 +4,7 @@
 
 Pass `repositoryUrl` with `getIssueBody` to show Review and with `relatedIssuesQuery` to show Find Related. If `issueTitle` is omitted, Review uses the dialog heading. The dialog builds both URLs. Review opens the prefilled issue form for the user to confirm on GitHub, and Find Related opens the repository's issue search. The report body is read when Review is clicked so it reflects the options the user reviewed.
 
-Pass the diagnostic rows directly to the dialog. It displays the labels and values and provides **Save diagnostics…** automatically. The ZIP contains those same rows in `report.json`.
+Pass the diagnostic rows directly to the dialog. It displays the labels and values using `OperationLogViewer` and provides **Save diagnostics…** automatically. The ZIP contains those same rows in `report.json`.
 
 ```csharp
 using SkyCD.UI.Dialogs;

@@ -48,6 +48,18 @@ public sealed partial class OperationLogViewer : UserControl
     public static readonly StyledProperty<ICommand?> ClearCommandProperty =
         AvaloniaProperty.Register<OperationLogViewer, ICommand?>(nameof(ClearCommand));
 
+    public static readonly StyledProperty<bool> AutoScrollToEndProperty =
+        AvaloniaProperty.Register<OperationLogViewer, bool>(nameof(AutoScrollToEnd), true);
+
+    /// <summary>Scrolls to the latest entry when the log changes.</summary>
+    public bool AutoScrollToEnd
+    {
+        get => GetValue(AutoScrollToEndProperty);
+        set => SetValue(AutoScrollToEndProperty, value);
+    }
+
+    internal ScrollViewer ScrollHost => LogScrollViewer;
+
     private INotifyCollectionChanged? observedEntries;
     private bool scrollPending;
 
@@ -127,7 +139,7 @@ public sealed partial class OperationLogViewer : UserControl
 
     private void RequestScrollToEnd()
     {
-        if (scrollPending)
+        if (!AutoScrollToEnd || scrollPending)
         {
             return;
         }
@@ -137,7 +149,7 @@ public sealed partial class OperationLogViewer : UserControl
         Dispatcher.UIThread.Post(() =>
         {
             scrollPending = false;
-            if (this.IsAttachedToVisualTree())
+            if (AutoScrollToEnd && this.IsAttachedToVisualTree())
             {
                 LogScrollViewer.ScrollToEnd();
             }

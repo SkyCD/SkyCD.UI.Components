@@ -12,6 +12,7 @@ using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SkyCD.UI.Controls.Diagnostics;
+using SkyCD.UI.Controls.Progress;
 using SkyCD.UI.Dialogs;
 using Xunit;
 
@@ -108,29 +109,24 @@ public sealed class DiagnosticDialogTests
     }
 
     [AvaloniaFact]
-    public void EmbeddedDetailsCanSelectRows()
+    public void DialogShowsTheFirstReportFieldWhenTheReportOverflows()
     {
-        var details = new DiagnosticDetailsView(
-            name: "Issues",
-            details: [
-                new(Label: "Warning", Value: "Skipped item"),
-                new(Label: "Error", Value: "Read failed")
-            ],
-            selectRows: true);
-        var window = new Window { Content = details };
-        window.Show();
+        var dialog = new DiagnosticDialog(
+            title: "Test", heading: "Operation failed", introduction: "Details",
+            details: Enumerable.Range(1, 100).Select(index =>
+                new DiagnosticDetail(Label: $"Field {index}", Value: "Value")));
+        dialog.Show();
         try
         {
             Dispatcher.UIThread.RunJobs();
-            var list = Assert.Single(details.GetVisualDescendants().OfType<ListBox>());
-            Assert.Equal("Issues", AutomationProperties.GetName(list));
-            list.SelectedItems!.Add(list.Items[0]);
-            list.SelectedItems.Add(list.Items[1]);
-            Assert.Equal(2, list.SelectedItems.Count);
+            var viewer = Assert.Single(dialog.GetVisualDescendants().OfType<OperationLogViewer>());
+            Assert.False(viewer.AutoScrollToEnd);
+            Assert.True(viewer.ScrollHost.Extent.Height > viewer.ScrollHost.Viewport.Height);
+            Assert.Equal(0, viewer.ScrollHost.Offset.Y);
         }
         finally
         {
-            window.Close();
+            dialog.Close();
         }
     }
 
@@ -193,7 +189,7 @@ public sealed class DiagnosticDialogTests
             Dispatcher.UIThread.RunJobs();
             var dialog = Assert.IsType<DiagnosticDialog>(Assert.Single(owner.OwnedWindows));
             Assert.Equal("Programos klaida", dialog.Title);
-            var view = Assert.Single(dialog.GetVisualDescendants().OfType<DiagnosticDetailsView>());
+            var view = Assert.Single(dialog.GetVisualDescendants().OfType<OperationLogViewer>());
             var scroll = Assert.Single(view.GetVisualDescendants().OfType<ScrollViewer>());
             Assert.Equal("Ataskaita", AutomationProperties.GetName(scroll));
             var text = view.GetVisualDescendants().OfType<TextBlock>().Select(block => block.Text).ToArray();

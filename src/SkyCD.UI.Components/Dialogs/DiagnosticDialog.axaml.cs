@@ -5,9 +5,15 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Markup.Xaml.MarkupExtensions;
+using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using SkyCD.UI.Controls.Diagnostics;
+using SkyCD.UI.Controls.Progress;
 
 namespace SkyCD.UI.Dialogs;
 
@@ -31,7 +37,15 @@ public sealed partial class DiagnosticDialog : Window
         Heading.Text = heading;
         Introduction.Text = introduction;
         var reportFields = details.ToArray();
-        Details.Content = new DiagnosticDetailsView(name: detailsName, details: reportFields);
+        var viewer = new OperationLogViewer
+        {
+            AutoScrollToEnd = false,
+            ItemsSource = reportFields,
+            ItemTemplate = new FuncDataTemplate<DiagnosticDetail>((field, _) => CreateReportRow(field))
+        };
+        viewer.ScrollHost.Focusable = true;
+        AutomationProperties.SetName(viewer.ScrollHost, detailsName);
+        Details.Content = viewer;
 
         ConfigureLink(ReviewButton, reviewText, repositoryUrl is null || getIssueBody is null
             ? null
@@ -59,6 +73,28 @@ public sealed partial class DiagnosticDialog : Window
 
         CloseButton.Content = closeText;
         CloseButton.Click += (_, _) => Close();
+    }
+
+    private static Grid CreateReportRow(DiagnosticDetail field)
+    {
+        var label = new TextBlock
+        {
+            Text = field.Label,
+            FontWeight = FontWeight.SemiBold,
+            TextWrapping = TextWrapping.Wrap
+        };
+        var value = new SelectableTextBlock { Text = field.Value, TextWrapping = TextWrapping.Wrap };
+        AutomationProperties.SetLabeledBy(value, label);
+        Grid.SetColumn(value, 1);
+
+        var row = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("*,2*"),
+            Children = { label, value }
+        };
+        row[!Grid.ColumnSpacingProperty] = new DynamicResourceExtension("SkySpaceMd");
+        row[!MarginProperty] = new DynamicResourceExtension("SkyInsetXs");
+        return row;
     }
 
     private void ConfigureLink(Button button, string text, Func<Uri>? createUri, string failedText)

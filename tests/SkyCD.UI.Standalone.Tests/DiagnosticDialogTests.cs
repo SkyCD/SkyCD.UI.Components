@@ -138,6 +138,41 @@ public sealed class DiagnosticDialogTests
     }
 
     [AvaloniaFact]
+    public void ParameterlessGlobalHandlerShowsOnlyRedactedDetailsForUnhandledExceptions()
+    {
+        var owner = new Window();
+        owner.Show();
+        using var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling();
+        try
+        {
+            Dispatcher.UIThread.Post(() =>
+            {
+                try
+                {
+                    throw new InvalidOperationException("Caught by the app");
+                }
+                catch (InvalidOperationException)
+                {
+                }
+            });
+            Dispatcher.UIThread.RunJobs();
+            Assert.Empty(owner.OwnedWindows);
+
+            Dispatcher.UIThread.Post(() => throw new InvalidOperationException("Private detail"));
+            Dispatcher.UIThread.RunJobs();
+            var dialog = Assert.IsType<DiagnosticDialog>(Assert.Single(owner.OwnedWindows));
+            var text = dialog.GetVisualDescendants().OfType<TextBlock>().Select(block => block.Text).ToArray();
+            Assert.Contains("Error type: InvalidOperationException", text);
+            Assert.DoesNotContain(text, value => value?.Contains("Private detail", StringComparison.Ordinal) == true);
+            dialog.Close();
+        }
+        finally
+        {
+            owner.Close();
+        }
+    }
+
+    [AvaloniaFact]
     public void GlobalHandlerShowsOnlyAcceptedExceptionsAndCanBeDisposed()
     {
         var recoverable = new InvalidOperationException("Recoverable test exception");

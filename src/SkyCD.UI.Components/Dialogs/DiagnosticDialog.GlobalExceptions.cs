@@ -8,6 +8,15 @@ namespace SkyCD.UI.Dialogs;
 
 public sealed partial class DiagnosticDialog
 {
+    /// <summary>Shows a redacted error dialog for unhandled UI dispatcher exceptions.</summary>
+    /// <returns>A registration that removes the handler when disposed.</returns>
+    public static IDisposable EnableGlobalUIExceptionsHandling() =>
+        EnableGlobalUIExceptionsHandling(createDialog: exception => new DiagnosticDialog(
+            title: "Application error",
+            heading: "An unexpected error occurred.",
+            introduction: "The application encountered an error while processing a UI action.",
+            details: new TextBlock { Text = $"Error type: {exception.GetType().Name}" }));
+
     /// <summary>Shows diagnostics for recoverable exceptions that reach the UI dispatcher.</summary>
     /// <param name="createDialog">
     /// Return a fresh dialog when the application can safely continue after the exception.

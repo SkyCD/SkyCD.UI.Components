@@ -41,8 +41,9 @@ The caller supplies the reviewed report text and export bytes. The dialog does n
 Register on the UI thread during startup and dispose the registration when the app shuts down.
 
 ```csharp
-var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling(
-    createDialog: exception => CanRecover(exception) ? CreateErrorDialog(exception) : null);
+var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling();
 ```
 
-The factory decides whether the app can safely continue and supplies a fresh, redacted diagnostic dialog for each accepted exception. The registration handles accepted dispatcher exceptions when a visible owner exists. Exceptions already caught by the application can use the same factory and dialog directly.
+The default handler shows a generic error dialog with the exception type when an unhandled exception reaches the UI dispatcher and a visible owner exists. The app can continue after dismissal. Exceptions caught by application code never reach this handler.
+
+The optional factory overload lets the app supply its own diagnostic dialog or return null to leave the exception unhandled.

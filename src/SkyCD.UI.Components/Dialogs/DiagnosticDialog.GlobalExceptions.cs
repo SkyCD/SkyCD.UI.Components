@@ -21,13 +21,14 @@ public sealed partial class DiagnosticDialog
         string saveText = "Save diagnostics…",
         string closeText = "Close",
         string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.",
-        string zipFileTypeText = "ZIP archive")
+        string zipFileTypeText = "ZIP archive", string rootCauseTypeLabel = "Root cause type",
+        string errorCodeLabel = "HRESULT", string stackFramesLabel = "Stack frames",
+        string rootCauseCodeLabel = "Root cause HRESULT", string rootCauseStackFramesLabel = "Root cause stack frames")
     {
         Dispatcher.UIThread.VerifyAccess();
         ApplicationModalWindow.Initialize();
         return new GlobalExceptionRegistration(exception =>
         {
-            var errorType = exception.GetType().Name;
             var dialog = new DiagnosticDialog(
                 title: title,
                 heading: heading,
@@ -40,8 +41,14 @@ public sealed partial class DiagnosticDialog
                 savedText: savedText,
                 saveFailedText: saveFailedText,
                 detailsName: detailsName,
-                zipFileTypeText: zipFileTypeText);
-            dialog.AddReportData(label: errorTypeLabel, value: errorType);
+                errorTypeLabel: errorTypeLabel,
+                rootCauseTypeLabel: rootCauseTypeLabel,
+                zipFileTypeText: zipFileTypeText,
+                errorCodeLabel: errorCodeLabel,
+                stackFramesLabel: stackFramesLabel,
+                rootCauseCodeLabel: rootCauseCodeLabel,
+                rootCauseStackFramesLabel: rootCauseStackFramesLabel);
+            dialog.AddReportData(exception);
             return dialog;
         });
     }

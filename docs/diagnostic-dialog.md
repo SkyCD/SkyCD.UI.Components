@@ -14,11 +14,11 @@ dialog.AddReportData(label: "Operation", value: "Import");
 await dialog.ShowDialog(owner);
 ```
 
-`AddReportData` also accepts a list or enumerable of label/value pairs. The exception overload adds the exception type and root cause type, excluding messages and stack traces.
+`AddReportData` also accepts a list or enumerable of label/value pairs. The exception overload includes the type, HRESULT, and up to 12 managed method names for the exception and its root cause. It excludes exception messages, source file paths, and line numbers.
 
 Pass `repositoryUrl` to enable Review. The default issue body contains the displayed report rows and the title defaults to the dialog heading. Subscribe to `ConfigureIssue` to change the title or body before the issue form opens. Subscribe to `LaunchUriRequested` and set `Handled` to take over opening the URL and reporting launch failures.
 
-The dialog chooses the ZIP picker settings. Use `errorTypeLabel` and `rootCauseTypeLabel` to translate the labels added by `AddReportData(Exception)`.
+The dialog chooses the ZIP picker settings. Optional label arguments such as `errorTypeLabel`, `errorCodeLabel`, and `stackFramesLabel` translate the exception rows.
 
 ## Global UI exception handling
 
@@ -28,9 +28,9 @@ Register on the UI thread during startup and dispose the registration when the a
 var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling();
 ```
 
-The default handler shows a generic error dialog with the exception type when an unhandled exception reaches the UI dispatcher and a visible owner exists. The app can continue after dismissal. Exceptions caught by application code never reach this handler.
+The default handler shows a generic error dialog with redacted exception details when an unhandled exception reaches the UI dispatcher and a visible owner exists. The app can continue after dismissal. Exceptions caught by application code never reach this handler.
 
-Use optional named arguments to translate dialog text, button labels and feedback. Supply `repositoryUrl` to enable the built-in GitHub issue form. Its body contains the same redacted exception type shown in the dialog.
+Use optional named arguments to translate dialog text, button labels and feedback. Supply `repositoryUrl` to enable the built-in GitHub issue form. Its body contains the same redacted exception details shown in the dialog.
 
 ```csharp
 var registration = DiagnosticDialog.EnableGlobalUIExceptionsHandling(

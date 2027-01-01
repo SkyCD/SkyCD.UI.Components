@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Reflection;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Automation;
@@ -20,6 +21,10 @@ public sealed partial class DiagnosticDialog : Window
 
     private readonly string errorTypeLabel;
     private readonly string rootCauseTypeLabel;
+    private readonly string errorCodeLabel;
+    private readonly string stackFramesLabel;
+    private readonly string rootCauseCodeLabel;
+    private readonly string rootCauseStackFramesLabel;
 
     /// <summary>Raised after building the default issue title and body, before opening the form.</summary>
     public event EventHandler<ConfigureIssueEventArgs>? ConfigureIssue;
@@ -32,10 +37,16 @@ public sealed partial class DiagnosticDialog : Window
         string saveText = "Save diagnostics…", string closeText = "Close",
         string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.",
         string detailsName = "Diagnostic report", string errorTypeLabel = "Error type",
-        string rootCauseTypeLabel = "Root cause type", string zipFileTypeText = "ZIP archive")
+        string rootCauseTypeLabel = "Root cause type", string zipFileTypeText = "ZIP archive",
+        string errorCodeLabel = "HRESULT", string stackFramesLabel = "Stack frames",
+        string rootCauseCodeLabel = "Root cause HRESULT", string rootCauseStackFramesLabel = "Root cause stack frames")
     {
         this.errorTypeLabel = errorTypeLabel;
         this.rootCauseTypeLabel = rootCauseTypeLabel;
+        this.errorCodeLabel = errorCodeLabel;
+        this.stackFramesLabel = stackFramesLabel;
+        this.rootCauseCodeLabel = rootCauseCodeLabel;
+        this.rootCauseStackFramesLabel = rootCauseStackFramesLabel;
         InitializeComponent();
         Title = title;
         Heading.Text = heading;
@@ -73,15 +84,32 @@ public sealed partial class DiagnosticDialog : Window
         SaveButton.IsVisible = true;
     }
 
-    /// <summary>Adds the exception type and, when present, the root cause type.</summary>
+    /// <summary>Adds the type, HRESULT, and managed stack frame names for the exception and its root cause.</summary>
     public void AddReportData(Exception exception)
     {
         ArgumentNullException.ThrowIfNull(exception);
-        AddReportData(label: errorTypeLabel, value: exception.GetType().Name);
+        AddExceptionFields(exception, errorTypeLabel, errorCodeLabel, stackFramesLabel);
         var cause = exception.GetBaseException();
         if (!ReferenceEquals(cause, exception))
         {
-            AddReportData(label: rootCauseTypeLabel, value: cause.GetType().Name);
+            AddExceptionFields(cause, rootCauseTypeLabel, rootCauseCodeLabel, rootCauseStackFramesLabel);
+        }
+    }
+
+    private void AddExceptionFields(Exception exception, string typeLabel, string codeLabel, string framesLabel)
+    {
+        AddReportData(label: typeLabel, value: exception.GetType().Name);
+        AddReportData(label: codeLabel, value: $"0x{exception.HResult:X8}");
+
+        var frames = new StackTrace(exception, fNeedFileInfo: false).GetFrames()
+            .Select(frame => frame.GetMethod())
+            .OfType<MethodBase>()
+            .Take(12)
+            .Select(method => method.DeclaringType is { } type ? $"{type.FullName}.{method.Name}" : method.Name);
+        var stack = string.Join(Environment.NewLine, frames);
+        if (stack.Length > 0)
+        {
+            AddReportData(label: framesLabel, value: stack);
         }
     }
 

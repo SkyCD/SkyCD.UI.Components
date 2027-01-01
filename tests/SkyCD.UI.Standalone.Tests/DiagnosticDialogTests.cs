@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
@@ -80,7 +81,8 @@ public sealed class DiagnosticDialogTests
     public void ReportDataOverloadsAppendRowsToAnOpenDialog()
     {
         var dialog = new DiagnosticDialog(title: "Test", heading: "Operation failed", introduction: "Details",
-            errorTypeLabel: "Klaidos tipas", rootCauseTypeLabel: "Pirminės klaidos tipas");
+            errorTypeLabel: "Klaidos tipas", rootCauseTypeLabel: "Pirminės klaidos tipas",
+            errorCodeLabel: "Klaidos kodas", stackFramesLabel: "Rietuvės kadrai");
         dialog.Show();
         try
         {
@@ -89,7 +91,7 @@ public sealed class DiagnosticDialogTests
             Assert.False(save.IsEffectivelyVisible);
 
             dialog.AddReportData(label: "Application", value: "Example");
-            dialog.AddReportData(new InvalidOperationException("Private detail", new ArgumentException("Private cause")));
+            dialog.AddReportData(Record.Exception(ThrowReportException)!);
             dialog.AddReportData(new List<KeyValuePair<string, string>> { new("Operation", "Import") });
             dialog.AddReportData(Enumerable.Repeat(new KeyValuePair<string, string>("Version", "1.0"), 1));
             Dispatcher.UIThread.RunJobs();
@@ -99,8 +101,13 @@ public sealed class DiagnosticDialogTests
                 .Select(block => Assert.IsType<TextBlock>(AutomationProperties.GetLabeledBy(block)).Text);
             Assert.Contains("Klaidos tipas", labels);
             Assert.Contains("Pirminės klaidos tipas", labels);
-            Assert.Equal(new[] { "Example", "InvalidOperationException", "ArgumentException", "Import", "1.0" },
-                dialog.GetVisualDescendants().OfType<SelectableTextBlock>().Select(block => block.Text));
+            Assert.Contains("Klaidos kodas", labels);
+            Assert.Contains("Rietuvės kadrai", labels);
+            var values = dialog.GetVisualDescendants().OfType<SelectableTextBlock>().Select(block => block.Text).ToArray();
+            Assert.Equal(new[] { "Example", "InvalidOperationException", "0x80131509" }, values.Take(3));
+            Assert.Contains(nameof(ThrowReportException), values[3]);
+            Assert.Equal(new[] { "ArgumentException", "0x80070057", "Import", "1.0" }, values.Skip(4));
+            Assert.DoesNotContain(values, value => value?.Contains("Private", StringComparison.Ordinal) == true);
         }
         finally
         {
@@ -210,6 +217,8 @@ public sealed class DiagnosticDialogTests
             var query = Uri.UnescapeDataString(opened!.Query);
             Assert.Contains("title=Programos klaida", query);
             Assert.Contains("body=Klaidos tipas: InvalidOperationException", query);
+            Assert.Contains("HRESULT: 0x80131509", query);
+            Assert.Contains("Stack frames:", query);
             Assert.DoesNotContain("Private detail", query);
             dialog.Close();
 
@@ -222,6 +231,10 @@ public sealed class DiagnosticDialogTests
             owner.Close();
         }
     }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void ThrowReportException() =>
+        throw new InvalidOperationException("Private detail", new ArgumentException("Private cause"));
 
     private static void Invoke(Button button)
     {

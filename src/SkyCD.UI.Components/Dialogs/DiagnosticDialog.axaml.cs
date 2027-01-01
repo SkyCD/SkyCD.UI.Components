@@ -1,59 +1,76 @@
 using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Platform.Storage;
 
 namespace SkyCD.UI.Dialogs;
 
 /// <summary>Displays host-provided diagnostic content with built-in review, export and dismissal actions.</summary>
 public sealed partial class DiagnosticDialog : Window
 {
-    private Func<Uri, Task<bool>> launchUriAsync;
+    internal Func<Uri, Task<bool>> LaunchUriAsync { get; set; }
 
     public DiagnosticDialog(string title, string heading, string introduction, Control details,
-        DiagnosticDialogActions? actions = null)
-        : this(title, heading, introduction, details, actions, null)
+        Uri? repositoryUrl = null, string? issueTitle = null, Func<string>? getIssueBody = null,
+        string? relatedIssuesQuery = null, FilePickerSaveOptions? pickerOptions = null,
+        Func<Task<ReadOnlyMemory<byte>>>? getReportAsync = null, string reviewText = "Review report…",
+        string findRelatedText = "Find related issues", string saveText = "Save diagnostics…",
+        string closeText = "Close", string launchFailedText = "Could not open the browser.",
+        string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.")
     {
-    }
-
-    internal DiagnosticDialog(string title, string heading, string introduction, Control details,
-        DiagnosticDialogActions? actions, Func<Uri, Task<bool>>? launchUriAsync)
-    {
-        this.launchUriAsync = launchUriAsync ?? (uri => Launcher.LaunchUriAsync(uri));
+        LaunchUriAsync = uri => Launcher.LaunchUriAsync(uri);
         InitializeComponent();
         Title = title;
         Heading.Text = heading;
         Introduction.Text = introduction;
         Details.Content = details;
 
-        var repository = actions?.Repository;
-        ReviewButton.IsVisible = RelatedButton.IsVisible = repository is not null;
-        if (repository is not null)
+        ConfigureLink(ReviewButton, reviewText, repositoryUrl is null || getIssueBody is null
+            ? null
+            : () => BuildIssueUri(repositoryUrl, "/issues/new",
+                $"title={Uri.EscapeDataString(issueTitle ?? heading)}&body={Uri.EscapeDataString(getIssueBody())}"),
+            launchFailedText);
+        ConfigureLink(RelatedButton, findRelatedText, repositoryUrl is null || relatedIssuesQuery is null
+            ? null
+            : () => BuildIssueUri(repositoryUrl, "/issues", $"q={Uri.EscapeDataString(relatedIssuesQuery)}"),
+            launchFailedText);
+
+        SaveButton.IsVisible = pickerOptions is not null && getReportAsync is not null;
+        if (pickerOptions is not null && getReportAsync is not null)
         {
-            ReviewButton.Content = repository.ReviewText;
-            ReviewButton.Click += async (_, _) => await OpenRepositoryPageAsync(repository.CreateReviewUri,
-                repository.LaunchFailedText);
-            RelatedButton.Content = repository.FindRelatedText;
-            RelatedButton.Click += async (_, _) => await OpenRepositoryPageAsync(repository.CreateRelatedIssuesUri,
-                repository.LaunchFailedText);
+            SaveButton.Content = saveText;
+            SaveButton.Click += async (_, _) => await SaveReportAsync(pickerOptions, getReportAsync, savedText, saveFailedText);
         }
 
-        var export = actions?.Export;
-        SaveButton.IsVisible = export is not null;
-        if (export is not null)
-        {
-            SaveButton.Content = export.Text;
-            SaveButton.Click += async (_, _) => await SaveReportAsync(export);
-        }
-
-        CloseButton.Content = actions?.CloseText ?? "Close";
+        CloseButton.Content = closeText;
         CloseButton.Click += (_, _) => Close();
+    }
+
+    private void ConfigureLink(Button button, string text, Func<Uri>? createUri, string failedText)
+    {
+        button.IsVisible = createUri is not null;
+        if (createUri is not null)
+        {
+            button.Content = text;
+            button.Click += async (_, _) => await OpenRepositoryPageAsync(createUri, failedText);
+        }
+    }
+
+    private static Uri BuildIssueUri(Uri repositoryUrl, string path, string query)
+    {
+        if (!repositoryUrl.IsAbsoluteUri || repositoryUrl.Scheme is not ("http" or "https"))
+        {
+            throw new ArgumentException("The repository URL must be an absolute HTTP or HTTPS address.", nameof(repositoryUrl));
+        }
+
+        return new Uri(repositoryUrl.GetLeftPart(UriPartial.Path).TrimEnd('/') + path + "?" + query);
     }
 
     private async Task OpenRepositoryPageAsync(Func<Uri> createUri, string failedText)
     {
         try
         {
-            if (await launchUriAsync(createUri()))
+            if (await LaunchUriAsync(createUri()))
             {
                 return;
             }
@@ -66,29 +83,30 @@ public sealed partial class DiagnosticDialog : Window
         ShowFeedback(failedText);
     }
 
-    private async Task SaveReportAsync(DiagnosticReportExport export)
+    private async Task SaveReportAsync(FilePickerSaveOptions pickerOptions, Func<Task<ReadOnlyMemory<byte>>> getReportAsync,
+        string savedText, string failedText)
     {
         SaveButton.IsEnabled = false;
         try
         {
-            using (var file = await ModalStoragePicker.SaveFileAsync(this, export.PickerOptions))
+            using (var file = await ModalStoragePicker.SaveFileAsync(this, pickerOptions))
             {
                 if (file is null)
                 {
                     return;
                 }
 
-                var report = await export.GetReportAsync();
+                var report = await getReportAsync();
                 await using var stream = await file.OpenWriteAsync();
                 stream.SetLength(0);
                 await stream.WriteAsync(report);
             }
 
-            ShowFeedback(export.SavedText);
+            ShowFeedback(savedText);
         }
         catch (Exception)
         {
-            ShowFeedback(export.FailedText);
+            ShowFeedback(failedText);
         }
         finally
         {

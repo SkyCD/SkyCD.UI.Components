@@ -27,24 +27,25 @@ public sealed class DiagnosticDialogTests
             details: [new(Label: "Application", Value: "Example")]);
         var opened = new List<Uri>();
         var reportBody = "Initial report";
-        var repository = new DiagnosticRepositoryReport(
-            RepositoryUrl: new Uri("https://github.example/org/product/"),
-            IssueTitle: "Error & warning",
-            GetIssueBody: () => reportBody,
-            RelatedIssuesQuery: "label:diagnostics #42",
-            ReviewText: "Open report",
-            FindRelatedText: "Find reports");
         var dialog = new DiagnosticDialog(
             title: "System error",
             heading: "Could not continue",
             introduction: "Review the report.",
             details: details,
-            actions: new DiagnosticDialogActions(Repository: repository, CloseText: "Dismiss"),
-            launchUriAsync: uri =>
+            repositoryUrl: new Uri("https://github.example/org/product/"),
+            issueTitle: "Error & warning",
+            getIssueBody: () => reportBody,
+            relatedIssuesQuery: "label:diagnostics #42",
+            reviewText: "Open report",
+            findRelatedText: "Find reports",
+            closeText: "Dismiss")
+        {
+            LaunchUriAsync = uri =>
             {
                 opened.Add(uri);
                 return Task.FromResult(true);
-            });
+            }
+        };
         var owner = new Window();
         owner.Show();
         try
@@ -82,6 +83,30 @@ public sealed class DiagnosticDialogTests
         {
             dialog.Close();
             owner.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void RepositoryActionsCanBeConfiguredIndependently()
+    {
+        var dialog = new DiagnosticDialog(
+            title: "System error",
+            heading: "Could not continue",
+            introduction: "Search for a related issue.",
+            details: new TextBlock { Text = "Error details" },
+            repositoryUrl: new Uri("https://github.example/org/product/"),
+            relatedIssuesQuery: "diagnostics");
+        dialog.Show();
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            var actions = dialog.FindControl<WrapPanel>("Actions")!.Children.OfType<Button>()
+                .Where(button => button.IsEffectivelyVisible);
+            Assert.Equal(new[] { "Find related issues", "Close" }, actions.Select(button => button.Content));
+        }
+        finally
+        {
+            dialog.Close();
         }
     }
 

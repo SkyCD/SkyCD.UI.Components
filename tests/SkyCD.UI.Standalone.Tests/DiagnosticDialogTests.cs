@@ -22,16 +22,13 @@ public sealed class DiagnosticDialogTests
     [AvaloniaFact]
     public async Task DiagnosticDialogUsesTheConfiguredRepositoryForItsBuiltInActions()
     {
-        var details = new DiagnosticDetailsView(
-            name: "Report",
-            details: [new(Label: "Application", Value: "Example")]);
         var opened = new List<Uri>();
         var reportBody = "Initial report";
         var dialog = new DiagnosticDialog(
             title: "System error",
             heading: "Could not continue",
             introduction: "Review the report.",
-            details: details,
+            details: [new(Label: "Application", Value: "Example")],
             repositoryUrl: new Uri("https://github.example/org/product/"),
             issueTitle: "Error & warning",
             getIssueBody: () => reportBody,
@@ -52,12 +49,12 @@ public sealed class DiagnosticDialogTests
         {
             var result = dialog.ShowDialog(owner);
             Dispatcher.UIThread.RunJobs();
-            var value = Assert.Single(details.GetVisualDescendants().OfType<SelectableTextBlock>());
+            var value = Assert.Single(dialog.GetVisualDescendants().OfType<SelectableTextBlock>());
             Assert.Equal("Example", value.Text);
             Assert.Equal("Application", Assert.IsType<TextBlock>(AutomationProperties.GetLabeledBy(value)).Text);
             var actions = dialog.FindControl<WrapPanel>("Actions")!.Children.OfType<Button>()
                 .Where(button => button.IsEffectivelyVisible).ToArray();
-            Assert.Equal(new[] { "Open report", "Find reports", "Dismiss" }, actions.Select(button => button.Content));
+            Assert.Equal(new[] { "Open report", "Save diagnostics…", "Find reports", "Dismiss" }, actions.Select(button => button.Content));
             Assert.All(actions, button => Assert.Contains("text-action", button.Classes));
             Assert.Empty(opened);
 
@@ -66,7 +63,7 @@ public sealed class DiagnosticDialogTests
             Assert.Equal("https://github.example/org/product/issues/new?title=Error%20%26%20warning" +
                 "&body=Reviewed%20report%0AFollow%20fixes%3A%20yes", Assert.Single(opened).AbsoluteUri);
 
-            Invoke(actions[1]);
+            Invoke(actions[2]);
             Assert.Equal("https://github.example/org/product/issues?q=label%3Adiagnostics%20%2342", opened[1].AbsoluteUri);
 
             dialog.ShowFeedback("Report saved.");
@@ -93,7 +90,7 @@ public sealed class DiagnosticDialogTests
             title: "System error",
             heading: "Could not continue",
             introduction: "Search for a related issue.",
-            details: new TextBlock { Text = "Error details" },
+            details: [],
             repositoryUrl: new Uri("https://github.example/org/product/"),
             relatedIssuesQuery: "diagnostics");
         dialog.Show();
@@ -162,7 +159,8 @@ public sealed class DiagnosticDialogTests
             Dispatcher.UIThread.RunJobs();
             var dialog = Assert.IsType<DiagnosticDialog>(Assert.Single(owner.OwnedWindows));
             var text = dialog.GetVisualDescendants().OfType<TextBlock>().Select(block => block.Text).ToArray();
-            Assert.Contains("Error type: InvalidOperationException", text);
+            Assert.Contains("Error type", text);
+            Assert.Contains("InvalidOperationException", text);
             Assert.DoesNotContain(text, value => value?.Contains("Private detail", StringComparison.Ordinal) == true);
             dialog.Close();
         }
@@ -183,7 +181,7 @@ public sealed class DiagnosticDialogTests
             createDialog: exception => ReferenceEquals(exception, recoverable)
                 ? shown = new DiagnosticDialog(
                     title: "Test", heading: "Operation failed", introduction: "Details",
-                    details: new TextBlock { Text = "Redacted report" })
+                    details: [])
                 : null);
         try
         {

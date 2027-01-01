@@ -4,37 +4,23 @@
 
 Pass `repositoryUrl` with `getIssueBody` to show Review and with `relatedIssuesQuery` to show Find Related. If `issueTitle` is omitted, Review uses the dialog heading. The dialog builds both URLs. Review opens the prefilled issue form for the user to confirm on GitHub, and Find Related opens the repository's issue search. The report body is read when Review is clicked so it reflects the options the user reviewed.
 
-Pass `pickerOptions` and `getReportAsync` to show Save. The dialog opens the picker, writes the report, and shows success or failure feedback. It leaves feedback unchanged on cancellation. Omit the repository or export configuration to hide the corresponding buttons.
+Pass the diagnostic rows directly to the dialog. It displays the labels and values and provides **Save diagnostics…** automatically. The ZIP contains those same rows in `report.json`.
 
 ```csharp
-using System;
-using System.Text;
-using System.Threading.Tasks;
-using Avalonia.Platform.Storage;
-using SkyCD.UI.Controls.Diagnostics;
 using SkyCD.UI.Dialogs;
 
-var fields = new DiagnosticDetailsView(
-    name: "Error details",
-    details: [
-        new(Label: "Application", Value: "Example"),
-        new(Label: "Operation", Value: "Import")
-    ]);
 var dialog = new DiagnosticDialog(
     title: "System error",
     heading: "Import failed",
     introduction: "Review the details.",
-    details: fields,
-    repositoryUrl: new Uri("https://github.com/example/project"),
-    issueTitle: "Import failed",
-    getIssueBody: () => reviewedReport,
-    relatedIssuesQuery: "import failure",
-    pickerOptions: new FilePickerSaveOptions { Title = "Save diagnostics", SuggestedFileName = "report.txt" },
-    getReportAsync: () => Task.FromResult<ReadOnlyMemory<byte>>(Encoding.UTF8.GetBytes(reviewedReport)));
+    details: [
+        new(Label: "Application", Value: "Example"),
+        new(Label: "Operation", Value: "Import")
+    ]);
 await dialog.ShowDialog(owner);
 ```
 
-The caller supplies the reviewed report text and export bytes. The dialog does not submit an issue.
+The optional `pickerOptions` parameter customizes where the ZIP is saved.
 
 ## Global UI exception handling
 

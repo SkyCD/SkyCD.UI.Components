@@ -15,7 +15,7 @@ public sealed partial class DiagnosticDialog
             title: "Application error",
             heading: "An unexpected error occurred.",
             introduction: "The application encountered an error while processing a UI action.",
-            details: new TextBlock { Text = $"Error type: {exception.GetType().Name}" }));
+            details: [new(Label: "Error type", Value: exception.GetType().Name)]));
 
     /// <summary>Shows diagnostics for recoverable exceptions that reach the UI dispatcher.</summary>
     /// <param name="createDialog">

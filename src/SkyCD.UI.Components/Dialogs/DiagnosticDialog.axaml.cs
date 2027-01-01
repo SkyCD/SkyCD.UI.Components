@@ -1,7 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
+using SkyCD.UI.Controls.Diagnostics;
 
 namespace SkyCD.UI.Dialogs;
 
@@ -10,20 +16,22 @@ public sealed partial class DiagnosticDialog : Window
 {
     internal Func<Uri, Task<bool>> LaunchUriAsync { get; set; }
 
-    public DiagnosticDialog(string title, string heading, string introduction, Control details,
+    public DiagnosticDialog(string title, string heading, string introduction, IEnumerable<DiagnosticDetail> details,
         Uri? repositoryUrl = null, string? issueTitle = null, Func<string>? getIssueBody = null,
         string? relatedIssuesQuery = null, FilePickerSaveOptions? pickerOptions = null,
-        Func<Task<ReadOnlyMemory<byte>>>? getReportAsync = null, string reviewText = "Review report…",
+        string reviewText = "Review report…",
         string findRelatedText = "Find related issues", string saveText = "Save diagnostics…",
         string closeText = "Close", string launchFailedText = "Could not open the browser.",
-        string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.")
+        string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.",
+        string detailsName = "Diagnostic report")
     {
         LaunchUriAsync = uri => Launcher.LaunchUriAsync(uri);
         InitializeComponent();
         Title = title;
         Heading.Text = heading;
         Introduction.Text = introduction;
-        Details.Content = details;
+        var reportFields = details.ToArray();
+        Details.Content = new DiagnosticDetailsView(name: detailsName, details: reportFields);
 
         ConfigureLink(ReviewButton, reviewText, repositoryUrl is null || getIssueBody is null
             ? null
@@ -35,11 +43,18 @@ public sealed partial class DiagnosticDialog : Window
             : () => BuildIssueUri(repositoryUrl, "/issues", $"q={Uri.EscapeDataString(relatedIssuesQuery)}"),
             launchFailedText);
 
-        SaveButton.IsVisible = pickerOptions is not null && getReportAsync is not null;
-        if (pickerOptions is not null && getReportAsync is not null)
+        SaveButton.IsVisible = reportFields.Length > 0;
+        if (reportFields.Length > 0)
         {
+            var options = pickerOptions ?? new FilePickerSaveOptions
+            {
+                Title = saveText,
+                SuggestedFileName = "diagnostics.zip",
+                DefaultExtension = "zip",
+                FileTypeChoices = [new FilePickerFileType("ZIP archive") { Patterns = ["*.zip"] }]
+            };
             SaveButton.Content = saveText;
-            SaveButton.Click += async (_, _) => await SaveReportAsync(pickerOptions, getReportAsync, savedText, saveFailedText);
+            SaveButton.Click += async (_, _) => await SaveReportAsync(options, reportFields, savedText, saveFailedText);
         }
 
         CloseButton.Content = closeText;
@@ -83,7 +98,19 @@ public sealed partial class DiagnosticDialog : Window
         ShowFeedback(failedText);
     }
 
-    private async Task SaveReportAsync(FilePickerSaveOptions pickerOptions, Func<Task<ReadOnlyMemory<byte>>> getReportAsync,
+    private static async Task<ReadOnlyMemory<byte>> CreateDetailsArchiveAsync(DiagnosticDetail[] fields)
+    {
+        using var buffer = new MemoryStream();
+        using (var archive = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            await using var entry = archive.CreateEntry("report.json").Open();
+            await JsonSerializer.SerializeAsync(entry, fields);
+        }
+
+        return buffer.ToArray();
+    }
+
+    private async Task SaveReportAsync(FilePickerSaveOptions pickerOptions, DiagnosticDetail[] reportFields,
         string savedText, string failedText)
     {
         SaveButton.IsEnabled = false;
@@ -96,7 +123,7 @@ public sealed partial class DiagnosticDialog : Window
                     return;
                 }
 
-                var report = await getReportAsync();
+                var report = await CreateDetailsArchiveAsync(reportFields);
                 await using var stream = await file.OpenWriteAsync();
                 stream.SetLength(0);
                 await stream.WriteAsync(report);

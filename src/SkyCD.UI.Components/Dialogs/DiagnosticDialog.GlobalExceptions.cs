@@ -2,7 +2,6 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 
 namespace SkyCD.UI.Dialogs;
@@ -18,10 +17,11 @@ public sealed partial class DiagnosticDialog
         string errorTypeLabel = "Error type",
         string detailsName = "Diagnostic report",
         Uri? repositoryUrl = null, string? issueTitle = null,
-        FilePickerSaveOptions? pickerOptions = null, string reviewText = "Review report…",
+        string reviewText = "Review report…",
         string saveText = "Save diagnostics…",
-        string closeText = "Close", string launchFailedText = "Could not open the browser.",
-        string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.")
+        string closeText = "Close",
+        string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.",
+        string zipFileTypeText = "ZIP archive")
     {
         Dispatcher.UIThread.VerifyAccess();
         ApplicationModalWindow.Initialize();
@@ -34,15 +34,13 @@ public sealed partial class DiagnosticDialog
                 introduction: introduction,
                 repositoryUrl: repositoryUrl,
                 issueTitle: issueTitle,
-                getIssueBody: () => $"{errorTypeLabel}: {errorType}",
-                pickerOptions: pickerOptions,
                 reviewText: reviewText,
                 saveText: saveText,
                 closeText: closeText,
-                launchFailedText: launchFailedText,
                 savedText: savedText,
                 saveFailedText: saveFailedText,
-                detailsName: detailsName);
+                detailsName: detailsName,
+                zipFileTypeText: zipFileTypeText);
             dialog.AddReportData(label: errorTypeLabel, value: errorType);
             return dialog;
         });

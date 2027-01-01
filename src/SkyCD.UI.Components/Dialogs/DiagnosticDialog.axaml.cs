@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -17,17 +18,24 @@ public sealed partial class DiagnosticDialog : Window
 {
     private readonly ObservableCollection<KeyValuePair<string, string>> reportFields = [];
 
-    internal Func<Uri, Task<bool>> LaunchUriAsync { get; set; }
+    private readonly string errorTypeLabel;
+    private readonly string rootCauseTypeLabel;
+
+    /// <summary>Raised after building the default issue title and body, before opening the form.</summary>
+    public event EventHandler<ConfigureIssueEventArgs>? ConfigureIssue;
+
+    /// <summary>Raised before opening the issue form with the platform launcher.</summary>
+    public event EventHandler<LaunchUriRequestedEventArgs>? LaunchUriRequested;
 
     public DiagnosticDialog(string title, string heading, string introduction,
-        Uri? repositoryUrl = null, string? issueTitle = null, Func<string>? getIssueBody = null,
-        FilePickerSaveOptions? pickerOptions = null, string reviewText = "Review report…",
-        string saveText = "Save diagnostics…",
-        string closeText = "Close", string launchFailedText = "Could not open the browser.",
+        Uri? repositoryUrl = null, string? issueTitle = null, string reviewText = "Review report…",
+        string saveText = "Save diagnostics…", string closeText = "Close",
         string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.",
-        string detailsName = "Diagnostic report")
+        string detailsName = "Diagnostic report", string errorTypeLabel = "Error type",
+        string rootCauseTypeLabel = "Root cause type", string zipFileTypeText = "ZIP archive")
     {
-        LaunchUriAsync = uri => Launcher.LaunchUriAsync(uri);
+        this.errorTypeLabel = errorTypeLabel;
+        this.rootCauseTypeLabel = rootCauseTypeLabel;
         InitializeComponent();
         Title = title;
         Heading.Text = heading;
@@ -36,17 +44,19 @@ public sealed partial class DiagnosticDialog : Window
         Details.ScrollHost.Focusable = true;
         AutomationProperties.SetName(Details.ScrollHost, detailsName);
 
-        ConfigureLink(ReviewButton, reviewText, repositoryUrl is null || getIssueBody is null
-            ? null
-            : () => BuildIssueUri(repositoryUrl, "/issues/new",
-                $"title={Uri.EscapeDataString(issueTitle ?? heading)}&body={Uri.EscapeDataString(getIssueBody())}"),
-            launchFailedText);
-        var options = pickerOptions ?? new FilePickerSaveOptions
+        ReviewButton.IsVisible = repositoryUrl is not null;
+        if (repositoryUrl is not null)
+        {
+            ReviewButton.Content = reviewText;
+            ReviewButton.Click += async (_, _) => await OpenIssueFormAsync(repositoryUrl, issueTitle ?? heading);
+        }
+
+        var options = new FilePickerSaveOptions
         {
             Title = saveText,
             SuggestedFileName = "diagnostics.zip",
             DefaultExtension = "zip",
-            FileTypeChoices = [new FilePickerFileType("ZIP archive") { Patterns = ["*.zip"] }]
+            FileTypeChoices = [new FilePickerFileType(zipFileTypeText) { Patterns = ["*.zip"] }]
         };
         SaveButton.IsVisible = false;
         SaveButton.Content = saveText;
@@ -67,11 +77,11 @@ public sealed partial class DiagnosticDialog : Window
     public void AddReportData(Exception exception)
     {
         ArgumentNullException.ThrowIfNull(exception);
-        AddReportData(label: "Error type", value: exception.GetType().Name);
+        AddReportData(label: errorTypeLabel, value: exception.GetType().Name);
         var cause = exception.GetBaseException();
         if (!ReferenceEquals(cause, exception))
         {
-            AddReportData(label: "Root cause type", value: cause.GetType().Name);
+            AddReportData(label: rootCauseTypeLabel, value: cause.GetType().Name);
         }
     }
 
@@ -89,41 +99,33 @@ public sealed partial class DiagnosticDialog : Window
         }
     }
 
-    private void ConfigureLink(Button button, string text, Func<Uri>? createUri, string failedText)
-    {
-        button.IsVisible = createUri is not null;
-        if (createUri is not null)
-        {
-            button.Content = text;
-            button.Click += async (_, _) => await OpenRepositoryPageAsync(createUri, failedText);
-        }
-    }
-
-    private static Uri BuildIssueUri(Uri repositoryUrl, string path, string query)
-    {
-        if (!repositoryUrl.IsAbsoluteUri || repositoryUrl.Scheme is not ("http" or "https"))
-        {
-            throw new ArgumentException("The repository URL must be an absolute HTTP or HTTPS address.", nameof(repositoryUrl));
-        }
-
-        return new Uri(repositoryUrl.GetLeftPart(UriPartial.Path).TrimEnd('/') + path + "?" + query);
-    }
-
-    private async Task OpenRepositoryPageAsync(Func<Uri> createUri, string failedText)
+    private async Task OpenIssueFormAsync(Uri repositoryUrl, string issueTitle)
     {
         try
         {
-            if (await LaunchUriAsync(createUri()))
+            var issue = new ConfigureIssueEventArgs(
+                title: issueTitle,
+                body: string.Join(Environment.NewLine, reportFields.Select(field => $"{field.Key}: {field.Value}")));
+            ConfigureIssue?.Invoke(this, issue);
+
+            if (!repositoryUrl.IsAbsoluteUri || repositoryUrl.Scheme is not ("http" or "https"))
             {
-                return;
+                throw new ArgumentException("The repository URL must be an absolute HTTP or HTTPS address.", nameof(repositoryUrl));
+            }
+
+            var uri = new Uri(repositoryUrl.GetLeftPart(UriPartial.Path).TrimEnd('/') +
+                $"/issues/new?title={Uri.EscapeDataString(issue.Title)}&body={Uri.EscapeDataString(issue.Body)}");
+            var launch = new LaunchUriRequestedEventArgs(uri);
+            LaunchUriRequested?.Invoke(this, launch);
+            if (!launch.Handled && !await Launcher.LaunchUriAsync(uri))
+            {
+                Trace.TraceWarning("Could not open the diagnostic issue form.");
             }
         }
-        catch (Exception)
+        catch (Exception exception)
         {
-            // A failed launcher or invalid repository URL is shown as dialog feedback.
+            Trace.TraceError("Could not open the diagnostic issue form: {0}", exception.GetType().Name);
         }
-
-        ShowFeedback(failedText);
     }
 
     private static async Task<ReadOnlyMemory<byte>> CreateDetailsArchiveAsync(KeyValuePair<string, string>[] fields)

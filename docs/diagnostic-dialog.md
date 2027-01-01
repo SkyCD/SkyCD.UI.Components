@@ -16,7 +16,9 @@ await dialog.ShowDialog(owner);
 
 `AddReportData` also accepts a list or enumerable of label/value pairs. The exception overload adds the exception type and root cause type, excluding messages and stack traces.
 
-Pass `repositoryUrl` and `getIssueBody` to enable Review. It opens a prefilled New issue form for the user to submit on GitHub. If `issueTitle` is omitted, Review uses the dialog heading. The optional `pickerOptions` parameter customizes where the ZIP is saved.
+Pass `repositoryUrl` to enable Review. The default issue body contains the displayed report rows and the title defaults to the dialog heading. Subscribe to `ConfigureIssue` to change the title or body before the issue form opens. Subscribe to `LaunchUriRequested` and set `Handled` to take over opening the URL and reporting launch failures.
+
+The dialog chooses the ZIP picker settings. Use `errorTypeLabel` and `rootCauseTypeLabel` to translate the labels added by `AddReportData(Exception)`.
 
 ## Global UI exception handling
 

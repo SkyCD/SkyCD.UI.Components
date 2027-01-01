@@ -30,15 +30,13 @@ public sealed class DiagnosticDialogTests
             introduction: "Review the report.",
             repositoryUrl: new Uri("https://github.example/org/product/"),
             issueTitle: "Error & warning",
-            getIssueBody: () => reportBody,
             reviewText: "Open report",
-            closeText: "Dismiss")
+            closeText: "Dismiss");
+        dialog.ConfigureIssue += (_, issue) => issue.Body = reportBody;
+        dialog.LaunchUriRequested += (_, launch) =>
         {
-            LaunchUriAsync = uri =>
-            {
-                opened.Add(uri);
-                return Task.FromResult(true);
-            }
+            opened.Add(launch.Uri);
+            launch.Handled = true;
         };
         dialog.AddReportData(label: "Application", value: "Example");
         var owner = new Window();
@@ -81,7 +79,8 @@ public sealed class DiagnosticDialogTests
     [AvaloniaFact]
     public void ReportDataOverloadsAppendRowsToAnOpenDialog()
     {
-        var dialog = new DiagnosticDialog(title: "Test", heading: "Operation failed", introduction: "Details");
+        var dialog = new DiagnosticDialog(title: "Test", heading: "Operation failed", introduction: "Details",
+            errorTypeLabel: "Klaidos tipas", rootCauseTypeLabel: "Pirminės klaidos tipas");
         dialog.Show();
         try
         {
@@ -96,6 +95,10 @@ public sealed class DiagnosticDialogTests
             Dispatcher.UIThread.RunJobs();
 
             Assert.True(save.IsEffectivelyVisible);
+            var labels = dialog.GetVisualDescendants().OfType<SelectableTextBlock>()
+                .Select(block => Assert.IsType<TextBlock>(AutomationProperties.GetLabeledBy(block)).Text);
+            Assert.Contains("Klaidos tipas", labels);
+            Assert.Contains("Pirminės klaidos tipas", labels);
             Assert.Equal(new[] { "Example", "InvalidOperationException", "ArgumentException", "Import", "1.0" },
                 dialog.GetVisualDescendants().OfType<SelectableTextBlock>().Select(block => block.Text));
         }
@@ -197,10 +200,10 @@ public sealed class DiagnosticDialogTests
                 actions.Select(button => button.Content));
 
             Uri? opened = null;
-            dialog.LaunchUriAsync = uri =>
+            dialog.LaunchUriRequested += (_, launch) =>
             {
-                opened = uri;
-                return Task.FromResult(true);
+                opened = launch.Uri;
+                launch.Handled = true;
             };
             Invoke(actions[0]);
             Assert.Equal("https://github.example/org/product/issues/new", opened?.GetLeftPart(UriPartial.Path));

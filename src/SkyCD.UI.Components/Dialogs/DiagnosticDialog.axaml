@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:progress="using:SkyCD.UI.Controls.Progress"
         x:Class="SkyCD.UI.Dialogs.DiagnosticDialog"
         Width="720" Height="580"
         MinWidth="560" MinHeight="460"
@@ -11,13 +12,23 @@
             <TextBlock Name="Heading" Classes="h1" TextWrapping="Wrap" />
             <TextBlock Name="Introduction" TextWrapping="Wrap" />
         </StackPanel>
-        <ContentControl Name="Details" Grid.Row="1"
-                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+        <progress:OperationLogViewer Name="Details" Grid.Row="1" AutoScrollToEnd="False">
+            <progress:OperationLogViewer.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,2*" ColumnSpacing="{DynamicResource SkySpaceMd}"
+                          Margin="{DynamicResource SkyInsetXs}">
+                        <TextBlock Name="ReportLabel" Text="{Binding Key}"
+                                   FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap"
+                                             AutomationProperties.LabeledBy="{Binding #ReportLabel}" />
+                    </Grid>
+                </DataTemplate>
+            </progress:OperationLogViewer.ItemTemplate>
+        </progress:OperationLogViewer>
         <WrapPanel Name="Actions" Grid.Row="2" ItemsAlignment="End"
                    ItemSpacing="{DynamicResource SkySpaceSm}" LineSpacing="{DynamicResource SkySpaceSm}">
             <Button Name="ReviewButton" Classes="text-action" />
             <Button Name="SaveButton" Classes="text-action" />
-            <Button Name="RelatedButton" Classes="text-action" />
             <Button Name="CloseButton" Classes="text-action" IsCancel="True" />
         </WrapPanel>
         <TextBlock Name="Feedback" Grid.Row="3" TextWrapping="Wrap"

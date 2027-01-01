@@ -1,10 +1,6 @@
 # Diagnostic dialog
 
-`SkyCD.UI.Dialogs.DiagnosticDialog` provides built-in Review, Save, Find Related, and Close buttons. Close and Escape dismiss the dialog.
-
-Pass `repositoryUrl` with `getIssueBody` to show Review and with `relatedIssuesQuery` to show Find Related. If `issueTitle` is omitted, Review uses the dialog heading. The dialog builds both URLs. Review opens the prefilled issue form for the user to confirm on GitHub, and Find Related opens the repository's issue search. The report body is read when Review is clicked so it reflects the options the user reviewed.
-
-Pass the diagnostic rows directly to the dialog. It displays the labels and values using `OperationLogViewer` and provides **Save diagnostics…** automatically. The ZIP contains those same rows in `report.json`.
+`SkyCD.UI.Dialogs.DiagnosticDialog` shows report data with the shared operation log viewer. Add labeled rows after constructing the dialog. **Save diagnostics…** exports the displayed rows to `report.json` in a ZIP.
 
 ```csharp
 using SkyCD.UI.Dialogs;
@@ -12,15 +8,15 @@ using SkyCD.UI.Dialogs;
 var dialog = new DiagnosticDialog(
     title: "System error",
     heading: "Import failed",
-    introduction: "Review the details.",
-    details: [
-        new(Label: "Application", Value: "Example"),
-        new(Label: "Operation", Value: "Import")
-    ]);
+    introduction: "Review the details.");
+dialog.AddReportData(label: "Application", value: "Example");
+dialog.AddReportData(label: "Operation", value: "Import");
 await dialog.ShowDialog(owner);
 ```
 
-The optional `pickerOptions` parameter customizes where the ZIP is saved.
+`AddReportData` also accepts a list or enumerable of label/value pairs. The exception overload adds the exception type and root cause type, excluding messages and stack traces.
+
+Pass `repositoryUrl` and `getIssueBody` to enable Review. It opens a prefilled New issue form for the user to submit on GitHub. If `issueTitle` is omitted, Review uses the dialog heading. The optional `pickerOptions` parameter customizes where the ZIP is saved.
 
 ## Global UI exception handling
 

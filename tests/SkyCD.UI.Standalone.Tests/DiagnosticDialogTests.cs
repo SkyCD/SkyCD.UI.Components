@@ -11,7 +11,6 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using SkyCD.UI.Controls.Diagnostics;
 using SkyCD.UI.Controls.Progress;
 using SkyCD.UI.Dialogs;
 using Xunit;
@@ -29,13 +28,10 @@ public sealed class DiagnosticDialogTests
             title: "System error",
             heading: "Could not continue",
             introduction: "Review the report.",
-            details: [new(Label: "Application", Value: "Example")],
             repositoryUrl: new Uri("https://github.example/org/product/"),
             issueTitle: "Error & warning",
             getIssueBody: () => reportBody,
-            relatedIssuesQuery: "label:diagnostics #42",
             reviewText: "Open report",
-            findRelatedText: "Find reports",
             closeText: "Dismiss")
         {
             LaunchUriAsync = uri =>
@@ -44,6 +40,7 @@ public sealed class DiagnosticDialogTests
                 return Task.FromResult(true);
             }
         };
+        dialog.AddReportData(label: "Application", value: "Example");
         var owner = new Window();
         owner.Show();
         try
@@ -55,7 +52,7 @@ public sealed class DiagnosticDialogTests
             Assert.Equal("Application", Assert.IsType<TextBlock>(AutomationProperties.GetLabeledBy(value)).Text);
             var actions = dialog.FindControl<WrapPanel>("Actions")!.Children.OfType<Button>()
                 .Where(button => button.IsEffectivelyVisible).ToArray();
-            Assert.Equal(new[] { "Open report", "Save diagnostics…", "Find reports", "Dismiss" }, actions.Select(button => button.Content));
+            Assert.Equal(new[] { "Open report", "Save diagnostics…", "Dismiss" }, actions.Select(button => button.Content));
             Assert.All(actions, button => Assert.Contains("text-action", button.Classes));
             Assert.Empty(opened);
 
@@ -63,9 +60,6 @@ public sealed class DiagnosticDialogTests
             Invoke(actions[0]);
             Assert.Equal("https://github.example/org/product/issues/new?title=Error%20%26%20warning" +
                 "&body=Reviewed%20report%0AFollow%20fixes%3A%20yes", Assert.Single(opened).AbsoluteUri);
-
-            Invoke(actions[2]);
-            Assert.Equal("https://github.example/org/product/issues?q=label%3Adiagnostics%20%2342", opened[1].AbsoluteUri);
 
             dialog.ShowFeedback("Report saved.");
             var feedback = dialog.FindControl<TextBlock>("Feedback")!;
@@ -85,22 +79,25 @@ public sealed class DiagnosticDialogTests
     }
 
     [AvaloniaFact]
-    public void RepositoryActionsCanBeConfiguredIndependently()
+    public void ReportDataOverloadsAppendRowsToAnOpenDialog()
     {
-        var dialog = new DiagnosticDialog(
-            title: "System error",
-            heading: "Could not continue",
-            introduction: "Search for a related issue.",
-            details: [],
-            repositoryUrl: new Uri("https://github.example/org/product/"),
-            relatedIssuesQuery: "diagnostics");
+        var dialog = new DiagnosticDialog(title: "Test", heading: "Operation failed", introduction: "Details");
         dialog.Show();
         try
         {
             Dispatcher.UIThread.RunJobs();
-            var actions = dialog.FindControl<WrapPanel>("Actions")!.Children.OfType<Button>()
-                .Where(button => button.IsEffectivelyVisible);
-            Assert.Equal(new[] { "Find related issues", "Close" }, actions.Select(button => button.Content));
+            var save = dialog.FindControl<Button>("SaveButton")!;
+            Assert.False(save.IsEffectivelyVisible);
+
+            dialog.AddReportData(label: "Application", value: "Example");
+            dialog.AddReportData(new InvalidOperationException("Private detail", new ArgumentException("Private cause")));
+            dialog.AddReportData(new List<KeyValuePair<string, string>> { new("Operation", "Import") });
+            dialog.AddReportData(Enumerable.Repeat(new KeyValuePair<string, string>("Version", "1.0"), 1));
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.True(save.IsEffectivelyVisible);
+            Assert.Equal(new[] { "Example", "InvalidOperationException", "ArgumentException", "Import", "1.0" },
+                dialog.GetVisualDescendants().OfType<SelectableTextBlock>().Select(block => block.Text));
         }
         finally
         {
@@ -112,9 +109,9 @@ public sealed class DiagnosticDialogTests
     public void DialogShowsTheFirstReportFieldWhenTheReportOverflows()
     {
         var dialog = new DiagnosticDialog(
-            title: "Test", heading: "Operation failed", introduction: "Details",
-            details: Enumerable.Range(1, 100).Select(index =>
-                new DiagnosticDetail(Label: $"Field {index}", Value: "Value")));
+            title: "Test", heading: "Operation failed", introduction: "Details");
+        dialog.AddReportData(Enumerable.Range(1, 100).Select(index =>
+            new KeyValuePair<string, string>($"Field {index}", "Value")));
         dialog.Show();
         try
         {

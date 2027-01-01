@@ -17,9 +17,9 @@ public sealed partial class DiagnosticDialog
         string introduction = "The application encountered an error while processing a UI action.",
         string errorTypeLabel = "Error type",
         string detailsName = "Diagnostic report",
-        Uri? repositoryUrl = null, string? issueTitle = null, string? relatedIssuesQuery = null,
+        Uri? repositoryUrl = null, string? issueTitle = null,
         FilePickerSaveOptions? pickerOptions = null, string reviewText = "Review report…",
-        string findRelatedText = "Find related issues", string saveText = "Save diagnostics…",
+        string saveText = "Save diagnostics…",
         string closeText = "Close", string launchFailedText = "Could not open the browser.",
         string savedText = "Diagnostics saved.", string saveFailedText = "Could not save diagnostics.")
     {
@@ -28,24 +28,23 @@ public sealed partial class DiagnosticDialog
         return new GlobalExceptionRegistration(exception =>
         {
             var errorType = exception.GetType().Name;
-            return new DiagnosticDialog(
+            var dialog = new DiagnosticDialog(
                 title: title,
                 heading: heading,
                 introduction: introduction,
-                details: [new(Label: errorTypeLabel, Value: errorType)],
                 repositoryUrl: repositoryUrl,
                 issueTitle: issueTitle,
                 getIssueBody: () => $"{errorTypeLabel}: {errorType}",
-                relatedIssuesQuery: relatedIssuesQuery,
                 pickerOptions: pickerOptions,
                 reviewText: reviewText,
-                findRelatedText: findRelatedText,
                 saveText: saveText,
                 closeText: closeText,
                 launchFailedText: launchFailedText,
                 savedText: savedText,
                 saveFailedText: saveFailedText,
                 detailsName: detailsName);
+            dialog.AddReportData(label: errorTypeLabel, value: errorType);
+            return dialog;
         });
     }
 
